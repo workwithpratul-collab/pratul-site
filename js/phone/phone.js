@@ -9,6 +9,8 @@
 //   6. small comforts: share, copy, data saver, a gentle buzz (js/phone/extras.js)
 
 import { initPhoneNav } from './nav.js';
+import { initExtras } from './extras.js';
+import { slowData } from './env.js';
 
 const html = document.documentElement;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -22,8 +24,7 @@ const hero = document.getElementById('hero');
 function canRun3D() {
   if (params.has('phone3d')) return params.get('phone3d') === '1';
   if (html.dataset.mode !== 'mobile' || reduceMotion) return false;
-  const conn = navigator.connection;
-  if (conn && (conn.saveData || /(^|-)2g|3g/.test(conn.effectiveType || ''))) return false;
+  if (slowData()) return false;
   if (navigator.deviceMemory && navigator.deviceMemory <= 2) return false;
   try {
     const c = document.createElement('canvas');
@@ -115,3 +116,6 @@ if (work) {
   }, { rootMargin: '150% 0px' });
   io.observe(work);
 }
+
+// 6. Small comforts: Share, tap the email to copy it, a soft buzz when the summit arrival finishes.
+initExtras();

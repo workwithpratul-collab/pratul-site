@@ -588,3 +588,51 @@ html.mobile-site .cases-index a:active { padding-left: 12px; }
 html.mobile-site .cases-index a:active .cases-index__name { color: var(--amber); }
 html.mobile-site .scard:active { border-color: var(--hair-strong); }
 html.mobile-site .ph-meter__camp-dot:active::before { box-shadow: 0 0 0 4px color-mix(in srgb, var(--amber) 40%, transparent); }
+
+/* =====================================================================
+   6. SMALL COMFORTS (js/phone/extras.js)
+   ===================================================================== */
+/* "Share": in the menu (under Book a call) and in the footer (under its buttons) */
+html.mobile-site .ph-share {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 1px solid var(--hair-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cream);
+  font: inherit;
+  font-size: 15px;
+}
+html.mobile-site .ph-share:active { background: var(--ph-press); }
+html.mobile-site .ph-share__icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+html.mobile-site .ph-share--menu { position: relative; z-index: 1; align-self: flex-start; margin-top: 14px; opacity: 0; transition: opacity 0.4s var(--ease-arrive); }
+html.mobile-site .nav.is-open .ph-share--menu { opacity: 1; transition-delay: 0.23s; }
+html.mobile-site .ph-share--footer { width: 100%; margin-top: 10px; }
+/* the small note ("Link copied ✓", "Copied ✓"), above the thumb bar */
+html.mobile-site .ph-note {
+  position: fixed;
+  left: 50%;
+  bottom: calc(86px + var(--ph-safe-bottom));
+  z-index: 90;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--night);
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0;
+  translate: -50% 8px;
+  pointer-events: none;
+  transition: opacity var(--t-fast) var(--ease-arrive), translate var(--t-fast) var(--ease-arrive);
+}
+html.mobile-site .ph-note.is-shown { opacity: 1; translate: -50% 0; }
+
+/* Gentle settling: the main sections ease to their start when a scroll ends near it. "Proximity" only
+   (it never holds the page), and not on the long reading sections (About, the case studies). */
+html.mobile-site { scroll-snap-type: y proximity; scroll-padding-top: 0; }
+html.mobile-site :is(.hero, #services, #work, #process, #tools, #contact) { scroll-snap-align: start; }
+html.mobile-site.ph-trail-open, html.mobile-site.ph-menu-open { scroll-snap-type: none; }

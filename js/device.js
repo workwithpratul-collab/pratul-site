@@ -29,6 +29,12 @@
     phoneCss.href = (document.currentScript.getAttribute('src') || '').replace('js/device.js', 'css/phone/phone.css');
     phoneCss.setAttribute('blocking', 'render');
     document.head.appendChild(phoneCss);
+    // The phone's browser bar in the page's night colour, on every page. (The first theme-color on the
+    // page is the one used; this one comes before each page's own, which desktop keeps.)
+    var theme = document.createElement('meta');
+    theme.name = 'theme-color';
+    theme.content = '#17142B';
+    document.head.appendChild(theme);
   }
   // Fetch the right code early, while the rest of the page is still arriving.
   var link = document.createElement('link');

@@ -29,6 +29,10 @@ if (document.documentElement.classList.contains('cases-fade')) {
 }
 
 // ---------- 2. The recordings ----------
+// Phones only: on a data saver or a slow (2g/3g) connection, each recording shows its still picture and
+// plays only when tapped (a second tap pauses it). Desktop never takes this path.
+const conn = navigator.connection;
+const phoneSaver = document.documentElement.classList.contains('mobile-site') && !!conn && (conn.saveData || /(^|-)2g|3g/.test(conn.effectiveType || ''));
 for (const video of document.querySelectorAll('.recording__video')) {
   const figure = video.closest('.recording');
   let loaded = false;
@@ -58,13 +62,16 @@ for (const video of document.querySelectorAll('.recording__video')) {
   new IntersectionObserver((entries, io) => {
     if (!latest(entries).isIntersecting) return;
     video.poster = video.dataset.poster;
-    if (!reduceMotion) load();
+    if (!reduceMotion && !phoneSaver) load();
     io.disconnect();
   }, { rootMargin: '120% 0px' }).observe(video);
 
   // Plays while at least a third of it is on screen; pauses as soon as it leaves.
   // (Under "reduce motion" nothing plays by itself: the still stays.)
-  if (!reduceMotion) {
+  if (phoneSaver) {
+    figure.addEventListener('click', () => (video.paused ? play() : pause()));
+    new IntersectionObserver((entries) => { if (!latest(entries).isIntersecting) pause(); }, { threshold: 0.35 }).observe(video);
+  } else if (!reduceMotion) {
     new IntersectionObserver((entries) => (latest(entries).isIntersecting ? play() : pause()), { threshold: 0.35 }).observe(video);
   }
 }
