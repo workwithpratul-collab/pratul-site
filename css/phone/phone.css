@@ -601,6 +601,10 @@ html.mobile-site .ph-ridge__flag--4 { fill: color-mix(in srgb, var(--rose) 55%, 
 
 /* ---------- About: one column. The photo, "Designed by me. Built by me.", the words, the three promises, the signature ---------- */
 html.mobile-site .about :is(.about__head, .about__short, .about__values) { display: none !important; }
+/* The photo: a tall 4:5 frame (the picture itself is 3:4, so almost all of it shows): the sunset sky
+   above, and me from head to boots, not cut at the shoulders. */
+html.mobile-site .about__photo { aspect-ratio: 4 / 5; height: auto; max-height: none; }
+html.mobile-site .about__photo img { object-position: 50% 62%; }
 html.mobile-site .about .heading.f-only { display: block !important; margin-bottom: 16px; font-size: clamp(38px, 11vw, 48px); }
 html.mobile-site .about :is(.about__standfirst, .about__story).f-only { display: block !important; }
 html.mobile-site .about__standfirst { font-size: 18px; line-height: 1.55; color: var(--cream); text-wrap: pretty; }
