@@ -479,6 +479,10 @@ html.mobile-site .ph-trail__visit[hidden] { display: none; }
    4. THE OTHER SECTIONS (js/phone/sections.js)
    ===================================================================== */
 
+/* ---------- No small uppercase labels above the section headings ("What I can build", "Selected work"...):
+   the big headings stand on their own. (Their spacing was their own margin, so it goes with them.) ---------- */
+html.mobile-site main .eyebrow { display: none; }
+
 /* ---------- No blur on phones: plain see-through colours instead (blur is heavy for a phone's chip) ---------- */
 html.mobile-site *, html.mobile-site *::before, html.mobile-site *::after, html.mobile-site ::backdrop { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 html.mobile-site .reel::backdrop { background: var(--ph-glass); }
