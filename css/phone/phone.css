@@ -479,8 +479,9 @@ html.mobile-site .reel::backdrop { background: var(--ph-glass); }
 /* ---------- Tighter spacing: no huge empty gaps between sections ---------- */
 html.mobile-site :is(.services, .work, .about, .tools) { padding-block: 56px; }
 html.mobile-site .quote { padding-block: 48px; }
-html.mobile-site .contact { padding-top: 56px; }
-html.mobile-site .contact__range { margin-top: 32px; height: 90px; }
+html.mobile-site .contact { padding-top: 56px; padding-bottom: 48px; }   /* (48 px: the drawing that used to sit here now closes the page) */
+/* the small mountain drawing closes the page, under the footer's last line (moved there by js/phone/sections.js) */
+html.mobile-site .footer > .contact__range { display: block; width: 100%; height: 90px; margin: 28px 0 0; }
 
 /* ---------- Services: an editorial list (js/phone/sections.js) ----------
    Each service one large serif line between thin hairlines: no boxes, no icons. A tap opens its short
