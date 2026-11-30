@@ -6,6 +6,9 @@
 //      then the video), plays (muted, looping) only while you can see it, and pauses when you can't.
 //      Under "reduce motion" nothing plays by itself: you see the still, with a play button.
 //   3. The phone menu of the top bar (the same behaviour as on the home page).
+//   4. The top bar on desktop: it slides away as you read, and back when you scroll up (js/nav-hide.js).
+
+import { createNavHide } from './nav-hide.js';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 window.__casesReady = true;   // (the page's <head> checks this: see the fade-ins' safety net there)
@@ -97,3 +100,36 @@ menuButton.addEventListener('click', () => setOpen(!nav.classList.contains('is-o
 nav.querySelector('.nav__links').addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('is-open')) { setOpen(false); menuButton.focus(); } });
 document.addEventListener('pointerdown', (e) => { if (!nav.contains(e.target)) setOpen(false); });
+
+// ---------- 4. The top bar on desktop: it steps aside while you read ----------
+// Exactly as on the home page: scrolling down slides it away; only a deliberate scroll up (or a
+// quick flick) brings it back, as the soft blurred bar; pressing Tab into it always brings it back.
+// At the very top of the page it's always there. The rule and its numbers are shared with the home
+// page (js/nav-hide.js); the slide itself is in css/home.css. Phones keep their bar as it is.
+if (document.documentElement.dataset.mode === 'film') {
+  const root = document.documentElement;
+  const navStep = createNavHide(window.scrollY);
+  let navFocused = false;
+  let lastY = window.scrollY;
+  let lastT = performance.now();
+  let queued = false;
+  const updateNav = () => {
+    queued = false;
+    const y = window.scrollY;
+    const now = performance.now();
+    // How fast the page is moving, in px per frame (the home page's smooth scroll reports the same).
+    // (after a pause the gap is long, so a first small move never looks like a flick)
+    const velocity = (y - lastY) / Math.max((now - lastT) / 16.7, 1);
+    lastY = y;
+    lastT = now;
+    const show = navStep(y, velocity, y < 8 || navFocused);
+    nav.classList.toggle('is-shown', show);
+    // (a class on the page too, the same as the home page's, for anything that must make room for the bar)
+    root.classList.toggle('nav-shown', show);
+  };
+  // (at most once per frame, however many scroll events arrive)
+  window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(updateNav); } }, { passive: true });
+  nav.addEventListener('focusin', () => { navFocused = true; updateNav(); });
+  nav.addEventListener('focusout', (e) => { navFocused = nav.contains(e.relatedTarget); updateNav(); });
+  updateNav();
+}

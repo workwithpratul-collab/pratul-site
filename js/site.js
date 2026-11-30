@@ -12,6 +12,7 @@
 
 import { gsap, ScrollTrigger, SplitText, lenis, reduceMotion, lineReveal, EASE, TIME } from './core.js';
 import { collapseWhenStill, collapsing } from './once.js';
+import { createNavHide } from './nav-hide.js';
 
 const root = document.documentElement;
 const film = document.getElementById('film');
@@ -200,31 +201,14 @@ function restOnHero() {
 //     blurred bar.
 //   - Pressing Tab into it (keyboard) always brings it back, and it stays while it has the focus.
 // (Phones keep their own bar: js/pages/pages.js.)
-const NAV_UP = 120;         // px of continuous upward scrolling that counts as "deliberate"
-const NAV_FLICK = 18;       // a flick: the smooth scroll moving up faster than this (px per frame)
-const NAV_UP_PAUSE = 600;   // ms: a pause longer than this starts the upward count again
-let navShown = true;
-let navUp = 0;              // how far we've scrolled up without stopping or turning back
-let lastUpAt = 0;
-let lastY = lenis.scroll;
+// The rule itself (NAV_UP = 120 px, NAV_FLICK, NAV_UP_PAUSE) lives in js/nav-hide.js, shared with the
+// case studies, so the bar behaves the same on every page.
+const navStep = createNavHide(lenis.scroll);
 let navFocused = false;
 function updateNav(y) {
-  const dy = y - lastY;
-  lastY = y;
-  const now = performance.now();
-  if (dy > 0) navUp = 0;
-  else if (dy < 0) {
-    if (now - lastUpAt > NAV_UP_PAUSE) navUp = 0;   // (a fresh scroll up after a pause starts from zero)
-    navUp -= dy;
-    lastUpAt = now;
-  }
   const atTop = y < 8;
   const atHero = heroIn && y < handoverStart();   // the hero is showing, not yet handing over
-  let show = navShown;
-  if (atTop || atHero || navFocused) show = true;
-  else if (dy > 0.5) show = false;
-  else if (navUp >= NAV_UP || lenis.velocity < -NAV_FLICK) show = true;
-  navShown = show;
+  const show = navStep(y, lenis.velocity, atTop || atHero || navFocused);
   nav.classList.toggle('is-shown', show);
   // See-through at the top and over the hero; a soft blurred bar everywhere else.
   // (It stays solid while it slides away, so it leaves as it arrived.)
