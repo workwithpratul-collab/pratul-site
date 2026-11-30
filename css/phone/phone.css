@@ -95,6 +95,7 @@ html.mobile-site .hero__inner {
   inset: 0;
   padding: 0;
   pointer-events: none;
+  container-type: size;   /* (so "move" below can measure the hero in cqw / cqh, for its mask) */
 }
 html.mobile-site .hero__inner > * { pointer-events: auto; }
 html.mobile-site .hero__title {
@@ -127,11 +128,27 @@ html.mobile-site .hero__move {
   letter-spacing: -0.024em;
   color: var(--word-color);
   text-shadow: none;
-  /* (without the live scene there are no peaks in front of it: its foot fades into the haze instead) */
-  -webkit-mask-image: linear-gradient(180deg, #000 0.72em, transparent 0.86em);
-  mask-image: linear-gradient(180deg, #000 0.72em, transparent 0.86em);
+  /* Behind the range, exactly as the live scene draws it. The mask is the outline of the snow range in
+     the still picture (assets/mobile/summit-range-mask.webp, rendered from the same 3D scene: opaque where
+     the sky lies behind the range). It is laid over "move" exactly where the still picture lies, so the
+     same peaks cut the same letters, before, during and after the live scene takes over.
+     The still picture covers the hero ("cover", centred; it is 780 x 1688), so its size and place come
+     from the hero's size (cqw / cqh, from .hero__inner) and from where "move" sits in it (the CSS above). */
+  --ph-pic-w: max(100cqw, 100cqh * 0.462085);   /* 780 / 1688 */
+  --ph-pic-h: max(100cqh, 100cqw * 2.164103);   /* 1688 / 780 */
+  -webkit-mask: url("../../assets/mobile/summit-range-mask.webp") no-repeat;
+  mask: url("../../assets/mobile/summit-range-mask.webp") no-repeat;
+  -webkit-mask-size: var(--ph-pic-w) var(--ph-pic-h);
+  mask-size: var(--ph-pic-w) var(--ph-pic-h);
+  /* (the picture's corner, measured from "move"'s own corner: its box starts one "move" line above the
+     baseline's 0.875, at the gutter) */
+  -webkit-mask-position: calc((100cqw - var(--ph-pic-w)) / 2 - var(--ph-gutter)) calc((100cqh - var(--ph-pic-h)) / 2 - (var(--ph-move-base) - 0.875 * var(--ph-move)));
+  mask-position: calc((100cqw - var(--ph-pic-w)) / 2 - var(--ph-gutter)) calc((100cqh - var(--ph-pic-h)) / 2 - (var(--ph-move-base) - 0.875 * var(--ph-move)));
+  transition: color 0s;
 }
-html.mobile-site.ph-live .hero__move { color: transparent; -webkit-mask-image: none; mask-image: none; }
+/* The live scene paints "move" itself, behind the same peaks. The HTML word stays on top until the live
+   scene has fully faded in (0.9 s), then fades away over it, so the eye never sees a switch. */
+html.mobile-site.ph-live .hero__move { color: transparent; transition: color 0.9s var(--ease-flow) 0.9s; }
 /* "business forward": in front of the range, just under the line where "move" disappears */
 html.mobile-site .hero__l3 { margin-top: calc(-0.11 * var(--ph-move)); }
 /* A soft dusk behind the words, so they read against the bright sunrise sky (the sky elsewhere stays open) */

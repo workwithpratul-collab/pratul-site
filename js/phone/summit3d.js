@@ -1,8 +1,8 @@
 // summit3d.js (phones only): the summit hero, live, as the phone's first screen.
 //
 // On desktop the film climbs all the way up the mountain and ends on the summit. Phones skip the climb
-// and open straight on the same arrival that "Skip the film" shows on desktop: the camera glides in
-// over the summit, the wind and snow move, "move" stands far off behind the snow range, and the
+// and open straight on the summit's final shot (the one "Skip the film" settles on, on desktop): the
+// wind and snow move, "move" stands far off behind the snow range, and the
 // hero's words settle in.
 //
 // It is built from the SAME world files as the film (sky, far ranges, summit, motes of light, the
@@ -107,13 +107,16 @@ export async function createPhoneSummit({ hero, onSlow, still = false }) {
     trekker.setLightLevel(mood.character.level, mood.character.tint);
   }).catch((e) => console.warn('[phone summit] trekker', e));
 
-  // ---------- The arrival: from a little back down the slope, settling into the final shot ----------
+  // ---------- The shot: the final summit shot, from the very first frame ----------
+  // (no glide in from further down the slope: the live scene fades in over its own still picture, which
+  // is this exact shot, so nothing in the picture moves when it takes over, and "move" stays cut by the
+  // same peaks. Phone fix 1, item 2.)
   const focus = cameraPath.focus;
   focus.look.copy(shot.look);
   focus.pos.copy(shot.pos).lerp(shot.look, -0.25);
   focus.pos.y += 3;
-  focus.w = still ? 0 : 1;
-  let glide = still ? 1 : 0;   // 0..1 through the arrival
+  focus.w = 0;
+  let glide = 1;   // 0..1 through the arrival (always finished: see above)
   const easeOut = (t) => 1 - Math.pow(1 - t, 2);   // (gsap's power2.out)
 
   // ---------- Size: the canvas fills the hero ----------
@@ -184,7 +187,7 @@ export async function createPhoneSummit({ hero, onSlow, still = false }) {
   if (still) {
     // Settle him and the snow, then one clean frame.
     for (let i = 0; i < 90; i++) frame(1 / 60);
-    return { canvas, renderer };
+    return { canvas, renderer, scene, camera };   // (scene and camera: for drawing the range's outline, the mask of the HTML "move")
   }
 
   // ---------- The loop: only while the hero is on screen and the tab is visible ----------

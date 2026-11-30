@@ -101,13 +101,16 @@
     if (mode !== 'film') {
       // (phones open on a one-second version of the loading screen: its two small paintings come first)
       var pics = mode === 'mobile' ? ['assets/loader/mountain-bare-1280.webp', 'assets/loader/mountain-snow-1280.webp'] : [];
-      pics.push('assets/mobile/summit-still.webp');
+      // (and the outline of its snow range, which hides the foot of "move" behind the peaks: css/phone/phone.css)
+      pics.push('assets/mobile/summit-still.webp', 'assets/mobile/summit-range-mask.webp');
       pics.forEach(function (href) {
         var pic = document.createElement('link');
         pic.rel = 'preload';
         pic.as = 'image';
         pic.href = href;
         pic.setAttribute('fetchpriority', 'high');
+        // (CSS masks are fetched in "cors" mode: the preload must ask the same way, or it isn't reused)
+        if (href.indexOf('mask') !== -1) pic.crossOrigin = 'anonymous';
         document.head.appendChild(pic);
       });
     }
