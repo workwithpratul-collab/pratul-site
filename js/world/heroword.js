@@ -39,7 +39,10 @@ const WORD_POOL = [0.55, 170, 120];
 
 // shade: false leaves out shape 1 (the sky's shade and the pool behind the word). The phone's summit
 // asks for that: on a phone nothing dark sits behind the headline. Desktop leaves it on (the default).
-export function createHeroWord({ el, inner, shade: withShade = true }) {
+// watchColor: true repaints the word whenever its colour (--word-color) changes. The phone's summit
+// asks for that, because on a phone the phone stylesheet (which sets the plum) may arrive after the word
+// was first painted. Desktop leaves it off and paints exactly as before.
+export function createHeroWord({ el, inner, shade: withShade = true, watchColor = false }) {
   // ---------- The picture of the word ----------
   const canvas = document.createElement('canvas');
   const texture = new THREE.CanvasTexture(canvas);
@@ -142,7 +145,7 @@ export function createHeroWord({ el, inner, shade: withShade = true }) {
   // ---------- Paint the word into the picture (once, and again only if its size changes) ----------
   function paint(dpr) {
     const w = el.offsetWidth, h = el.offsetHeight;
-    const key = `${w}x${h}@${dpr}`;
+    const key = `${w}x${h}@${dpr}` + (watchColor ? `:${getComputedStyle(el).getPropertyValue('--word-color').trim()}` : '');
     if (key === painted || !w || !h) return;
     const cs = getComputedStyle(el);
     const size = parseFloat(cs.fontSize);

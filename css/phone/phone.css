@@ -120,7 +120,9 @@ html.mobile-site .hero__that {
   font-size: calc(var(--ph-small) * 0.86);
   line-height: 1;
 }
-html.mobile-site .hero__move {
+/* (".hero__title" too: the shared rule ".mobile-site .hero__title em" paints it peach-amber with the same
+   specificity and comes later, so without it the HTML "move" stayed amber on phones) */
+html.mobile-site .hero__title .hero__move {
   /* deep plum (the palette's dusk, #241D3A), so it stands out against the bright sunrise sky; the 3D
      word reads this same colour from here (world/heroword.js) */
   --word-color: var(--dusk);
