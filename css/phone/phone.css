@@ -807,6 +807,11 @@ html.mobile-site .cases .browser__bar { display: none; }
 html.mobile-site .cases .browser__screen { aspect-ratio: 16 / 10; border-radius: 0; }
 html.mobile-site .cases .recording__video { object-fit: contain; }
 html.mobile-site .cases .recording figcaption { margin-top: 10px; padding-inline: var(--page-gutter); font-size: 13px; }
+/* "Visit site": an amber button near the end of each chapter (js/phone/casevisit.js); the old line button
+   to the same address steps aside, and a placeholder button stays hidden */
+html.mobile-site .ph-visit { min-height: 52px; justify-content: center; }
+html.mobile-site .ph-visit[hidden], html.mobile-site .chapter__end .ph-dup { display: none; }
+html.mobile-site .chapter__links:not(:has(> :not(.ph-dup))) { display: none; }
 /* Key decisions: one under another */
 html.mobile-site .decisions { grid-template-columns: 1fr; gap: 22px; margin-top: 20px; padding-top: 22px; }
 html.mobile-site .decisions h3 { font-size: 24px; }

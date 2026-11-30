@@ -103,5 +103,8 @@ if (work) {
   io.observe(work);
 }
 
+// The case study page: a "Visit site" button near the end of each chapter.
+if (document.querySelector('.chapter')) import('./casevisit.js').then((m) => m.initCaseVisit());
+
 // 6. Small comforts: Share, tap the email to copy it, a soft buzz when the summit arrival finishes.
 initExtras();
