@@ -381,8 +381,22 @@ html.mobile-site .reel::backdrop { background: var(--ph-glass); }
 html.mobile-site :is(.services, .work, .about, .tools) { padding-block: 56px; }
 html.mobile-site .quote { padding-block: 48px; }
 html.mobile-site .contact { padding-top: 56px; padding-bottom: 48px; }   /* (48 px: the drawing that used to sit here now closes the page) */
-/* the small mountain drawing closes the page, under the footer's last line (moved there by js/phone/sections.js) */
-html.mobile-site .footer > .contact__range { display: block; width: 100%; height: 90px; margin: 28px 0 0; }
+/* The small mountain drawing closes the page (moved to the footer's end by js/phone/sections.js): it lies
+   softly BEHIND "PRATUL.dev" and the copyright line, which rest over its peaks. Pinned to the footer's foot,
+   above the safe area; the footer's text sits on a layer in front of it. */
+html.mobile-site .footer > .contact__range {
+  position: absolute;
+  left: 0;
+  bottom: env(safe-area-inset-bottom, 0px);
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 150px;
+  margin: 0;
+  opacity: 0.7;
+  pointer-events: none;
+}
+html.mobile-site .footer__base { position: relative; z-index: 1; }
 
 /* ---------- Services: an editorial list (js/phone/sections.js) ----------
    Each service one large serif line between thin hairlines: no boxes, no icons. A tap opens its short
