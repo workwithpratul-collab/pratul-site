@@ -1,7 +1,7 @@
 // sections.js (phones only): the phone versions of the sections below the hero.
 //
-//   Services   the three services become an editorial list (tap a name to open its line), and a
-//              before/after picture you drag with your thumb (the café, before and after styling)
+//   Services   the three services become an editorial list (tap a name to open its line), and
+//              "one screen, many changes": a website built in a phone as you scroll (js/phone/morph.js)
 //   Process    the five steps become a stack of cards to swipe, with a tiny trail above (js/phone/steps.js)
 //   Work       a still painting of the ridge and its prayer flags at the foot (no moving layers)
 //   Tools      the ribbon keeps drifting; a tap pauses it, another tap lets it drift on
@@ -9,10 +9,11 @@
 // css/phone/phone.css only.
 
 import { initStepStack } from './steps.js';
+import { initMorph } from './morph.js';
 
 export function initPhoneSections() {
   initServiceList();
-  initCompare();
+  initMorph();
   initStepStack();
   initWorkPainting();
   initToolsTap();
@@ -56,46 +57,6 @@ function initServiceList() {
     const open = b.getAttribute('aria-expanded') !== 'true';
     buttons.forEach((_, j) => set(j, j === k ? open : false));
   });
-}
-
-// ---------- Services: the before / after picture ----------
-// The same café pictures and labels as the desktop's exploded website. Drag anywhere on the picture
-// (or use the arrow keys on its slider) to move the line between before and after.
-function initCompare() {
-  const cards = document.querySelector('.scards');
-  const src = document.querySelector('.svx-play__compare');
-  if (!cards || !src) return;
-  const labels = [...document.querySelectorAll('.svx-play__labels span')].map((s) => s.textContent.trim());
-  const after = src.querySelector(':scope > img')?.getAttribute('src');
-  const before = src.querySelector('[data-svx-before-img]')?.getAttribute('src');
-  if (!after || !before) return;
-  const fig = document.createElement('figure');
-  fig.className = 'ph-compare';
-  fig.innerHTML = `
-    <div class="ph-compare__labels" aria-hidden="true"><span>${labels[0] || ''}</span><span>${labels[1] || ''}</span></div>
-    <div class="ph-compare__box" style="--split: 50%">
-      <img src="${after}" alt="" width="346" height="236" loading="lazy" decoding="async" fetchpriority="low">
-      <div class="ph-compare__before"><img src="${before}" alt="" width="346" height="236" loading="lazy" decoding="async" fetchpriority="low"></div>
-      <span class="ph-compare__line" aria-hidden="true"><span class="ph-compare__knob">↔</span></span>
-      <input class="ph-compare__range" type="range" min="0" max="100" value="50" aria-label="${(labels[0] || 'Before')} and ${(labels[1] || 'after').toLowerCase()}">
-    </div>`;
-  cards.appendChild(fig);
-  const box = fig.querySelector('.ph-compare__box');
-  const range = fig.querySelector('.ph-compare__range');
-  const set = (pct) => {
-    const v = Math.min(Math.max(pct, 0), 100);
-    box.style.setProperty('--split', `${v}%`);
-    range.value = String(Math.round(v));
-  };
-  range.addEventListener('input', () => set(Number(range.value)));
-  // Thumb drags: sideways moves the line; up and down still scroll the page (css: touch-action pan-y).
-  let dragging = false;
-  const at = (e) => { const r = box.getBoundingClientRect(); set(((e.clientX - r.left) / r.width) * 100); };
-  box.addEventListener('pointerdown', (e) => { dragging = true; box.setPointerCapture?.(e.pointerId); at(e); });
-  box.addEventListener('pointermove', (e) => { if (dragging) at(e); });
-  const stop = () => { dragging = false; };
-  box.addEventListener('pointerup', stop);
-  box.addEventListener('pointercancel', stop);
 }
 
 // ---------- Work: a still painting of the ridge and its prayer flags ----------

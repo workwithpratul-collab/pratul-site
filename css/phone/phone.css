@@ -535,17 +535,81 @@ html.mobile-site .ph-svc__item.is-open .ph-svc__text { opacity: 1; transform: no
   html.mobile-site :is(.ph-svc__panel, .ph-svc__text, .ph-svc__name, .ph-svc__mark::before, .ph-svc__mark::after) { transition: none; }
 }
 
-/* ---------- Services: the before / after picture, dragged with the thumb ---------- */
-html.mobile-site .ph-compare { margin: 28px 0 0; }
-html.mobile-site .ph-compare__labels { display: flex; justify-content: space-between; margin-bottom: 8px; font-family: var(--font-altitude); font-size: 10px; letter-spacing: 0.14em; color: var(--lavender); }
-html.mobile-site .ph-compare__box { position: relative; overflow: hidden; aspect-ratio: 346 / 236; border-radius: 16px; background: var(--dusk); box-shadow: inset 0 0 0 1px var(--hair); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-html.mobile-site .ph-compare__box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-html.mobile-site .ph-compare__before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--split)) 0 0); }
-html.mobile-site .ph-compare__line { position: absolute; top: 0; bottom: 0; left: var(--split); width: 2px; margin-left: -1px; background: var(--cream); pointer-events: none; }
-html.mobile-site .ph-compare__knob { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 44px; height: 44px; translate: -50% -50%; border-radius: 50%; background: var(--cream); color: var(--night); font-size: 18px; box-shadow: 0 6px 18px -6px var(--night); }
-/* (the slider is there for keyboards and screen readers; the thumb drags the picture itself) */
-html.mobile-site .ph-compare__range { position: absolute; inset: auto 0 0; width: 100%; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
-html.mobile-site .ph-compare__box:has(.ph-compare__range:focus-visible) { outline: 2px solid var(--cream); outline-offset: 3px; }
+/* ---------- Services: "one screen, many changes" (js/phone/morph.js) ----------
+   A tall box (the phone's height plus 1.5 screens) with the phone "sticky" inside it: the browser's own
+   scrolling moves through the film, nothing holds the page. The phone is a dusk frame; its screen is the
+   little "Aurel" website (the desktop's example client site), drawn in the desktop layers' colours. */
+html.mobile-site .ph-morph {
+  --pm-h: min(64svh, 560px);                 /* the phone's height */
+  --pm-w: calc(var(--pm-h) * 0.5);           /* (a phone's shape: about 1 : 2) */
+  position: relative;
+  height: calc(var(--pm-h) + 72px + 150svh);
+  margin-top: 36px;
+}
+html.mobile-site .ph-morph__stick {
+  position: sticky;
+  /* centred in the screen, above the thumb bar */
+  top: max(64px, calc((100svh - var(--pm-h) - 72px - 76px) / 2));
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+}
+html.mobile-site .ph-morph__phone { width: var(--pm-w); height: var(--pm-h); padding: 7px; border-radius: 30px; background: var(--dusk); box-shadow: inset 0 0 0 1px var(--hair-strong), 0 30px 60px -30px var(--svx-shadow); perspective: 900px; }
+html.mobile-site .ph-morph__flip { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+html.mobile-site .ph-morph__screen { position: absolute; inset: 0; overflow: hidden; border-radius: 23px; background: var(--svx-panel); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+html.mobile-site .ph-morph__back { transform: rotateY(180deg); }
+html.mobile-site .ph-morph__page { position: absolute; inset: 0; }
+/* the grey boxes of the wireframe */
+html.mobile-site .ph-morph__wire { position: absolute; border-radius: 4px; background: color-mix(in srgb, var(--lavender) 22%, var(--svx-panel)); transform-origin: 0 0; }
+html.mobile-site .ph-morph__wire[data-b="nav"], html.mobile-site .ph-morph__wire[data-b="foot"] { border-radius: 0; background: color-mix(in srgb, var(--lavender) 12%, var(--svx-panel)); }
+/* the colour design */
+html.mobile-site .ph-morph__site { position: absolute; inset: 0; opacity: 0; container-type: inline-size; }
+html.mobile-site .pm-b { position: absolute; }
+html.mobile-site .pm-photo { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+html.mobile-site .pm-nav { display: flex; align-items: center; justify-content: space-between; padding: 0 7cqw; background: var(--svx-layer); box-shadow: inset 0 -1px 0 var(--hair); }
+html.mobile-site .pm-logo { font-family: var(--font-display); font-size: 5.6cqw; letter-spacing: 0.08em; color: var(--cream); }
+html.mobile-site .pm-menu { display: grid; gap: 1.6cqw; width: 6cqw; }
+html.mobile-site .pm-menu i { display: block; height: 1px; background: var(--cream); }
+html.mobile-site .pm-hero { overflow: hidden; background: var(--svx-photo-bg); }
+html.mobile-site .pm-hero::after { content: ""; position: absolute; inset: 0; background: var(--svx-veil); opacity: 0.55; }
+html.mobile-site .pm-title { font-family: var(--font-display); font-size: 10.4cqw; line-height: 1.02; color: var(--cream); }
+html.mobile-site .pm-title i { font-style: normal; opacity: 0; }
+html.mobile-site .pm-line { font-family: var(--font-altitude); font-size: 3.1cqw; letter-spacing: 0.06em; color: var(--svx-quiet); white-space: nowrap; }
+html.mobile-site .pm-button { display: grid; place-items: center; border-radius: 999px; background: var(--amber); color: var(--night); font-size: 3.8cqw; font-weight: 600; }
+html.mobile-site .pm-card { display: grid; grid-template-rows: 1fr auto; overflow: hidden; border-radius: 3cqw; background: var(--svx-layer); box-shadow: inset 0 0 0 1px var(--hair); }
+html.mobile-site .pm-card > .pm-photo { min-height: 0; }
+html.mobile-site .pm-card__row { display: flex; align-items: center; justify-content: space-between; gap: 2cqw; padding: 2.4cqw 3cqw; font-size: 3.4cqw; color: var(--cream); }
+html.mobile-site .pm-add { display: grid; font-size: 3cqw; color: var(--amber); }
+html.mobile-site .pm-add b { grid-area: 1 / 1; font-weight: 600; transition: opacity 0.3s var(--ease-out); }
+html.mobile-site .pm-add b + b, html.mobile-site .pm-add.is-on b:first-child { opacity: 0; }
+html.mobile-site .pm-add.is-on b + b { opacity: 1; }
+html.mobile-site .pm-book { display: grid; align-content: center; gap: 2.6cqw; padding: 0 4cqw; border-radius: 3cqw; background: var(--svx-layer); box-shadow: inset 0 0 0 1px var(--hair); }
+html.mobile-site .pm-book__label { font-family: var(--font-altitude); font-size: 2.9cqw; letter-spacing: 0.1em; color: var(--svx-quiet); }
+html.mobile-site .pm-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1.4cqw; }
+html.mobile-site .pm-days span { display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; font-size: 3.2cqw; color: var(--lavender); transition: background 0.3s var(--ease-out), color 0.3s var(--ease-out); }
+html.mobile-site .pm-days .pm-pick.is-on { background: var(--amber); color: var(--night); }
+html.mobile-site .pm-book__ask { justify-self: start; padding: 1.4cqw 4cqw; border: 1px solid var(--hair-strong); border-radius: 999px; font-size: 3.2cqw; color: var(--cream); }
+html.mobile-site .pm-foot { display: grid; place-items: center; background: var(--svx-layer); font-family: var(--font-altitude); font-size: 3cqw; color: var(--svx-quiet); }
+/* the score (Speed) */
+html.mobile-site .pm-score { position: absolute; left: 50%; top: 42%; display: grid; place-items: center; align-content: center; width: 46%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: color-mix(in srgb, var(--night) 88%, transparent); box-shadow: inset 0 0 0 2px var(--amber); color: var(--cream); opacity: 0; container-type: inline-size; }
+html.mobile-site .pm-score__n { font-family: var(--font-display); font-size: 34cqw; line-height: 1; color: var(--amber); }
+html.mobile-site .pm-score__k { margin-top: 2cqw; font-family: var(--font-altitude); font-size: 9cqw; letter-spacing: 0.14em; text-transform: uppercase; color: var(--lavender); }
+/* the code, on the back */
+html.mobile-site .pm-code { display: grid; align-content: center; gap: 1.6em; height: 100%; padding: 0 9%; font-family: var(--font-altitude); font-size: 10.5px; line-height: 1.5; color: var(--lavender); overflow-wrap: anywhere; }
+html.mobile-site .pm-code b { font-weight: 400; color: var(--amber); }
+html.mobile-site .pm-code__note { color: var(--svx-faint); }
+/* the label under the phone: the change happening now */
+html.mobile-site .ph-morph__label { display: grid; width: 100%; min-height: 56px; margin: 0; text-align: center; }
+html.mobile-site .ph-morph__label span { grid-area: 1 / 1; font-size: 15px; line-height: 1.45; color: var(--lavender); opacity: 0; transform: translateY(6px); transition: opacity 0.35s var(--ease-out), transform 0.45s var(--ease-out); }
+html.mobile-site .ph-morph__label b { font-family: var(--font-altitude); font-weight: 400; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber); }
+html.mobile-site .ph-morph__label span.is-on { opacity: 1; transform: none; }
+/* (the list of changes: for screen readers while the film plays; shown, under the phone, for "reduce motion") */
+html.mobile-site .ph-morph:not(.is-still) .ph-morph__list { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+html.mobile-site .ph-morph.is-still { height: auto; }
+html.mobile-site .ph-morph.is-still .ph-morph__stick { position: static; }
+html.mobile-site .ph-morph.is-still .ph-morph__label { display: none; }
+html.mobile-site .ph-morph__list { display: grid; gap: 6px; width: 100%; margin: 4px 0 0; padding: 0 0 0 1.2em; font-size: 15px; line-height: 1.45; color: var(--lavender); }
+html.mobile-site .ph-morph__list b { font-weight: 600; color: var(--cream); }
 
 /* ---------- Process: a stack of cards to swipe, with a tiny trail above (js/phone/steps.js) ---------- */
 html.mobile-site .process { height: auto; }
