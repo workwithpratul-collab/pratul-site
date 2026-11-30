@@ -14,7 +14,8 @@
 // buffers the line simply waits; the next Trail comes when the leading video has played to its end.
 // The next Trail's videos are fetched ahead (their first details at once, the rest halfway through).
 //
-// The devices are sized here, from the space on screen and each video's real shape, so the whole
+// The devices are sized here, from the space on screen and each video's real shape (the laptop at the left,
+// the phone in front of its lower right corner), so the whole
 // website frame always shows (never cropped) and nothing is cut off at the screen's edges.
 //
 // The words come from the page itself (the Work cards and the case studies), so nothing new is
@@ -228,23 +229,20 @@ export function initTrails({ root = '' } = {}) {
     els.phone.parentElement.style.aspectRatio = String(aP);
     const room = W - 2 * edge;
     if (t.phone) {
-      // The laptop across the top (as wide as the stage allows, its base 4% wider each side), and the
-      // phone under it, centred, standing just in front of the laptop's base: neither covers the
-      // other's screen, so both websites show whole. The phone takes the height that's left (at most
-      // about half the width); on a short stage both shrink together until the phone has room.
-      const OVER = 6;   // px the phone overlaps the laptop's base
-      const phoneW = (h) => h / ((1 - 0.09) / aP + 0.09);   // (the width of a phone this tall)
-      let lw = room / 1.08, pw = 0, L = null;
-      for (let k = 1; k > 0.4; k -= 0.04) {
-        lw = (room / 1.08) * k;
-        L = laptopSize(lw);
-        pw = Math.min(room * 0.5, phoneW(H - (L.lh + L.base) + OVER - 6));
-        if (pw >= room * 0.34 * k) break;
-      }
-      const ph = phoneSize(pw).ph;
-      const y0 = Math.max(0, (H - (L.lh + L.base - OVER + ph)) / 2);
-      put(els.laptopBox, (W - lw) / 2, y0, lw);
-      put(els.phoneBox, (W - pw) / 2, y0 + L.lh + L.base - OVER, pw);
+      // Laptop at the left (its base 4% wider each side), the phone in front of its lower right corner,
+      // standing a little lower: the pair is `room` wide. If the pair is taller than the stage, both
+      // shrink together (k) and the pair stays centred, so both always fit whole, between the bars and
+      // the close button above and the hook line and "View case study" below.
+      const fit = (k) => {
+        const lw = room * 0.8 * k, pw = room * 0.38 * k;
+        const L = laptopSize(lw), P = phoneSize(pw), drop = L.lh * 0.4;
+        return { lw, pw, drop, h: Math.max(L.lh + L.base, drop + P.ph) };
+      };
+      const k = Math.min(1, (H - 8) / fit(1).h);
+      const f = fit(k);
+      const left = (W - room * k) / 2, y0 = (H - f.h) / 2;
+      put(els.laptopBox, left + f.lw * 0.04, y0, f.lw);
+      put(els.phoneBox, left + room * k - f.pw, y0 + f.drop, f.pw);
     } else {
       // The laptop alone, centred, with "Best viewed on a laptop" under it and the quote at the foot.
       const quoteH = t.quote ? els.quote.offsetHeight + 20 : 0;
