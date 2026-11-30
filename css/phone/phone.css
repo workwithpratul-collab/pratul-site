@@ -707,6 +707,17 @@ html.mobile-site .contact__actions { display: grid; gap: 10px; }
 html.mobile-site .contact__actions .btn { width: 100%; min-height: 52px; justify-content: center; }
 html.mobile-site .form__actions .btn { min-height: 52px; }
 
+/* ---------- Contact: "Have a project in mind?", bigger, and one amber "Yes" (js/phone/askform.js) ----------
+   (its paragraph is not shown on phones; the form stays closed until "Yes" is tapped, then opens smoothly) */
+html.mobile-site .contact__inner .lead.m-only { display: none; }
+html.mobile-site .contact__inner .heading.m-only { font-size: clamp(46px, 13vw, 60px); line-height: 1.02; }
+html.mobile-site .ph-yes { min-width: 148px; min-height: 56px; margin-top: 28px; justify-content: center; font-size: 18px; }
+html.mobile-site .ph-yes[hidden] { display: none; }
+html.mobile-site .form.is-ask { transition: opacity 0.5s var(--ease-out), translate 0.6s var(--ease-out); }
+html.mobile-site .form.is-ask.is-closed { display: none; }
+@starting-style { html.mobile-site .form.is-ask { opacity: 0; translate: 0 14px; } }
+@media (prefers-reduced-motion: reduce) { html.mobile-site .form.is-ask { transition: none; } }
+
 /* ---------- Contact: the form, one question at a time (js/phone/askform.js) ---------- */
 /* (everything the form held before is put away: its fields now live inside the steps) */
 html.mobile-site .form.is-ask > :not(.ph-ask) { display: none; }

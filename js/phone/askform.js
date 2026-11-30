@@ -276,4 +276,29 @@ export function initAskForm() {
   }, true);
 
   go(0, { focus: false });
+
+  // ---------- "Yes": the only thing under the heading at first ----------
+  // "Have a project in mind?" and one amber "Yes". Nothing of the form shows until it's tapped; then
+  // the form opens smoothly on its first question, and the focus moves to the name field.
+  const yes = document.createElement('button');
+  yes.type = 'button';
+  yes.className = 'btn btn--primary ph-yes';
+  yes.textContent = 'Yes';
+  yes.setAttribute('aria-expanded', 'false');
+  yes.setAttribute('aria-controls', 'contact-form');
+  form.before(yes);
+  form.classList.add('is-closed');
+  let opened = false;
+  const openAsk = (focus = true) => {
+    if (opened) return;
+    opened = true;
+    yes.setAttribute('aria-expanded', 'true');
+    yes.hidden = true;
+    form.classList.remove('is-closed');
+    go(0, { focus: false });
+    if (focus) name.focus({ preventScroll: true });
+  };
+  yes.addEventListener('click', () => openAsk());
+  // (the site's placeholder links open the form on their own, js/pages/pages.js: open it here too)
+  new MutationObserver(() => { if (form.classList.contains('is-open')) openAsk(false); }).observe(form, { attributes: true, attributeFilter: ['class'] });
 }
