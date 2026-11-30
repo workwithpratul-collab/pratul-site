@@ -493,6 +493,10 @@ html.mobile-site .ph-swipe {
   margin: 0 calc(-1 * var(--page-gutter));
   padding: 4px var(--page-gutter) 6px;
   overflow-x: auto;
+  /* Sideways only. (With overflow-x: auto the row would also scroll up and down by the few pixels its
+     cards rise in from; a vertical swipe that started on a card then scrolled the row, not the page,
+     and the page seemed stuck. Hidden here, every vertical swipe goes to the page.) */
+  overflow-y: hidden;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scroll-padding-inline: var(--page-gutter);
