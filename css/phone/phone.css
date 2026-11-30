@@ -643,8 +643,7 @@ html.mobile-site .ph-note {
 }
 html.mobile-site .ph-note.is-shown { opacity: 1; translate: -50% 0; }
 
-/* Gentle settling: the main sections ease to their start when a scroll ends near it. "Proximity" only
-   (it never holds the page), and not on the long reading sections (About, the case studies). */
-html.mobile-site { scroll-snap-type: y proximity; scroll-padding-top: 0; }
-html.mobile-site :is(.hero, #services, #work, #process, #tools, #contact) { scroll-snap-align: start; }
-html.mobile-site.ph-trail-open, html.mobile-site.ph-menu-open { scroll-snap-type: none; }
+/* No vertical snapping on phones: the page scrolls freely, exactly as far as the thumb flings it.
+   (Section snapping used to live here; on real Android phones it caught the page and pulled it back.
+   Only the sideways card rows still snap, inside their own row.) Anchor jumps land at the section's top. */
+html.mobile-site { scroll-snap-type: none; scroll-padding-top: 0; }
