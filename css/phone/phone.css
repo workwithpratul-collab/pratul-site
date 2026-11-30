@@ -163,3 +163,109 @@ html.mobile-site :is(.skip-film, .hero__replay, .camp-ui, .m-progress) { display
   html.mobile-site .phone-summit { transition: none; }
   html.mobile-site.ph-arrived :is(.hero__title .line, .hero__actions) { animation: none; }
 }
+
+/* =====================================================================
+   2. TOP BAR, MENU, ALTITUDE METER, THUMB BAR (js/phone/nav.js)
+   ===================================================================== */
+
+/* ---------- The top bar: slim, the wordmark and the menu button; away while you scroll down ---------- */
+html.mobile-site .nav {
+  height: var(--ph-bar);
+  padding: 0 var(--ph-gutter);
+  transition: transform 520ms var(--ease-out), background var(--t-base) var(--ease-arrive), box-shadow var(--t-base) var(--ease-arrive);
+}
+html.mobile-site .nav.ph-away:not(.is-open) { transform: translateY(-100%); }
+html.mobile-site .nav__name { font-size: 27px; }
+html.mobile-site .nav__menu { width: 48px; height: 48px; margin-right: -12px; }
+/* (no blur on phones: a plain see-through colour instead) */
+html.mobile-site .nav.is-solid { background: var(--ph-glass); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: inset 0 -1px 0 var(--hair); }
+html.mobile-site .nav.is-open { background: transparent; box-shadow: none; }
+
+/* ---------- The thumb bar: "Book a call" and "WhatsApp" at the foot of the screen ---------- */
+html.mobile-site .ph-thumb {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 25;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 10px var(--ph-gutter) calc(10px + var(--ph-safe-bottom));
+  background: var(--ph-glass);
+  box-shadow: inset 0 1px 0 var(--hair);
+  transform: translateY(105%);
+  visibility: hidden;
+  transition: transform 420ms var(--ease-out), visibility 420ms;
+}
+html.mobile-site .ph-thumb.is-shown { transform: none; visibility: visible; }
+html.mobile-site .ph-thumb .btn { min-height: 48px; justify-content: center; gap: 8px; padding-inline: 12px; font-size: 15px; }
+html.mobile-site .ph-thumb__chat { border: 1px solid var(--hair-strong); background: transparent; color: var(--cream); }
+html.mobile-site .ph-thumb__icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- The altitude meter: a thin line down the right edge, base camp to summit ---------- */
+html.mobile-site .ph-meter {
+  position: fixed;
+  right: 0;
+  top: calc(var(--ph-bar) + 28px);
+  bottom: calc(104px + var(--ph-safe-bottom));
+  z-index: 20;
+  width: 14px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.5s var(--ease-flow), visibility 0.5s;
+}
+html.mobile-site .ph-meter.is-shown { opacity: 1; visibility: visible; }
+html.mobile-site:is(.ph-menu-open, .ph-trail-open) .ph-meter { opacity: 0; visibility: hidden; }
+html.mobile-site .ph-meter__line { position: absolute; right: 5px; top: 0; bottom: 0; width: 1px; background: var(--hair); }
+html.mobile-site .ph-meter__fill { position: absolute; inset: 0; background: var(--amber); transform: scaleY(0); transform-origin: top; opacity: 0.8; }
+/* each camp: a small dot on the line, with a thumb-sized (invisible) tap area around it */
+html.mobile-site .ph-meter__camp-dot {
+  position: absolute;
+  right: -12px;
+  top: calc(var(--at, 0) * 100%);
+  width: 34px;
+  height: 34px;
+  margin-top: -17px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+html.mobile-site .ph-meter__camp-dot::before {
+  content: "";
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin-top: -2.5px;
+  border-radius: 50%;
+  background: var(--night);
+  box-shadow: 0 0 0 1px var(--lavender);
+  transition: background var(--t-fast) var(--ease-arrive), box-shadow var(--t-fast) var(--ease-arrive);
+}
+html.mobile-site .ph-meter__camp-dot.is-passed::before { background: var(--amber); box-shadow: 0 0 0 1px var(--amber); }
+html.mobile-site .ph-meter__camp-dot[aria-current]::before { box-shadow: 0 0 0 3px color-mix(in srgb, var(--amber) 35%, transparent); }
+html.mobile-site .ph-meter__camp-dot:focus-visible { outline: none; }
+html.mobile-site .ph-meter__camp-dot:focus-visible::before { box-shadow: 0 0 0 2px var(--cream); }
+/* the altitude, running down the line beside the marker (in the page's edge margin, never over text) */
+html.mobile-site .ph-meter__now {
+  position: absolute;
+  right: 0;
+  top: calc(var(--at, 0) * 100%);
+  display: flex;
+  gap: 8px;
+  writing-mode: vertical-rl;
+  transform: translate(-6px, 8px);
+  font-family: var(--font-altitude);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--lavender);
+}
+html.mobile-site .ph-meter__camp { color: var(--amber); opacity: 0; transition: opacity 0.4s var(--ease-flow); }
+html.mobile-site .ph-meter.is-moving .ph-meter__camp { opacity: 1; }

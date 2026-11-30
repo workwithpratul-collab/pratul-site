@@ -124,3 +124,7 @@ if (document.documentElement.dataset.mode === 'film') {
   nav.addEventListener('focusout', (e) => { navFocused = nav.contains(e.relatedTarget); updateNav(); });
   updateNav();
 }
+
+// ---------- Phones: the phone's own top bar, thumb bar and touches (js/phone/phone.js) ----------
+// Loaded only on phones (and "calm"): the desktop page never runs it.
+if (document.documentElement.dataset.mode !== 'film') import('./phone/phone.js');

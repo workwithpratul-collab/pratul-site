@@ -8,6 +8,8 @@
 //   4. the other sections, phone versions (js/phone/sections.js)
 //   6. small comforts: share, copy, data saver, a gentle buzz (js/phone/extras.js)
 
+import { initPhoneNav } from './nav.js';
+
 const html = document.documentElement;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const params = new URLSearchParams(location.search);
@@ -88,8 +90,14 @@ async function startSummit() {
   }
 }
 
-html.classList.add('ph-intro');
-runLoader();
-// The live summit is built after the first paint, at low priority: the words and the still come first.
-if ('requestIdleCallback' in window) requestIdleCallback(startSummit, { timeout: 800 });
-else setTimeout(startSummit, 200);
+// ---------- Start ----------
+const home = !!hero;   // (the home page; the case study page has no hero)
+if (home) {
+  html.classList.add('ph-intro');
+  runLoader();
+  // The live summit is built after the first paint, at low priority: the words and the still come first.
+  if ('requestIdleCallback' in window) requestIdleCallback(startSummit, { timeout: 800 });
+  else setTimeout(startSummit, 200);
+}
+// 2. The top bar, the altitude meter and the thumb bar. ("Book a call" goes where the menu's does.)
+initPhoneNav({ home, contactHref: document.querySelector('.nav__book')?.getAttribute('href') || '#contact' });
