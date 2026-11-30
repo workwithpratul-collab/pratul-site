@@ -195,3 +195,11 @@
   .browser { border-radius: 10px; }
   .browser__bar { height: 30px; }
 }
+
+/* Olive & Ember only: less space between its video and Key decisions */
+#olive-ember .beat--wide:has(+ .beat .decisions) { padding-bottom: 30px; }
+#olive-ember .beat--wide + .beat:has(.decisions) { padding-top: 30px; }
+
+/* Olive & Ember only: less space between its "Concept" line and "What ties them together" */
+#olive-ember { padding-bottom: 0; }
+#olive-ember .chapter__end { padding-bottom: 60px; }
