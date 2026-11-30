@@ -140,28 +140,6 @@
 .browser__url { justify-self: center; max-width: 100%; overflow: hidden; padding: 4px 16px; border-radius: 999px; background: color-mix(in srgb, var(--night) 70%, transparent); font-family: var(--font-altitude); font-size: 11px; letter-spacing: 0.04em; color: var(--lavender-quiet); white-space: nowrap; text-overflow: ellipsis; }
 .browser__screen { position: relative; aspect-ratio: 16 / 10; background: var(--night); }
 .recording__video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
-/* Under "reduce motion" the recordings don't play on their own: the still, with a play button. */
-.recording__toggle {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  display: grid;
-  place-items: center;
-  width: 72px;
-  height: 72px;
-  translate: -50% -50%;
-  border: 1px solid var(--hair-strong);
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--night) 72%, transparent);
-  color: var(--cream);
-  cursor: pointer;
-  transition: border-color var(--t-fast) var(--ease-arrive), background var(--t-fast) var(--ease-arrive);
-}
-.recording__toggle .i { width: 26px; height: 26px; }
-.recording__toggle:hover, .recording__toggle:focus-visible { border-color: var(--amber); }
-.recording__toggle:focus-visible { outline: var(--focus-ring); outline-offset: 3px; }
-.recording.is-playing .recording__toggle { opacity: 0; }
-.recording.is-playing .recording__toggle:focus-visible, .recording.is-playing:hover .recording__toggle { opacity: 1; }
 .recording figcaption { margin-top: 16px; text-align: center; font-size: 14px; line-height: 1.5; color: var(--lavender-quiet); }
 
 /* ---------- Key decisions: three side by side, numbered ---------- */

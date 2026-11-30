@@ -4,7 +4,7 @@
 //      into view (the hidden starting state is in css/cases.css, switched on in the page's <head>).
 //   2. The recordings: each video downloads only when it comes near the screen (its picture first,
 //      then the video), plays (muted, looping) only while you can see it, and pauses when you can't.
-//      Under "reduce motion" nothing plays by itself: you see the still, with a play button.
+//      Under "reduce motion" nothing plays by itself: you see the still.
 //   3. The phone menu of the top bar (the same behaviour as on the home page).
 //   4. The top bar on desktop: it slides away as you read, and back when you scroll up (js/nav-hide.js).
 
@@ -31,7 +31,6 @@ if (document.documentElement.classList.contains('cases-fade')) {
 // ---------- 2. The recordings ----------
 for (const video of document.querySelectorAll('.recording__video')) {
   const figure = video.closest('.recording');
-  const toggle = figure.querySelector('.recording__toggle');
   let loaded = false;
   let wanted = false;   // (is it meant to be playing right now?)
   // Swap in the real addresses (kept in data- attributes so nothing downloads with the page).
@@ -63,17 +62,9 @@ for (const video of document.querySelectorAll('.recording__video')) {
     io.disconnect();
   }, { rootMargin: '120% 0px' }).observe(video);
 
-  if (reduceMotion) {
-    // The still and a play button; pressing it plays the recording (and pressing again pauses it).
-    toggle.hidden = false;
-    const label = toggle.getAttribute('aria-label');
-    const icon = toggle.querySelector('use');
-    toggle.addEventListener('click', () => {
-      if (video.paused) { play(); toggle.setAttribute('aria-label', label.replace('Play', 'Pause')); icon.setAttribute('href', '#i-pause'); }
-      else { pause(); toggle.setAttribute('aria-label', label); icon.setAttribute('href', '#i-play'); }
-    });
-  } else {
-    // Plays while at least a third of it is on screen; pauses as soon as it leaves.
+  // Plays while at least a third of it is on screen; pauses as soon as it leaves.
+  // (Under "reduce motion" nothing plays by itself: the still stays.)
+  if (!reduceMotion) {
     new IntersectionObserver((entries) => (latest(entries).isIntersecting ? play() : pause()), { threshold: 0.35 }).observe(video);
   }
 }
