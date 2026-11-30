@@ -551,3 +551,40 @@ html.mobile-site .footer__col a { font-size: 16px; }
 html.mobile-site .ribbon.ph-paused { outline: none; }
 html.mobile-site .ribbon:focus-visible { outline: none; }
 html.mobile-site .footer__art::before { height: 44px; }   /* (a shorter fade at its top, so it never covers the trekker's head) */
+
+/* =====================================================================
+   5. THE CASE STUDY PAGE (case-studies/index.html)
+   ===================================================================== */
+/* (the same phone top bar, thumb bar and behaviour: js/cases.js loads js/phone/phone.js on phones) */
+html.mobile-site .cases { padding-top: var(--ph-bar); }
+html.mobile-site .cases-open { min-height: 0; padding: 40px 0 32px; gap: 28px; }
+html.mobile-site .chapter { padding-bottom: 16px; }
+html.mobile-site .chapter__open { min-height: 0; padding-top: 48px; padding-bottom: 8px; gap: 12px; }
+html.mobile-site .beat { padding-block: 32px; }
+html.mobile-site .beat__words--after { margin-top: 28px; }
+html.mobile-site .beat__text { margin-top: 14px; font-size: 17px; }
+html.mobile-site .chapter-quote { padding-block: 28px; }
+html.mobile-site .chapter__end { padding: 22px 0 28px; }
+html.mobile-site .cases-close { padding: 32px 0 56px; }
+/* No laptop browser frame around the recordings: each one fits the screen's width, never cut off */
+html.mobile-site .cases .recording { width: 100%; margin: 24px 0 0; }
+html.mobile-site .cases .browser { border: 0; border-radius: 0; background: none; box-shadow: none; }
+html.mobile-site .cases .browser__bar { display: none; }
+html.mobile-site .cases .browser__screen { aspect-ratio: 16 / 10; border-radius: 0; }
+html.mobile-site .cases .recording__video { object-fit: contain; }
+html.mobile-site .cases .recording figcaption { margin-top: 10px; padding-inline: var(--page-gutter); font-size: 13px; }
+/* Key decisions: one under another */
+html.mobile-site .decisions { grid-template-columns: 1fr; gap: 22px; margin-top: 20px; padding-top: 22px; }
+html.mobile-site .decisions h3 { font-size: 24px; }
+
+/* =====================================================================
+   7. PHONE-WIDE: tap feedback instead of hover
+   ===================================================================== */
+/* A phone has no hover: everything that answers the mouse on desktop answers a press here. */
+html.mobile-site .btn { transition: transform var(--t-fast) var(--ease-arrive), background var(--t-fast) var(--ease-arrive), opacity var(--t-fast) var(--ease-arrive); }
+html.mobile-site .btn:active { transform: scale(0.97); }
+html.mobile-site :is(.nav__links a, .footer__col a, .btn-link, .chapter__links a, .scard, .wcard__link):active { opacity: 0.72; }
+html.mobile-site .cases-index a:active { padding-left: 12px; }
+html.mobile-site .cases-index a:active .cases-index__name { color: var(--amber); }
+html.mobile-site .scard:active { border-color: var(--hair-strong); }
+html.mobile-site .ph-meter__camp-dot:active::before { box-shadow: 0 0 0 4px color-mix(in srgb, var(--amber) 40%, transparent); }
