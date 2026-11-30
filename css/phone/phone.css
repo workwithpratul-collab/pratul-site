@@ -151,11 +151,10 @@ html.mobile-site .hero__move {
 html.mobile-site.ph-live .hero__move { color: transparent; transition: color 0.9s var(--ease-flow) 0.9s; }
 /* "business forward": in front of the range, just under the line where "move" disappears */
 html.mobile-site .hero__l3 { margin-top: calc(-0.11 * var(--ph-move)); }
-/* A soft dusk behind the words, so they read against the bright sunrise sky (the sky elsewhere stays open) */
+/* Nothing dark behind the words: only a soft fade at the top (under the top bar) and at the foot (under
+   the buttons). The small lines carry their own soft text-shadow; "move" has none. */
 html.mobile-site .hero__shade {
-  background:
-    radial-gradient(70% 22% at 30% 40%, var(--ph-shade-soft), transparent 75%),
-    linear-gradient(180deg, var(--ph-shade) 0, transparent 22%, transparent 70%, var(--ph-shade-soft) 84%, var(--ph-shade) 100%);
+  background: linear-gradient(180deg, var(--ph-shade) 0, transparent 22%, transparent 70%, var(--ph-shade-soft) 84%, var(--ph-shade) 100%);
 }
 
 /* The two buttons: at the foot of the first screen, full width, easy for a thumb. */

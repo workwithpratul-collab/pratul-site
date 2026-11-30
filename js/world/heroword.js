@@ -37,7 +37,9 @@ const TOP_BAND = [0.45, 0.22];   // [how much at the very top, how far down it f
 // letters. [how much at the centre, how far past the letters' box it reaches (mock-up px: x, y)]
 const WORD_POOL = [0.55, 170, 120];
 
-export function createHeroWord({ el, inner }) {
+// shade: false leaves out shape 1 (the sky's shade and the pool behind the word). The phone's summit
+// asks for that: on a phone nothing dark sits behind the headline. Desktop leaves it on (the default).
+export function createHeroWord({ el, inner, shade: withShade = true }) {
   // ---------- The picture of the word ----------
   const canvas = document.createElement('canvas');
   const texture = new THREE.CanvasTexture(canvas);
@@ -131,6 +133,7 @@ export function createHeroWord({ el, inner }) {
   const word = new THREE.Mesh(geometry, wordMaterial);
   shade.frustumCulled = word.frustumCulled = false;
   shade.renderOrder = 0;
+  shade.visible = withShade;
   word.renderOrder = 1;   // (the word over the shade)
   const scene = new THREE.Scene();
   scene.add(shade, word);

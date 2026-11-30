@@ -89,7 +89,8 @@ export async function createPhoneSummit({ hero, onSlow, still = false }) {
   const motes = createMotes(scene);
   scene.traverse((o) => { if (o.isPoints) o.geometry.setDrawRange(0, MOTES_ON_PHONES); });
   const trekker = createTrekker(scene, renderer, camera, { clips: CLIPS, clipFile: 'assets/animations/clips.bin' });
-  const heroWord = createHeroWord({ el: hero.querySelector('.hero__move'), inner: hero.querySelector('.hero__inner') });
+  // (shade: false: on phones nothing dark is painted behind the words, only the word itself)
+  const heroWord = createHeroWord({ el: hero.querySelector('.hero__move'), inner: hero.querySelector('.hero__inner'), shade: false });
 
   sky.applyMood();
   mountains.userData.applyMood();
