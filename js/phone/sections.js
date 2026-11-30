@@ -1,6 +1,6 @@
 // sections.js (phones only): the phone versions of the sections below the hero.
 //
-//   Services   the three service cards become a row to swipe through (dots below), and a
+//   Services   the three services become an editorial list (tap a name to open its line), and a
 //              before/after picture you drag with your thumb (the café, before and after styling)
 //   Process    the five steps become a stack of cards to swipe, with a tiny trail above (js/phone/steps.js)
 //   Work       a still painting of the ridge and its prayer flags at the foot (no moving layers)
@@ -8,42 +8,53 @@
 // All the words come from the page itself. About, testimonial, contact and footer are restyled in
 // css/phone/phone.css only.
 
-import { reduceMotion } from './env.js';
 import { initStepStack } from './steps.js';
 
 export function initPhoneSections() {
-  const services = document.querySelector('.scards__list');
-  if (services) swipeRow(services, 'Service');
+  initServiceList();
   initCompare();
   initStepStack();
   initWorkPainting();
   initToolsTap();
 }
 
-// ---------- A row to swipe through, with dots below ----------
-// (the row scrolls sideways and snaps to each card: css/phone/phone.css; the dots follow, and a tap on
-// one goes to its card)
-function swipeRow(list, noun) {
-  const items = [...list.children];
-  if (items.length < 2) return;
-  list.classList.add('ph-swipe');
-  const dots = document.createElement('div');
-  dots.className = 'ph-dots';
-  dots.setAttribute('role', 'group');
-  dots.setAttribute('aria-label', `${noun}s`);
-  dots.innerHTML = items.map((_, i) => `<button type="button" class="ph-dots__dot" aria-label="${noun} ${i + 1} of ${items.length}"></button>`).join('');
-  list.after(dots);
-  const buttons = [...dots.children];
-  const mark = (i) => buttons.forEach((b, k) => (k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
-  mark(0);
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) mark(items.indexOf(e.target));
-  }, { root: list, threshold: 0.6 });
-  items.forEach((it) => io.observe(it));
-  dots.addEventListener('click', (e) => {
-    const i = buttons.indexOf(e.target.closest('.ph-dots__dot'));
-    if (i < 0) return;
-    list.scrollTo({ left: items[i].offsetLeft - list.offsetLeft - parseFloat(getComputedStyle(list).paddingLeft || 0), behavior: reduceMotion ? 'auto' : 'smooth' });
+// ---------- Services: an editorial list ----------
+// Each service is one large serif line, with a hairline between them: no boxes, no icons. Tapping a name
+// opens its short description (the card's own words) and closes the one that was open; tapping it again
+// closes it. Each name is a real button that says whether it's open (aria-expanded).
+function initServiceList() {
+  const cards = [...document.querySelectorAll('.scards__list .scard')];
+  if (!cards.length) return;
+  const list = document.createElement('ul');
+  list.className = 'ph-svc';
+  list.setAttribute('role', 'list');
+  list.innerHTML = cards.map((c, i) => {
+    const name = c.querySelector('.scard__name');
+    return `
+    <li class="ph-svc__item">
+      <h3 class="ph-svc__head"><button class="ph-svc__name" type="button" aria-expanded="false" aria-controls="ph-svc-${i}">
+        <span>${name?.innerHTML || ''}</span><span class="ph-svc__mark" aria-hidden="true"></span></button></h3>
+      <div class="ph-svc__panel" id="ph-svc-${i}" role="region" aria-label="${name?.textContent.trim() || ''}">
+        <div class="ph-svc__inner"><p class="ph-svc__text">${c.querySelector('.scard__text')?.innerHTML || ''}</p></div>
+      </div>
+    </li>`;
+  }).join('');
+  document.querySelector('.scards__list').after(list);
+  const buttons = [...list.querySelectorAll('.ph-svc__name')];
+  // (a closed panel is also inert: its words can't be reached by keyboard or read out while hidden)
+  const panels = buttons.map((b) => document.getElementById(b.getAttribute('aria-controls')));
+  const set = (k, open) => {
+    buttons[k].setAttribute('aria-expanded', String(open));
+    buttons[k].closest('.ph-svc__item').classList.toggle('is-open', open);
+    panels[k].inert = !open;
+  };
+  buttons.forEach((_, k) => set(k, false));
+  list.addEventListener('click', (e) => {
+    const b = e.target.closest('.ph-svc__name');
+    if (!b) return;
+    const k = buttons.indexOf(b);
+    const open = b.getAttribute('aria-expanded') !== 'true';
+    buttons.forEach((_, j) => set(j, j === k ? open : false));
   });
 }
 

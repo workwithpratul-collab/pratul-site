@@ -493,33 +493,47 @@ html.mobile-site .quote { padding-block: 48px; }
 html.mobile-site .contact { padding-top: 56px; }
 html.mobile-site .contact__range { margin-top: 32px; height: 90px; }
 
-/* ---------- A row to swipe through, with dots below ---------- */
-html.mobile-site .ph-swipe {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 84%;
-  grid-template-columns: none;
-  gap: 12px;
-  margin: 0 calc(-1 * var(--page-gutter));
-  padding: 4px var(--page-gutter) 6px;
-  overflow-x: auto;
-  /* Sideways only. (With overflow-x: auto the row would also scroll up and down by the few pixels its
-     cards rise in from; a vertical swipe that started on a card then scrolled the row, not the page,
-     and the page seemed stuck. Hidden here, every vertical swipe goes to the page.) */
-  overflow-y: hidden;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--page-gutter);
-  scrollbar-width: none;
-  list-style: none;
+/* ---------- Services: an editorial list (js/phone/sections.js) ----------
+   Each service one large serif line between thin hairlines: no boxes, no icons. A tap opens its short
+   description below it (the panel's height eases open from 0 with a grid row), one at a time. */
+html.mobile-site .scards__list { display: none; }
+html.mobile-site .ph-svc { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--hair); }
+html.mobile-site .ph-svc__item { border-bottom: 1px solid var(--hair); }
+html.mobile-site .ph-svc__head { margin: 0; font: inherit; }
+html.mobile-site .ph-svc__name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 64px;
+  padding: 18px 0;
+  border: 0;
+  background: none;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(30px, 8.6vw, 38px);
+  line-height: 1.08;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.35s var(--ease-arrive);
 }
-html.mobile-site .ph-swipe::-webkit-scrollbar { display: none; }
-html.mobile-site .ph-swipe > * { scroll-snap-align: start; min-width: 0; }
-html.mobile-site .ph-swipe > li > .scard { height: 100%; }
-html.mobile-site .ph-dots { display: flex; justify-content: center; gap: 2px; margin-top: 10px; }
-html.mobile-site .ph-dots__dot { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; background: transparent; }
-html.mobile-site .ph-dots__dot::before { content: ""; width: 6px; height: 6px; border-radius: 3px; background: var(--hair-strong); transition: width var(--t-fast) var(--ease-arrive), background var(--t-fast) var(--ease-arrive); }
-html.mobile-site .ph-dots__dot[aria-current]::before { width: 18px; background: var(--amber); }
+html.mobile-site .ph-svc__item.is-open .ph-svc__name { color: var(--amber); }
+html.mobile-site .ph-svc__name:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; border-radius: 4px; }
+/* the open / close mark: a thin plus that turns into a minus (two hairlines, not an icon) */
+html.mobile-site .ph-svc__mark { position: relative; flex: none; width: 16px; height: 16px; }
+html.mobile-site .ph-svc__mark::before, html.mobile-site .ph-svc__mark::after { content: ""; position: absolute; left: 0; top: 7.5px; width: 16px; height: 1px; background: currentColor; transition: transform 0.4s var(--ease-out); }
+html.mobile-site .ph-svc__mark::after { transform: rotate(90deg); }
+html.mobile-site .ph-svc__item.is-open .ph-svc__mark::after { transform: rotate(0deg); }
+html.mobile-site .ph-svc__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.45s var(--ease-out); }
+html.mobile-site .ph-svc__item.is-open .ph-svc__panel { grid-template-rows: 1fr; }
+html.mobile-site .ph-svc__inner { min-height: 0; overflow: hidden; }
+html.mobile-site .ph-svc__text { max-width: 34ch; padding: 0 0 22px; font-size: 17px; line-height: 1.55; color: var(--lavender-light); opacity: 0; transform: translateY(-6px); transition: opacity 0.35s var(--ease-out), transform 0.45s var(--ease-out); }
+html.mobile-site .ph-svc__item.is-open .ph-svc__text { opacity: 1; transform: none; transition-delay: 0.08s; }
+@media (prefers-reduced-motion: reduce) {
+  html.mobile-site :is(.ph-svc__panel, .ph-svc__text, .ph-svc__name, .ph-svc__mark::before, .ph-svc__mark::after) { transition: none; }
+}
 
 /* ---------- Services: the before / after picture, dragged with the thumb ---------- */
 html.mobile-site .ph-compare { margin: 28px 0 0; }
