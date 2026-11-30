@@ -44,7 +44,7 @@
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
-.cases-open__title em, .cases-close__title em { font-style: italic; color: var(--amber); }
+.cases-open__title em { font-style: italic; color: var(--amber); }
 .cases-open__lead { margin-top: var(--s-5); max-width: 40em; font-size: var(--t-lead); line-height: 1.6; color: var(--lavender-light); text-wrap: pretty; }
 
 /* The index of the four chapters: one calm row each, numbered, with its honest label. */
@@ -163,14 +163,20 @@
 /* ---------- Closing ---------- */
 .cases-close { padding: var(--s-8) 0 var(--s-9); background: radial-gradient(60% 70% at 50% 85%, color-mix(in srgb, var(--plum) 60%, transparent), transparent 75%); }
 .cases-close__words { width: var(--col); margin-inline: auto; }
-.cases-close__call { display: grid; justify-items: center; gap: 30px; width: var(--col); margin: var(--s-9) auto 0; text-align: center; }
-.cases-close__title { font-family: var(--font-display); font-weight: 400; font-size: clamp(44px, min(5vw, 9vh), 80px); line-height: var(--lh-display); text-wrap: balance; }
-.cases-close .btn--primary { min-height: 56px; padding-inline: 30px; font-weight: 600; }
-/* Desktop: no empty strip before the footer. A shorter foot, and it fades into the footer picture's own
-   top colours, exactly as the home page's contact section does (the seam: css/home.css, .contact::after),
-   with the words kept above the fade. */
-[data-mode="film"] .cases-close { position: relative; padding-bottom: var(--s-8); }
-[data-mode="film"] .cases-close__words, [data-mode="film"] .cases-close__call { position: relative; z-index: 2; }
+/* Desktop: the same spacing as between chapters, and it fades into the footer picture's own top colours,
+   exactly as the home page's contact section does (the seam: css/home.css, .contact::after), with the
+   words kept above the fade.
+   - Top: none of its own. The chapter above already ends with the space every chapter leaves before the
+     next one (.chapter__end and .chapter), so "What ties them together" starts where the next chapter's
+     line would.
+   - Foot: the same space as between chapters, but never less than the strip left above the footer when
+     you've scrolled right to the bottom. So that strip is only the soft fade, never cut-off words. */
+[data-mode="film"] .cases-close {
+  position: relative;
+  padding-top: 0;
+  padding-bottom: max(var(--s-7) + var(--s-8), 100svh - clamp(520px, 39vw, 680px));   /* (the footer's height: css/home.css) */
+}
+[data-mode="film"] .cases-close__words { position: relative; z-index: 2; }
 
 /* ---------- Gentle fade-ins (js/cases.js). Only when the visitor hasn't asked for less motion:
    the class on <html> is set in the page's <head> before it draws, so nothing flashes. ---------- */
