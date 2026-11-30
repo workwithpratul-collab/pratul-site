@@ -1308,8 +1308,9 @@ html:not(.climb-done) .hero__replay { visibility: hidden; }
 }
 .contact__art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; opacity: 0.85; }
 /* Desktop: the section fades down into the footer picture's own top colours (--seam-ramp), under the
-   words, so the picture starts at its natural brightness with nothing over it and no line between. */
-[data-mode="film"] .contact::after {
+   words, so the picture starts at its natural brightness with nothing over it and no line between.
+   (The case studies' closing section, the last one before the same footer, shares it: css/cases.css.) */
+[data-mode="film"] .contact::after, [data-mode="film"] .cases-close::after {
   content: "";
   position: absolute;
   inset: auto 0 0;

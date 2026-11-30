@@ -166,6 +166,11 @@
 .cases-close__call { display: grid; justify-items: center; gap: 30px; width: var(--col); margin: var(--s-9) auto 0; text-align: center; }
 .cases-close__title { font-family: var(--font-display); font-weight: 400; font-size: clamp(44px, min(5vw, 9vh), 80px); line-height: var(--lh-display); text-wrap: balance; }
 .cases-close .btn--primary { min-height: 56px; padding-inline: 30px; font-weight: 600; }
+/* Desktop: no empty strip before the footer. A shorter foot, and it fades into the footer picture's own
+   top colours, exactly as the home page's contact section does (the seam: css/home.css, .contact::after),
+   with the words kept above the fade. */
+[data-mode="film"] .cases-close { position: relative; padding-bottom: var(--s-8); }
+[data-mode="film"] .cases-close__words, [data-mode="film"] .cases-close__call { position: relative; z-index: 2; }
 
 /* ---------- Gentle fade-ins (js/cases.js). Only when the visitor hasn't asked for less motion:
    the class on <html> is set in the page's <head> before it draws, so nothing flashes. ---------- */
