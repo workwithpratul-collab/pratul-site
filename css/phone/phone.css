@@ -1,0 +1,165 @@
+/* phone.css: the phone's own experience (phones and portrait tablets, and the "calm" version).
+   js/device.js adds this file for those versions only: the desktop film never loads it.
+
+   Every rule starts with html.mobile-site. This file arrives before the page's other stylesheets
+   (device.js adds it at the very top of the page), so the extra "html" makes its rules win over the
+   shared ones without !important. Colours come only from css/tokens.css (no colour is typed in here).
+
+   1. The loading screen and the summit hero        5. The case study page
+   2. Top bar, menu, altitude meter, thumb bar       6. Small comforts (share, copied notes...)
+   3. Work as Trails, and the Trail viewer           7. Phone-wide: tap feedback, spacing, no blur
+   4. The other sections                                                                             */
+
+html.mobile-site {
+  --ph-bar: 56px;                                   /* the slim top bar */
+  --ph-gutter: clamp(16px, 5.2vw, 24px);
+  --ph-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --ph-shade: color-mix(in srgb, var(--night) 72%, transparent);
+  --ph-shade-soft: color-mix(in srgb, var(--night) 45%, transparent);
+  --ph-glass: color-mix(in srgb, var(--night) 88%, transparent);   /* instead of blur: a plain see-through colour */
+  --ph-card: var(--dusk);
+  --ph-line: var(--hair);
+  --ph-line-strong: var(--hair-strong);
+  --ph-press: color-mix(in srgb, var(--cream) 10%, transparent);
+}
+
+/* =====================================================================
+   1. THE LOADING SCREEN AND THE SUMMIT HERO
+   ===================================================================== */
+
+/* ---------- The loading screen: the desktop's mountain-and-snow painting, about a second long ----------
+   (its pieces are styled in index.html's own <style>; here it is switched on for phones, quicker) */
+html.mobile-site[data-mode="mobile"] .loader {
+  --p: 0;
+  --h: 100svh;
+  --edge: 0.26;
+  --e: calc(var(--p) * (1 + var(--edge)) - var(--edge));
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  background: var(--night);
+  transition: opacity 0.6s var(--ease-flow);
+  /* (a safety net: if the phone's script never runs, the loading screen still goes away on its own) */
+  animation: ph-loader-away 0.6s var(--ease-flow) 3.5s forwards;
+}
+html.mobile-site[data-mode="mobile"] .loader.is-done { opacity: 0; pointer-events: none; }
+html.mobile-site[data-mode="mobile"] .loader[hidden] { display: none; }
+html.mobile-site .loader__reveal, html.mobile-site .loader__reveal > .loader__snow, html.mobile-site .loader__bar > span { transition-duration: 0.85s; }
+html.mobile-site .loader__petal { display: none; }   /* (a lighter first screen: the snow is enough) */
+html.mobile-site .loader__count { bottom: calc(64px + var(--ph-safe-bottom)); }
+html.mobile-site .loader__pct { font-size: 36px; }
+html.mobile-site .loader__bar { width: 180px; }
+html.mobile-site .loader__art { background-position: 58% 30%; }
+@keyframes ph-loader-away { to { opacity: 0; visibility: hidden; } }
+
+/* ---------- The hero: the summit, live (or its still picture) ---------- */
+html.mobile-site .hero { height: 100svh; min-height: 560px; overflow: clip; }
+/* The still picture of the live scene: what shows first, while the live summit loads, and on phones
+   that don't get it. (The painting used before is no longer fetched on phones.) */
+html.mobile-site .hero__poster {
+  inset: 0;
+  background: var(--night) url("../../assets/mobile/summit-still.webp") 50% 50% / cover no-repeat;
+  transform: none !important;   /* (the old phone page drifted the painting with the scroll: not the live scene's twin) */
+}
+html.mobile-site .hero__poster::after { content: none; }
+html.mobile-site .hero__snow { display: none; }   /* (the live scene has its own snow and motes) */
+/* The live summit's canvas (js/phone/summit3d.js): it fades in over its own picture once it's ready. */
+html.mobile-site .phone-summit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.9s var(--ease-flow);
+}
+html.mobile-site.ph-live .phone-summit { opacity: 1; }
+
+/* ---------- The words: "I build websites / that MOVE / business forward", stacked for a tall screen ----------
+   "move" is big, in Gloock and amber, with its baseline on the far snow range (--ph-move-base, a share of
+   the hero's height: the live scene's camera keeps the range at the same height on every phone). On the
+   live scene the HTML "move" is see-through: the 3D scene paints it behind the range (world/heroword.js
+   reads this box). On the still picture it shows, with its foot fading into the haze. */
+html.mobile-site .hero__inner {
+  --ph-move: min(36vw, 17svh, 150px);           /* "move"'s size: as wide as the screen allows (Gloock's "move" is 2.42 em wide) */
+  --ph-small: clamp(28px, 8.4vw, 38px);         /* the other words */
+  --ph-move-base: 44.5svh;                      /* where "move"'s baseline sits */
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  pointer-events: none;
+}
+html.mobile-site .hero__inner > * { pointer-events: auto; }
+html.mobile-site .hero__title {
+  position: absolute;
+  left: var(--ph-gutter);
+  right: var(--ph-gutter);
+  /* line 1 ends where line 2's box begins; line 2's box is one "move" tall, its baseline 0.875 of it down */
+  top: calc(var(--ph-move-base) - 0.875 * var(--ph-move) - 1.1 * var(--ph-small));
+  font-size: var(--ph-small);
+  line-height: 1.1;
+  text-shadow: 0 1px 14px color-mix(in srgb, var(--night) 70%, transparent), 0 0 2px color-mix(in srgb, var(--night) 35%, transparent);
+}
+html.mobile-site .hero__title .line { display: block; white-space: nowrap; }
+/* Line 2: "that", small, in the empty space above the lowercase letters of "move" (so it reads "that move") */
+html.mobile-site .hero__title .line:nth-child(2) { position: relative; height: var(--ph-move); line-height: 1; }
+html.mobile-site .hero__that {
+  position: absolute;
+  left: 0.04em;
+  top: calc(0.1 * var(--ph-move));
+  font-size: calc(var(--ph-small) * 0.86);
+  line-height: 1;
+}
+html.mobile-site .hero__move {
+  --word-color: var(--amber);
+  display: block;
+  font-family: var(--font-move);
+  font-style: normal;
+  font-size: var(--ph-move);
+  line-height: 1;
+  letter-spacing: -0.024em;
+  color: var(--word-color);
+  text-shadow: none;
+  /* (without the live scene there are no peaks in front of it: its foot fades into the haze instead) */
+  -webkit-mask-image: linear-gradient(180deg, #000 0.72em, transparent 0.86em);
+  mask-image: linear-gradient(180deg, #000 0.72em, transparent 0.86em);
+}
+html.mobile-site.ph-live .hero__move { color: transparent; -webkit-mask-image: none; mask-image: none; }
+/* "business forward": in front of the range, just under the line where "move" disappears */
+html.mobile-site .hero__l3 { margin-top: calc(-0.11 * var(--ph-move)); }
+/* A soft dusk behind the words, so they read against the bright sunrise sky (the sky elsewhere stays open) */
+html.mobile-site .hero__shade {
+  background:
+    radial-gradient(70% 22% at 30% 40%, var(--ph-shade-soft), transparent 75%),
+    linear-gradient(180deg, var(--ph-shade) 0, transparent 22%, transparent 70%, var(--ph-shade-soft) 84%, var(--ph-shade) 100%);
+}
+
+/* The two buttons: at the foot of the first screen, full width, easy for a thumb. */
+html.mobile-site .hero__cta {
+  display: block;
+  position: absolute;
+  left: var(--ph-gutter);
+  right: var(--ph-gutter);
+  bottom: calc(20px + var(--ph-safe-bottom));
+}
+html.mobile-site .hero__actions { display: grid; gap: 10px; width: 100%; margin: 0; }
+html.mobile-site .hero__actions .btn, html.mobile-site .hero__reel { width: 100%; min-height: 52px; justify-content: center; }
+/* (the altitude meter and the thumb bar take over from these on phones) */
+html.mobile-site .hero__down, html.mobile-site .hero__place { display: none; }
+
+/* ---------- The arrival: once the loading screen lifts, the words and buttons settle in, one after another ---------- */
+html.mobile-site.ph-intro:not(.ph-arrived) :is(.hero__title .line, .hero__actions) { opacity: 0; animation: none; }
+html.mobile-site.ph-arrived .hero__title .line { animation: rise-in 1.2s var(--ease-arrive) both; }
+html.mobile-site.ph-arrived .hero__title .line:nth-child(2) { animation-delay: 0.25s; }
+html.mobile-site.ph-arrived .hero__title .line:nth-child(3) { animation-delay: 0.5s; }
+html.mobile-site.ph-arrived .hero__actions { animation: rise-in 1.2s var(--ease-arrive) 0.75s both; }
+html.mobile-site .hero__title .line > * { animation: none; }
+
+/* No film on phones: none of the film's controls. */
+html.mobile-site :is(.skip-film, .hero__replay, .camp-ui, .m-progress) { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.mobile-site .phone-summit { transition: none; }
+  html.mobile-site.ph-arrived :is(.hero__title .line, .hero__actions) { animation: none; }
+}

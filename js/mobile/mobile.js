@@ -49,3 +49,7 @@ if (new URLSearchParams(location.search).get('return')) {
     history.replaceState(null, '', location.pathname);
   });
 }
+
+// The phone's own experience (the loading screen, the live summit, the phone's top bar, Trails...):
+// js/phone/phone.js. Only ever loaded here, so the desktop film never runs it.
+import('../phone/phone.js');

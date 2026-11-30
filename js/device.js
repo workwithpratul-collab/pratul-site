@@ -19,6 +19,17 @@
   html.setAttribute('data-mode', mode);
   // Both small-screen versions share one layout, so CSS can style them with one class.
   if (mode !== 'film') html.classList.add('mobile-site');
+  // Phones (and "calm") get their own stylesheet on top, css/phone/phone.css. It is only ever added
+  // here, for those versions, so nothing in it can reach the desktop film. (It is added before the
+  // page's other stylesheets, so its rules start with html.mobile-site to win over theirs; blocking
+  // = render: the page waits for it before its first paint, so the phone layout never flashes.)
+  if (mode !== 'film') {
+    var phoneCss = document.createElement('link');
+    phoneCss.rel = 'stylesheet';
+    phoneCss.href = (document.currentScript.getAttribute('src') || '').replace('js/device.js', 'css/phone/phone.css');
+    phoneCss.setAttribute('blocking', 'render');
+    document.head.appendChild(phoneCss);
+  }
   // Fetch the right code early, while the rest of the page is still arriving.
   var link = document.createElement('link');
   link.rel = 'modulepreload';
@@ -78,15 +89,14 @@
         document.head.appendChild(f);
       });
     }
-    // The phone page opens on the summit painting: fetch it straight away, first in line, so the
-    // first screen paints fast (css/home.css shows it as the hero's background).
+    // The phone page opens on the summit: its still picture (the same scene, rendered once from the
+    // phone's 3D summit) is the first thing to fetch, so the first screen paints fast. The live summit
+    // (js/phone/summit3d.js) takes over from it once it's ready (css/phone/phone.css shows it).
     if (mode !== 'film') {
       var still = document.createElement('link');
       still.rel = 'preload';
       still.as = 'image';
-      // (The same choice as css/home.css makes: the larger painting on sharp or wider screens.)
-      var big = (window.devicePixelRatio || 1) >= 1.5 || window.innerWidth >= 500;
-      still.href = 'assets/redesign/summit-phone-' + (big ? '1058' : '720') + '.webp';
+      still.href = 'assets/mobile/summit-still.webp';
       still.setAttribute('fetchpriority', 'high');
       document.head.appendChild(still);
     }
