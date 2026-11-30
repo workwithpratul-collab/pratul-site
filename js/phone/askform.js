@@ -12,7 +12,7 @@
 // shared script (js/pages/pages.js) still owns the desktop form; on phones this one catches the
 // form's "submit" first and sends it itself, exactly as pages.js does.
 
-import { reduceMotion } from './env.js';
+import { reduceMotion, loadLaterCss } from './env.js';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;   // (the same check as pages.js)
 const NEEDS = ['New website', 'Redesign', 'Online shop', 'Not sure yet'];
@@ -292,6 +292,7 @@ export function initAskForm() {
   const openAsk = (focus = true) => {
     if (opened) return;
     opened = true;
+    loadLaterCss();   // (the form's styles, if they haven't come yet)
     yes.setAttribute('aria-expanded', 'true');
     yes.hidden = true;
     form.classList.remove('is-closed');

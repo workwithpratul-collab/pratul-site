@@ -1,0 +1,226 @@
+/* phone-later.css: the phone styles nothing needs for the first view, loaded after it by js/phone/phone.js
+   (so css/phone/phone.css, which the browser reads before it shows anything, stays small):
+     1. the Trail viewer (opens on a tap)
+     2. the little website inside the phone in Services ("one screen, many changes"), far below the first view
+     3. the contact form, one question at a time (opens on "Yes")
+   Same rules as everywhere: every rule starts with html.mobile-site; colours only from css/tokens.css. */
+
+/* ---------- 1. THE TRAIL VIEWER (js/phone/trails.js) ---------- */
+/* ---------- The Trail viewer: full screen ---------- */
+html.ph-trail-open { overflow: hidden; }
+html.mobile-site .ph-trail {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  /* One column that can never be wider than the screen. (Without it the column grew to its widest
+     child's smallest width, the row of buttons, and the bars, the close button and the phone frame
+     spilled past the right edge on 360 px screens.) */
+  grid-template-columns: minmax(0, 1fr);
+  /* (inside the safe areas: the notch, the rounded corners and the home bar) */
+  padding: calc(10px + env(safe-area-inset-top, 0px)) max(var(--ph-gutter), env(safe-area-inset-right, 0px)) calc(16px + var(--ph-safe-bottom)) max(var(--ph-gutter), env(safe-area-inset-left, 0px));
+  background: radial-gradient(120% 70% at 50% 40%, var(--plum), var(--night) 70%);
+  color: var(--cream);
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.32s var(--ease-arrive), transform 0.42s var(--ease-arrive);
+  touch-action: none;
+  overscroll-behavior: contain;
+}
+html.mobile-site .ph-trail[hidden] { display: none; }
+html.mobile-site .ph-trail.is-open { opacity: 1; transform: none; }
+/* thin amber progress lines, one per project */
+html.mobile-site .ph-trail__bars { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; }
+html.mobile-site .ph-trail__bars span { height: 2px; border-radius: 1px; background: var(--hair-strong); overflow: hidden; }
+html.mobile-site .ph-trail__bars i { display: block; height: 100%; background: var(--amber); transform: scaleX(0); transform-origin: left; }
+html.mobile-site .ph-trail__head { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+html.mobile-site .ph-trail__avatar { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; object-position: 50% 0; box-shadow: 0 0 0 1.5px var(--amber); }
+html.mobile-site .ph-trail__who { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; font-size: 14px; font-weight: 600; line-height: 1.25; }
+html.mobile-site .ph-trail__tag { font-weight: 400; font-size: 12px; }
+html.mobile-site .ph-trail__close { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; border: 0; border-radius: 50%; background: transparent; color: var(--cream); }
+html.mobile-site .ph-trail__close svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+html.mobile-site .ph-trail__close:active { background: var(--ph-press); }
+
+/* the stage: a laptop and, where the site is made for phones, a phone in front of it. js/phone/trails.js
+   sizes and places them (left, top, width) from the stage's real size and each video's real shape, so the
+   whole website frame always shows and nothing reaches past the screen's edges. */
+html.mobile-site .ph-trail__stage { position: relative; margin: 14px calc(-1 * var(--ph-gutter)) 0; overflow: hidden; }
+html.mobile-site .ph-device { position: absolute; }
+html.mobile-site .ph-device__screen { position: relative; overflow: hidden; background: var(--night); }
+/* (contain, in a screen of the video's own shape: the whole page shows, never cropped) */
+html.mobile-site .ph-device video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+/* the laptop: a lid with a thin bezel (3.2% of its width; 4% at the bottom), on a slim base 4% wider each side */
+html.mobile-site .ph-device__lid { position: relative; padding: 3.2% 3.2% 4%; border-radius: 12px 12px 4px 4px; background: var(--dusk); box-shadow: inset 0 0 0 1px var(--hair-strong), 0 24px 50px -24px color-mix(in srgb, var(--night) 90%, transparent); }
+html.mobile-site .ph-device--laptop .ph-device__screen { border-radius: 4px; }
+html.mobile-site .ph-device__cam { position: absolute; left: 50%; top: 1.3%; width: 4px; height: 4px; translate: -50% 0; border-radius: 50%; background: var(--hair-strong); }
+html.mobile-site .ph-device__base { height: 9px; margin: 0 -4%; border-radius: 0 0 10px 10px; background: linear-gradient(180deg, var(--hair-strong), var(--dusk)); }
+/* the phone: overlapping the laptop's lower right corner (a 4.5% frame round its screen) */
+html.mobile-site .ph-device--phone {
+  padding: 4.5%;
+  border-radius: 22px;
+  background: var(--night);
+  box-shadow: inset 0 0 0 1px var(--hair-strong), 0 26px 50px -20px color-mix(in srgb, var(--night) 95%, transparent);
+}
+html.mobile-site .ph-device--phone .ph-device__screen { border-radius: 16px; }
+html.mobile-site .ph-device--phone[hidden] { display: none; }
+/* (the note hangs just under the laptop, so it never meets the quote below, whatever the screen's height) */
+html.mobile-site .ph-trail__note {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  margin-top: 12px;
+  font-family: var(--font-altitude);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--lavender);
+}
+html.mobile-site .ph-trail__note[hidden], html.mobile-site .ph-trail__quote[hidden], html.mobile-site .ph-trail__ahead { display: none; }
+/* Akash's words, as a small sticker */
+html.mobile-site .ph-trail__quote {
+  position: absolute;
+  left: 8%;
+  right: 16%;
+  bottom: 3%;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--cream);
+  color: var(--night);
+  transform: rotate(-2deg);
+  box-shadow: 0 16px 30px -18px color-mix(in srgb, var(--night) 90%, transparent);
+}
+html.mobile-site .ph-trail__quote blockquote { margin: 0; font-family: var(--font-display); font-size: 18px; line-height: 1.2; }
+html.mobile-site .ph-trail__quote figcaption { margin-top: 6px; font-size: 12px; color: var(--dusk); }
+/* the tap zones (real buttons, see-through): the left third goes back, the rest goes on */
+html.mobile-site .ph-trail__zone { position: absolute; top: 0; bottom: 0; border: 0; padding: 0; background: transparent; -webkit-tap-highlight-color: transparent; }
+html.mobile-site .ph-trail__zone--prev { left: 0; width: 33%; }
+html.mobile-site .ph-trail__zone--next { right: 0; width: 67%; }
+html.mobile-site .ph-trail__zone:focus-visible { outline: 2px solid var(--cream); outline-offset: -6px; border-radius: 12px; }
+/* held: everything holds still, a little dimmed */
+html.mobile-site .ph-trail.is-held .ph-trail__stage { opacity: 0.85; }
+/* the foot: the hook line and the way on */
+html.mobile-site .ph-trail__foot { display: grid; gap: 14px; padding-top: 14px; }
+html.mobile-site .ph-trail__hook { font-family: var(--font-display); font-size: clamp(22px, 6.4vw, 27px); line-height: 1.18; text-wrap: balance; }
+html.mobile-site .ph-trail__actions { display: grid; }
+html.mobile-site .ph-trail__actions .btn { min-height: 48px; justify-content: center; }
+@media (prefers-reduced-motion: reduce) { html.mobile-site .ph-trail { transition: none; transform: none; } }
+
+
+/* ---------- 2. INSIDE THE PHONE: "ONE SCREEN, MANY CHANGES" (js/phone/morph.js) ---------- */
+/* the grey boxes of the wireframe */
+html.mobile-site .ph-morph__wire { position: absolute; border-radius: 4px; background: color-mix(in srgb, var(--lavender) 22%, var(--svx-panel)); transform-origin: 0 0; }
+html.mobile-site .ph-morph__wire[data-b="nav"], html.mobile-site .ph-morph__wire[data-b="foot"] { border-radius: 0; background: color-mix(in srgb, var(--lavender) 12%, var(--svx-panel)); }
+/* the colour design */
+html.mobile-site .ph-morph__site { position: absolute; inset: 0; opacity: 0; container-type: inline-size; }
+html.mobile-site .pm-b { position: absolute; }
+html.mobile-site .pm-photo { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+html.mobile-site .pm-nav { display: flex; align-items: center; justify-content: space-between; padding: 0 7cqw; background: var(--svx-layer); box-shadow: inset 0 -1px 0 var(--hair); }
+html.mobile-site .pm-logo { font-family: var(--font-display); font-size: 5.6cqw; letter-spacing: 0.08em; color: var(--cream); }
+html.mobile-site .pm-menu { display: grid; gap: 1.6cqw; width: 6cqw; }
+html.mobile-site .pm-menu i { display: block; height: 1px; background: var(--cream); }
+html.mobile-site .pm-hero { overflow: hidden; background: var(--svx-photo-bg); }
+html.mobile-site .pm-hero::after { content: ""; position: absolute; inset: 0; background: var(--svx-veil); opacity: 0.55; }
+html.mobile-site .pm-title { font-family: var(--font-display); font-size: 10.4cqw; line-height: 1.02; color: var(--cream); }
+html.mobile-site .pm-title i { font-style: normal; opacity: 0; }
+html.mobile-site .pm-line { font-family: var(--font-altitude); font-size: 3.1cqw; letter-spacing: 0.06em; color: var(--svx-quiet); white-space: nowrap; }
+html.mobile-site .pm-button { display: grid; place-items: center; border-radius: 999px; background: var(--amber); color: var(--night); font-size: 3.8cqw; font-weight: 600; }
+html.mobile-site .pm-card { display: grid; grid-template-rows: 1fr auto; overflow: hidden; border-radius: 3cqw; background: var(--svx-layer); box-shadow: inset 0 0 0 1px var(--hair); }
+html.mobile-site .pm-card > .pm-photo { min-height: 0; }
+html.mobile-site .pm-card__row { display: flex; align-items: center; justify-content: space-between; gap: 2cqw; padding: 2.4cqw 3cqw; font-size: 3.4cqw; color: var(--cream); }
+html.mobile-site .pm-add { display: grid; font-size: 3cqw; color: var(--amber); }
+html.mobile-site .pm-add b { grid-area: 1 / 1; font-weight: 600; transition: opacity 0.3s var(--ease-out); }
+html.mobile-site .pm-add b + b, html.mobile-site .pm-add.is-on b:first-child { opacity: 0; }
+html.mobile-site .pm-add.is-on b + b { opacity: 1; }
+html.mobile-site .pm-book { display: grid; align-content: center; gap: 2.6cqw; padding: 0 4cqw; border-radius: 3cqw; background: var(--svx-layer); box-shadow: inset 0 0 0 1px var(--hair); }
+html.mobile-site .pm-book__label { font-family: var(--font-altitude); font-size: 2.9cqw; letter-spacing: 0.1em; color: var(--svx-quiet); }
+html.mobile-site .pm-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1.4cqw; }
+html.mobile-site .pm-days span { display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; font-size: 3.2cqw; color: var(--lavender); transition: background 0.3s var(--ease-out), color 0.3s var(--ease-out); }
+html.mobile-site .pm-days .pm-pick.is-on { background: var(--amber); color: var(--night); }
+html.mobile-site .pm-book__ask { justify-self: start; padding: 1.4cqw 4cqw; border: 1px solid var(--hair-strong); border-radius: 999px; font-size: 3.2cqw; color: var(--cream); }
+html.mobile-site .pm-foot { display: grid; place-items: center; background: var(--svx-layer); font-family: var(--font-altitude); font-size: 3cqw; color: var(--svx-quiet); }
+/* the score (Speed) */
+html.mobile-site .pm-score { position: absolute; left: 50%; top: 42%; display: grid; place-items: center; align-content: center; width: 46%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: color-mix(in srgb, var(--night) 88%, transparent); box-shadow: inset 0 0 0 2px var(--amber); color: var(--cream); opacity: 0; container-type: inline-size; }
+html.mobile-site .pm-score__n { font-family: var(--font-display); font-size: 34cqw; line-height: 1; color: var(--amber); }
+html.mobile-site .pm-score__k { margin-top: 2cqw; font-family: var(--font-altitude); font-size: 9cqw; letter-spacing: 0.14em; text-transform: uppercase; color: var(--lavender); }
+/* the code, on the back */
+html.mobile-site .pm-code { display: grid; align-content: center; gap: 1.6em; height: 100%; padding: 0 9%; font-family: var(--font-altitude); font-size: 10.5px; line-height: 1.5; color: var(--lavender); overflow-wrap: anywhere; }
+html.mobile-site .pm-code b { font-weight: 400; color: var(--amber); }
+html.mobile-site .pm-code__note { color: var(--svx-faint); }
+
+/* ---------- 3. Contact: the form, one question at a time (js/phone/askform.js) ---------- */
+/* (everything the form held before is put away: its fields now live inside the steps) */
+html.mobile-site .form.is-ask > :not(.ph-ask) { display: none; }
+html.mobile-site .ph-ask { display: grid; gap: 16px; }
+/* the thin amber line: how far along you are */
+html.mobile-site .ph-ask__bar { height: 2px; border-radius: 1px; background: var(--hair); overflow: hidden; }
+html.mobile-site .ph-ask__bar span { display: block; height: 100%; background: var(--amber); transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--ease-out); }
+html.mobile-site .ph-ask__step { display: grid; gap: 12px; min-width: 0; margin: 0; padding: 0; border: 0; }
+html.mobile-site .ph-ask__step[hidden] { display: none; }
+html.mobile-site .ph-ask__q { display: block; padding: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(25px, 7vw, 30px); line-height: 1.18; color: var(--cream); text-wrap: balance; outline: none; }
+html.mobile-site .ph-ask__opt { font-family: var(--font-body); font-size: 15px; color: var(--lavender); }
+html.mobile-site .ph-ask__hint { font-size: 15px; line-height: 1.5; color: var(--lavender); }
+html.mobile-site .ph-ask__label { margin-top: 4px; font-size: 14px; font-weight: 500; color: var(--lavender); }
+html.mobile-site .ph-ask :is(input[type="text"], input[type="email"], input[type="tel"], textarea) {
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 16px;
+  border: 1px solid var(--hair-strong);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--night) 55%, transparent);
+  color: var(--cream);
+  font: inherit;
+  font-size: 17px;
+  transition: border-color var(--t-fast) var(--ease-arrive);
+}
+html.mobile-site .ph-ask textarea { min-height: 120px; resize: vertical; }
+html.mobile-site .ph-ask :is(input, textarea)::placeholder { color: var(--lavender); opacity: 1; }
+html.mobile-site .ph-ask :is(input, textarea):focus-visible { outline: none; border-color: var(--amber); }
+html.mobile-site .ph-ask [aria-invalid="true"]:not([type="radio"]) { border-color: var(--danger); }
+html.mobile-site .ph-ask__error { font-size: 15px; line-height: 1.45; color: var(--danger); }
+html.mobile-site .ph-ask__error:empty { display: none; }
+/* the four choices: big, tappable pills, two to a row */
+html.mobile-site .ph-ask__choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+html.mobile-site .ph-ask__choice { position: relative; display: block; }
+html.mobile-site .ph-ask__choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+html.mobile-site .ph-ask__choice span {
+  display: grid;
+  place-items: center;
+  min-height: 56px;
+  padding: 8px 12px;
+  border: 1px solid var(--hair-strong);
+  border-radius: 14px;
+  font-size: 16px;
+  text-align: center;
+  color: var(--cream);
+  transition: border-color var(--t-fast) var(--ease-arrive), background var(--t-fast) var(--ease-arrive), color var(--t-fast) var(--ease-arrive);
+}
+html.mobile-site .ph-ask__choice input:checked + span { border-color: var(--amber); background: color-mix(in srgb, var(--amber) 14%, transparent); color: var(--amber-hi); }
+html.mobile-site .ph-ask__choice input:focus-visible + span { outline: 2px solid var(--amber); outline-offset: 3px; }
+html.mobile-site .ph-ask__choice:active span { background: var(--ph-press); }
+/* the summary: each answer with its "Edit" */
+html.mobile-site .ph-ask__list { display: grid; margin: 0; border-top: 1px solid var(--hair); }
+html.mobile-site .ph-ask__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--hair); }
+html.mobile-site .ph-ask__row dt { grid-column: 1; font-family: var(--font-altitude); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lavender); }
+html.mobile-site .ph-ask__row dd { grid-column: 1; margin: 4px 0 0; font-size: 16px; line-height: 1.45; color: var(--cream); overflow-wrap: anywhere; }
+html.mobile-site .ph-ask__row dd.ph-ask__edit { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0; }
+html.mobile-site .ph-ask__edit button { min-height: 44px; padding: 0 6px; border: 0; background: none; color: var(--amber); font: inherit; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
+/* "Back" and "Next" (or "Send message") */
+html.mobile-site .ph-ask__nav { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+html.mobile-site .ph-ask__nav .btn { flex: 1; min-height: 52px; justify-content: center; }
+html.mobile-site .ph-ask__nav [hidden] { display: none; }
+html.mobile-site .ph-ask__back { min-height: 52px; padding: 0 20px; border: 1px solid var(--hair-strong); border-radius: 999px; background: transparent; color: var(--cream); font: inherit; font-size: 16px; }
+html.mobile-site .ph-ask__back:active { background: var(--ph-press); }
+html.mobile-site .ph-ask__back:focus-visible, html.mobile-site .ph-ask__edit button:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+/* a light slide in, from the side you're heading to */
+html.mobile-site .ph-ask__step.is-in-next { animation: ph-ask-in-next 0.36s var(--ease-out) both; }
+html.mobile-site .ph-ask__step.is-in-back { animation: ph-ask-in-back 0.36s var(--ease-out) both; }
+@keyframes ph-ask-in-next { from { opacity: 0; transform: translateX(18px); } }
+@keyframes ph-ask-in-back { from { opacity: 0; transform: translateX(-18px); } }
+@media (prefers-reduced-motion: reduce) {
+  html.mobile-site .ph-ask__step { animation: none !important; }
+  html.mobile-site .ph-ask__bar span { transition: none; }
+}

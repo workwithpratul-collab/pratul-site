@@ -23,7 +23,7 @@
 // The pictures are three small webp crops of my project pictures (assets/mobile/morph-*.webp, ~27 KB),
 // loaded lazily as the section comes near.
 
-import { reduceMotion } from './env.js';
+import { reduceMotion, loadLaterCss } from './env.js';
 
 // The changes, in order: [name, what happens]. (The label shows "name · what happens".)
 const STEPS = [
@@ -53,12 +53,10 @@ const BLOCKS = {
 };
 const PAGE_UP = 22;   // % of the screen's height the page moves up for the booking section
 
-export function initMorph() {
-  const host = document.querySelector('.scards');
-  if (!host) return;
-  const root = document.createElement('div');
-  root.className = 'ph-morph';
-  if (reduceMotion) root.classList.add('is-still');
+// root: its tall box, already in the page (js/phone/sections.js places it, so the page's height is set
+// from the start); this fills it.
+export function initMorph(root) {
+  loadLaterCss();
   // (the headline, one <i> per letter so it can write itself in; the same words as the desktop's Film layer)
   const title = ['Calm skin.', 'Living rooms.'].map((line) => [...line].map((ch) => (ch === ' ' ? ' ' : `<i>${ch}</i>`)).join('')).join('<br>');
   root.innerHTML = `
@@ -97,7 +95,6 @@ export function initMorph() {
       <p class="ph-morph__label" aria-hidden="true">${STEPS.map(([n, w], i) => `<span data-i="${i}"><b>${n}</b> · ${w}</span>`).join('')}</p>
       <ol class="ph-morph__list">${STEPS.map(([n, w]) => `<li><b>${n}</b>: ${w}</li>`).join('')}</ol>
     </div>`;
-  host.appendChild(root);
 
   const q = (s) => root.querySelector(s);
   const qa = (s) => [...root.querySelectorAll(s)];
@@ -204,5 +201,6 @@ export function initMorph() {
   new IntersectionObserver(([e]) => { active = e.isIntersecting; if (active) onScroll(); }, { rootMargin: '50% 0px' }).observe(root);
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', () => { seen.clear(); onScroll(); });
-  render(0);
+  // (no first render here: reading the screen's size now would force a layout of the whole page while it
+  // loads. The first render comes with the first frame it's near the screen, from the observer above.)
 }

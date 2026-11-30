@@ -28,3 +28,24 @@ export const store = {
     try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage blocked: it just won't be remembered */ }
   },
 };
+
+// After the first view: once the page has loaded and the one-second loading screen has lifted (and the
+// first view has been painted). What isn't needed to show the first screen is fetched from here, so it
+// never delays it.
+const FIRST_VIEW = 1700;   // ms (the loader is done at 1.5 s: js/phone/phone.js)
+export function afterFirstView(fn) {
+  const go = () => setTimeout(fn, Math.max(0, FIRST_VIEW - performance.now()));
+  if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true });
+}
+
+// The phone styles nothing needs for the first view (the Trail viewer, the inside of the phone in
+// Services, the step-by-step form): css/phone/phone-later.css, added once, when first needed or
+// after the first view, whichever comes first.
+let laterCss = null;
+export function loadLaterCss() {
+  if (laterCss) return;
+  laterCss = document.createElement('link');
+  laterCss.rel = 'stylesheet';
+  laterCss.href = new URL('../../css/phone/phone-later.css', import.meta.url).href;
+  document.head.appendChild(laterCss);
+}

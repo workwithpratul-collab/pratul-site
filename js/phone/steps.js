@@ -127,7 +127,7 @@ export function initStepStack() {
       if (i !== fromScroll) { fromScroll = i; if (i !== current) show(i, { announce: false }); }   // (no read-out while scrolling)
     });
   };
-  place();
+  requestAnimationFrame(place);   // (measured with the next frame, not during the page's setup)
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', () => { place(); onScroll(); });
 

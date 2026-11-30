@@ -9,11 +9,11 @@
 // css/phone/phone.css only.
 
 import { initStepStack } from './steps.js';
-import { initMorph } from './morph.js';
+import { afterFirstView } from './env.js';
 
 export function initPhoneSections() {
   initServiceList();
-  initMorph();
+  initMorphSlot();
   initStepStack();
   initWorkPainting();
   initToolsTap();
@@ -107,4 +107,17 @@ function initClosingRange() {
   const range = document.querySelector('.contact__range');
   const footer = document.querySelector('.footer');
   if (range && footer) footer.appendChild(range);
+}
+
+// ---------- Services: "one screen, many changes" (js/phone/morph.js) ----------
+// Its tall box is placed now (so the page's height never changes later); what goes inside it, and its
+// script, come after the first view.
+function initMorphSlot() {
+  const host = document.querySelector('.scards');
+  if (!host) return;
+  const root = document.createElement('div');
+  root.className = 'ph-morph';
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('is-still');
+  host.appendChild(root);
+  afterFirstView(() => import('./morph.js').then((m) => m.initMorph(root)));
 }

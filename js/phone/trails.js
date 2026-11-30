@@ -20,7 +20,7 @@
 // The words come from the page itself (the Work cards and the case studies), so nothing new is
 // invented here. A Trail that has been watched gets a soft grey ring (remembered on this phone).
 
-import { reduceMotion, slowData, buzz, store } from './env.js';
+import { reduceMotion, slowData, buzz, store, loadLaterCss } from './env.js';
 
 const WATCHED_KEY = 'ph-trails-watched';
 const SWIPE = 60;                  // px: a swipe, not a tap
@@ -123,6 +123,7 @@ export function initTrails({ root = '' } = {}) {
 
   // ---------- Open, show, close ----------
   function open(i, from) {
+    loadLaterCss();   // (the viewer's styles, if they haven't come yet)
     if (!viewer) build();
     opener = from || document.activeElement;
     viewer.hidden = false;

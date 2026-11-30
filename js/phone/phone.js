@@ -10,7 +10,7 @@
 
 import { initPhoneNav } from './nav.js';
 import { initExtras } from './extras.js';
-import { slowData } from './env.js';
+import { slowData, afterFirstView, loadLaterCss } from './env.js';
 
 const html = document.documentElement;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -105,6 +105,9 @@ if (work) {
 
 // The case study page: a "Visit site" button near the end of each chapter.
 if (document.querySelector('.chapter')) import('./casevisit.js').then((m) => m.initCaseVisit());
+
+// The styles nothing needs for the first view: after it (css/phone/phone-later.css).
+afterFirstView(loadLaterCss);
 
 // 6. Small comforts: Share, tap the email to copy it, a soft buzz when the summit arrival finishes.
 initExtras();
