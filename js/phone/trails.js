@@ -1,22 +1,32 @@
 // trails.js (phones only): the Work section as "Trails".
 //
-// A row of four round bubbles (each a small picture of the project inside a ring shaped like a small
-// mountain peak). Tapping one opens the Trail viewer, full screen: the project playing on a laptop
-// and, where the site is made for phones, on a phone too, with one short line about it and a way to
-// its case study. Trails play one after another (about 8 s each), like walking from camp to camp.
+// A row of four round bubbles (each a small picture of the project inside a thin ring, amber fading
+// into lavender). Tapping one opens the Trail viewer, full screen: the project playing on a laptop and,
+// where the site is made for phones, on a phone too, with one short line about it and its case study.
+// Trails play one after another, like walking from camp to camp.
 //
 //   tap the right side: next        tap the left side: previous       press and hold: pause
 //   swipe down (or close, Esc, the phone's Back button): leave         swipe up: open the case study
+//
+// Each Trail lasts as long as its WHOLE recording: the longer of its laptop and phone videos leads (for
+// the plant nursery, its laptop video), the other one loops beside it. The amber line follows the
+// leading video's real playback (its currentTime out of its duration), so while a video loads or
+// buffers the line simply waits; the next Trail comes when the leading video has played to its end.
+// The next Trail's videos are fetched ahead (their first details at once, the rest halfway through).
+//
+// The devices are sized here, from the space on screen and each video's real shape, so the whole
+// website frame always shows (never cropped) and nothing is cut off at the screen's edges.
 //
 // The words come from the page itself (the Work cards and the case studies), so nothing new is
 // invented here. A Trail that has been watched gets a soft grey ring (remembered on this phone).
 
 import { reduceMotion, slowData, buzz, store } from './env.js';
 
-const SECONDS = 8;                 // each Trail, before moving on
 const WATCHED_KEY = 'ph-trails-watched';
 const SWIPE = 60;                  // px: a swipe, not a tap
 const HOLD = 220;                  // ms: a press this long is "hold to pause", not a tap
+const LAPTOP_SHAPE = 1280 / 800;   // the recordings' shapes, until each video says its own
+const PHONE_SHAPE = 390 / 844;
 
 // root: '' on the home page ('../' from a page one folder down). Where the case studies live.
 export function initTrails({ root = '' } = {}) {
@@ -48,7 +58,10 @@ export function initTrails({ root = '' } = {}) {
 
   // ---------- The viewer (built once, the first time it's needed) ----------
   let viewer = null, els = null;
-  let current = -1, elapsed = 0, paused = false, holding = false, raf = 0, last = 0, opener = null, pushed = false;
+  let current = -1, paused = false, holding = false, raf = 0, opener = null, pushed = false;
+  let lead = null;          // the video that sets the Trail's length (the longer one)
+  let started = false;      // (data saver: the videos wait for a first tap)
+  let warmedNext = false;   // (the next Trail's videos are being fetched in full)
 
   function build() {
     viewer = document.createElement('div');
@@ -65,42 +78,47 @@ export function initTrails({ root = '' } = {}) {
         <button class="ph-trail__close" type="button" aria-label="Close the trails"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <div class="ph-trail__stage">
-        <img class="ph-trail__soft" src="" alt="" aria-hidden="true">
         <div class="ph-device ph-device--laptop">
-          <div class="ph-device__lid" aria-hidden="true"><span class="ph-device__cam"></span><div class="ph-device__screen"><video muted loop playsinline preload="none"></video></div></div>
+          <div class="ph-device__lid" aria-hidden="true"><span class="ph-device__cam"></span><div class="ph-device__screen"><video muted playsinline preload="none"></video></div></div>
           <div class="ph-device__base" aria-hidden="true"></div>
           <p class="ph-trail__note">Best viewed on a laptop</p>
         </div>
-        <div class="ph-device ph-device--phone" aria-hidden="true"><div class="ph-device__screen"><video muted loop playsinline preload="none"></video></div></div>
+        <div class="ph-device ph-device--phone" aria-hidden="true"><div class="ph-device__screen"><video muted playsinline preload="none"></video></div></div>
         <figure class="ph-trail__quote"><blockquote></blockquote><figcaption></figcaption></figure>
         <button class="ph-trail__zone ph-trail__zone--prev" type="button" aria-label="Previous project"></button>
         <button class="ph-trail__zone ph-trail__zone--next" type="button" aria-label="Next project"></button>
-        <button class="ph-trail__play" type="button" aria-label="Play the recording" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7v10l8-5z"/></svg></button>
       </div>
       <div class="ph-trail__foot">
         <p class="ph-trail__hook"></p>
         <div class="ph-trail__actions">
           <a class="btn btn--primary ph-trail__case" href="">View case study<svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>
-          <a class="btn ph-trail__visit" href="" target="_blank" rel="noopener">Visit site<svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>
         </div>
       </div>
+      <div class="ph-trail__ahead" hidden><video muted preload="none"></video><video muted preload="none"></video></div>
       <p class="visually-hidden ph-trail__live" aria-live="polite"></p>`;
     document.body.appendChild(viewer);
     const q = (s) => viewer.querySelector(s);
     els = {
       bars: [...viewer.querySelectorAll('.ph-trail__bars i')],
       avatar: q('.ph-trail__avatar'), name: q('.ph-trail__name'), tag: q('.ph-trail__tag'),
-      stage: q('.ph-trail__stage'), soft: q('.ph-trail__soft'),
-      laptop: q('.ph-device--laptop video'), phone: q('.ph-device--phone video'), phoneBox: q('.ph-device--phone'),
-      note: q('.ph-trail__note'), quote: q('.ph-trail__quote'), play: q('.ph-trail__play'),
-      hook: q('.ph-trail__hook'), caseLink: q('.ph-trail__case'), visit: q('.ph-trail__visit'), live: q('.ph-trail__live'),
+      stage: q('.ph-trail__stage'),
+      laptopBox: q('.ph-device--laptop'), phoneBox: q('.ph-device--phone'),
+      laptop: q('.ph-device--laptop video'), phone: q('.ph-device--phone video'),
+      note: q('.ph-trail__note'), quote: q('.ph-trail__quote'),
+      hook: q('.ph-trail__hook'), caseLink: q('.ph-trail__case'), live: q('.ph-trail__live'),
       close: q('.ph-trail__close'),
+      ahead: [...viewer.querySelectorAll('.ph-trail__ahead video')],
     };
     els.close.addEventListener('click', () => close());
-    els.play.addEventListener('click', () => { playVideos(true); els.play.hidden = true; });
+    for (const v of [els.laptop, els.phone]) {
+      // Each video's real shape sizes its screen (so the whole page shows, nothing cropped).
+      v.addEventListener('loadedmetadata', () => { pickLead(); layout(); });
+      v.addEventListener('ended', () => { if (v === lead && !reduceMotion) go(1, true); });
+    }
     wireGestures();
     viewer.addEventListener('keydown', onKey);
     window.addEventListener('popstate', () => { if (!viewer.hidden) { pushed = false; finishClose(); } });
+    window.addEventListener('resize', () => { if (!viewer.hidden) layout(); });
   }
 
   // ---------- Open, show, close ----------
@@ -115,46 +133,49 @@ export function initTrails({ root = '' } = {}) {
     pushed = true;
     show(i);
     els.close.focus({ preventScroll: true });
-    last = 0;
     if (!raf) raf = requestAnimationFrame(tick);
   }
 
   function show(i) {
     current = (i + trails.length) % trails.length;
     const t = trails[current];
-    elapsed = 0;
     paused = false;
+    lead = null;
+    warmedNext = false;
     viewer.dataset.kind = t.phone ? 'both' : 'laptop';
     els.avatar.src = t.thumb;
     els.name.textContent = t.name;
     els.tag.textContent = t.tag;
     els.hook.textContent = t.hook;
     els.caseLink.href = t.caseHref;
-    els.visit.hidden = !t.visit;
-    if (t.visit) els.visit.href = t.visit;
     els.note.hidden = !!t.phone;
-    els.soft.hidden = !!t.phone;
-    if (!t.phone) els.soft.src = t.soft;
     els.quote.hidden = !t.quote;
     if (t.quote) {
       els.quote.querySelector('blockquote').textContent = t.quote.text;
       els.quote.querySelector('figcaption').textContent = t.quote.by;
     }
+    els.phoneBox.hidden = !t.phone;
+    // Both videos start from the beginning.
     setVideo(els.laptop, t.laptop);
     setVideo(els.phone, t.phone);
-    els.phoneBox.hidden = !t.phone;
     els.bars.forEach((b, k) => { b.style.transform = `scaleX(${k < current ? 1 : 0})`; });
     els.live.textContent = `${t.name}, ${t.tag}. ${t.hook}`;
-    // Data saver: the recordings wait for a tap.
-    if (slowData()) { els.play.hidden = false; } else { els.play.hidden = true; playVideos(); }
+    layout();
+    // Data saver: the recordings wait for a first tap on the stage. Otherwise they just play.
+    started = !slowData();
+    if (started) playVideos();
+    // The next Trail: its videos' first details now (unless saving data).
+    aheadFor(current + 1, 'metadata');
   }
 
   function setVideo(video, src) {
     video.pause();
     video.removeAttribute('src');
     video.innerHTML = '';
-    if (!src) { video.load(); return; }
+    video.loop = true;   // (until we know which one leads: pickLead)
+    if (!src) { video.removeAttribute('poster'); video.load(); return; }
     video.poster = src.poster;
+    video.preload = slowData() ? 'none' : 'auto';
     for (const [type, url] of [['video/webm', src.webm], ['video/mp4', src.mp4]]) {
       const s = document.createElement('source');
       s.type = type; s.src = url;
@@ -162,15 +183,84 @@ export function initTrails({ root = '' } = {}) {
     }
     video.load();
   }
-  function playVideos(force = false) {
-    if (slowData() && !force) return;
-    for (const v of [els.laptop, els.phone]) if (v.querySelector('source')) v.play().catch(() => {});
+  // The leading video: the plant nursery's laptop video, or the longer of the two. It plays once
+  // (the Trail ends with it); the other loops. ("Reduce motion": no moving on, so it loops too.)
+  function pickLead() {
+    const t = trails[current];
+    const vids = t.phone ? [els.laptop, els.phone] : [els.laptop];
+    if (vids.some((v) => !(v.duration > 0))) return;
+    lead = vids.reduce((a, b) => (b.duration > a.duration ? b : a));
+    for (const v of vids) v.loop = v !== lead || reduceMotion;
   }
+  const playing = () => [els.laptop, els.phone].filter((v) => v.querySelector('source'));
+  function playVideos() { if (started) for (const v of playing()) v.play().catch(() => {}); }
   function pauseVideos() { els.laptop.pause(); els.phone.pause(); }
 
-  function go(step) {
-    // (watched: the visitor stayed with it for half its time, or moved on after a look)
-    if (elapsed > SECONDS * 400) markWatched(current);
+  // The next Trail's videos, fetched ahead in two hidden players ("metadata" first, "auto" later).
+  function aheadFor(i, how) {
+    if (slowData() || i >= trails.length) { els.ahead.forEach((v) => { v.removeAttribute('src'); v.load(); }); return; }
+    const t = trails[i];
+    [t.laptop, t.phone].forEach((src, k) => {
+      const v = els.ahead[k];
+      if (!src) { v.removeAttribute('src'); return; }
+      const url = v.canPlayType('video/webm') ? src.webm : src.mp4;
+      v.preload = how;
+      if (v.getAttribute('src') !== url) { v.src = url; v.load(); }
+    });
+  }
+
+  // ---------- Sizing the devices: as big as the stage allows, never cut off ----------
+  function layout() {
+    if (!viewer || viewer.hidden) return;
+    const t = trails[current];
+    const stage = els.stage;
+    const W = stage.clientWidth, H = stage.clientHeight;
+    if (!W || !H) return;
+    const shape = (v, fallback) => (v.videoWidth && v.videoHeight ? v.videoWidth / v.videoHeight : fallback);
+    const aL = shape(els.laptop, LAPTOP_SHAPE), aP = shape(els.phone, PHONE_SHAPE);
+    const edge = 14;                       // px kept free at the stage's sides
+    // The laptop: a lid (a thin bezel around the screen) on a base that's 4% wider each side.
+    const laptopSize = (lw) => { const bz = lw * 0.032; return { bz, sh: (lw - 2 * bz) / aL, lh: (lw - 2 * bz) / aL + bz + lw * 0.04, base: 9 }; };   // (base: the 9 px base, css)
+    const phoneSize = (pw) => { const pad = pw * 0.045; return { pad, ph: (pw - 2 * pad) / aP + 2 * pad }; };
+    const put = (el, x, y, w) => Object.assign(el.style, { left: `${x.toFixed(1)}px`, top: `${y.toFixed(1)}px`, width: `${w.toFixed(1)}px` });
+    els.laptop.parentElement.style.aspectRatio = String(aL);
+    els.phone.parentElement.style.aspectRatio = String(aP);
+    const room = W - 2 * edge;
+    if (t.phone) {
+      // The laptop across the top (as wide as the stage allows, its base 4% wider each side), and the
+      // phone under it, centred, standing just in front of the laptop's base: neither covers the
+      // other's screen, so both websites show whole. The phone takes the height that's left (at most
+      // about half the width); on a short stage both shrink together until the phone has room.
+      const OVER = 6;   // px the phone overlaps the laptop's base
+      const phoneW = (h) => h / ((1 - 0.09) / aP + 0.09);   // (the width of a phone this tall)
+      let lw = room / 1.08, pw = 0, L = null;
+      for (let k = 1; k > 0.4; k -= 0.04) {
+        lw = (room / 1.08) * k;
+        L = laptopSize(lw);
+        pw = Math.min(room * 0.5, phoneW(H - (L.lh + L.base) + OVER - 6));
+        if (pw >= room * 0.34 * k) break;
+      }
+      const ph = phoneSize(pw).ph;
+      const y0 = Math.max(0, (H - (L.lh + L.base - OVER + ph)) / 2);
+      put(els.laptopBox, (W - lw) / 2, y0, lw);
+      put(els.phoneBox, (W - pw) / 2, y0 + L.lh + L.base - OVER, pw);
+    } else {
+      // The laptop alone, centred, with "Best viewed on a laptop" under it and the quote at the foot.
+      const quoteH = t.quote ? els.quote.offsetHeight + 20 : 0;
+      const noteH = 34;
+      let lw = room / 1.08;
+      const L = laptopSize(lw);
+      const k = Math.min(1, (H - quoteH - noteH - 8) / (L.lh + L.base));
+      lw *= k;
+      const L2 = laptopSize(lw);
+      const y0 = Math.max(4, (H - quoteH - noteH - (L2.lh + L2.base)) / 2);
+      put(els.laptopBox, (W - lw) / 2, y0, lw);
+    }
+  }
+
+  function go(step, finished = false) {
+    // (watched: the visitor saw at least half of it, or it played to its end)
+    if (finished || (lead && lead.currentTime > lead.duration / 2)) markWatched(current);
     const next = current + step;
     if (next >= trails.length) { markWatched(current); close(); return; }
     buzz(6);
@@ -183,10 +273,11 @@ export function initTrails({ root = '' } = {}) {
     finishClose();
   }
   function finishClose() {
-    if (elapsed > SECONDS * 400) markWatched(current);
+    if (lead && lead.currentTime > lead.duration / 2) markWatched(current);
     pauseVideos();
     setVideo(els.laptop, null);
     setVideo(els.phone, null);
+    aheadFor(trails.length, 'none');
     viewer.classList.remove('is-open');
     document.documentElement.classList.remove('ph-trail-open');
     cancelAnimationFrame(raf);
@@ -195,16 +286,14 @@ export function initTrails({ root = '' } = {}) {
     (opener || bubbles[current])?.focus({ preventScroll: true });
   }
 
-  // ---------- The clock: the amber line fills, then the next Trail ----------
-  function tick(now) {
+  // ---------- The amber line: the leading video's own progress ----------
+  function tick() {
     raf = requestAnimationFrame(tick);
-    const dt = last ? Math.min(now - last, 100) : 0;
-    last = now;
-    if (reduceMotion) { els.bars[current].style.transform = 'scaleX(1)'; return; }   // (no auto-advance)
-    if (paused || holding || document.hidden) return;
-    elapsed += dt;
-    els.bars[current].style.transform = `scaleX(${Math.min(elapsed / (SECONDS * 1000), 1).toFixed(4)})`;
-    if (elapsed >= SECONDS * 1000) go(1);
+    if (!lead || !(lead.duration > 0)) return;   // (still loading: the line waits)
+    const p = Math.min(lead.currentTime / lead.duration, 1);
+    els.bars[current].style.transform = `scaleX(${p.toFixed(4)})`;
+    // Halfway through: fetch the next Trail's videos in full.
+    if (!warmedNext && p > 0.5) { warmedNext = true; aheadFor(current + 1, 'auto'); }
   }
 
   // ---------- Touch: tap left / right, hold, swipe down / up ----------
@@ -212,7 +301,6 @@ export function initTrails({ root = '' } = {}) {
     const stage = els.stage;
     let start = null, holdTimer = 0, fromPointer = false;
     stage.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('.ph-trail__play')) return;
       start = { x: e.clientX, y: e.clientY };
       fromPointer = true;
       holdTimer = setTimeout(() => { holding = true; pauseVideos(); viewer.classList.add('is-held'); }, HOLD);
@@ -223,11 +311,13 @@ export function initTrails({ root = '' } = {}) {
       const dx = e.clientX - start.x, dy = e.clientY - start.y;
       const wasHolding = holding;
       start = null;
-      if (wasHolding) { holding = false; viewer.classList.remove('is-held'); playVideos(); }
+      if (wasHolding) { holding = false; viewer.classList.remove('is-held'); if (!paused) playVideos(); }
       if (e.type === 'pointercancel') return;
       if (dy > SWIPE && Math.abs(dy) > Math.abs(dx)) { close(); return; }
       if (dy < -SWIPE && Math.abs(dy) > Math.abs(dx)) { location.href = trails[current].caseHref; return; }
       if (wasHolding || Math.abs(dx) > SWIPE) return;
+      // Data saver: the first tap starts the recordings (instead of moving on).
+      if (!started) { started = true; playVideos(); return; }
       const rect = stage.getBoundingClientRect();
       go(e.clientX - rect.left < rect.width / 3 ? -1 : 1);
     };
@@ -248,7 +338,11 @@ export function initTrails({ root = '' } = {}) {
     if (e.key === 'Escape') { e.preventDefault(); close(); return; }
     if (e.key === 'ArrowRight') { go(1); return; }
     if (e.key === 'ArrowLeft') { go(-1); return; }
-    if (e.key === ' ' && !e.target.closest('a, button')) { e.preventDefault(); paused = !paused; paused ? pauseVideos() : playVideos(); return; }
+    if (e.key === ' ' && !e.target.closest('a, button')) {
+      e.preventDefault();
+      if (!started) { started = true; playVideos(); return; }
+      paused = !paused; paused ? pauseVideos() : playVideos(); return;
+    }
     if (e.key !== 'Tab') return;
     // Keep the focus inside the viewer while it's open.
     const items = [...viewer.querySelectorAll('button:not([hidden]), a[href]:not([hidden])')].filter((el) => el.offsetParent !== null);
@@ -268,11 +362,11 @@ function readTrails(root) {
   const text = (el, s) => el?.querySelector(s)?.textContent.trim() || '';
   const quoteEl = document.querySelector('[data-quote] p');
   const list = [
-    { id: 'dermae', slug: 'dermae', thumb: 'dermae', phone: rec('phone/dermae'), laptop: rec('cases/dermae'), visit: 'https://workwithpratul-collab.github.io/Dermae/' },
+    { id: 'dermae', slug: 'dermae', thumb: 'dermae', phone: rec('phone/dermae'), laptop: rec('cases/dermae') },
     { id: 'olive-ember', slug: 'olive-ember', thumb: 'olive-ember', phone: rec('phone/olive-ember'), laptop: rec('cases/olive-ember') },
-    { id: 'agency', slug: 'agency', thumb: 'agency-site', phone: rec('phone/agency-site'), laptop: rec('cases/agency-site'), visit: 'https://workwithpratul-collab.github.io/Trinetra-Demo/',
+    { id: 'agency', slug: 'agency', thumb: 'agency-site', phone: rec('phone/agency-site'), laptop: rec('cases/agency-site'),
       hook: 'The full agency site, bold with a touch of luxury.' },
-    { id: 'plant-nursery', slug: 'plant-nursery', thumb: 'plant-nursery', laptop: rec('cases/plant-nursery'), soft: `${root}recordings/phone/plant-nursery-soft.webp`,
+    { id: 'plant-nursery', slug: 'plant-nursery', thumb: 'plant-nursery', laptop: rec('cases/plant-nursery'),
       quote: { text: quoteEl?.textContent.trim() || 'Fantastic! Absolutely fantastic… I was stunned the moment I saw my website it was pure art 🤌🏽', by: '— Akash, owner of a plant nursery' } },
   ];
   return list.map((t) => {
@@ -290,12 +384,12 @@ function readTrails(root) {
   }).filter(Boolean);
 }
 
-// The ring: a circle whose top rises into a small mountain peak, amber fading into lavender.
+// The ring: a simple circle, amber fading into lavender.
 function ringSvg(i) {
   const id = `ph-ring-${i}`;
-  return `<svg class="ph-bubble__svg" viewBox="0 0 100 108" aria-hidden="true">
+  return `<svg class="ph-bubble__svg" viewBox="0 0 100 100" aria-hidden="true">
     <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="ph-ring-a"/><stop offset="1" class="ph-ring-b"/></linearGradient></defs>
-    <path d="M38.4 17.6 L50 3 L61.6 17.6 A44 44 0 1 1 38.4 17.6 Z" fill="none" stroke="url(#${id})" stroke-width="2.4" stroke-linejoin="round"/>
+    <circle cx="50" cy="50" r="47" fill="none" stroke="url(#${id})" stroke-width="2.4"/>
   </svg>`;
 }
 
