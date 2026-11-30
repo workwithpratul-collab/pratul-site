@@ -129,6 +129,10 @@ export async function createRidge({ root, slides, core, onChange }) {
   for (let i = 1; i + 1 < tops.length; i += 2) spans.push([tops[i], tops[i + 1]]);
   // and a short run off each end, into the haze
   spans.push([tops[tops.length - 1], tops[tops.length - 1].clone().add(new THREE.Vector3(3.5, 0.4, -1))]);
+  // (and one more length on from there, so beside the last project the flags always run off the right
+  // edge of the screen instead of ending just short of it)
+  const runEnd = spans[spans.length - 1][1];
+  spans.push([runEnd, runEnd.clone().add(new THREE.Vector3(3.5, 0.4, -1))]);
   const { strings, flags } = buildFlags(spans);
   scene.add(strings, flags);
 
@@ -327,17 +331,21 @@ function glowTexture() {
 }
 
 // A painted ridge silhouette: a wide shape with a soft, irregular top edge.
-function ridgeLayer({ y, z, amp, colour, snow = false, seed = 1, wide = 40 }) {
+// beyond: how far it carries on past its right end, at the same spacing and with the same shape, so at
+// the last project (Olive & Ember) it still runs off the right of the screen. (It used to stop just
+// short, leaving a hard dark strip there.) Every point to the left of the old end stays exactly where it was.
+function ridgeLayer({ y, z, amp, colour, snow = false, seed = 1, wide = 40, beyond = 20 }) {
   const steps = 120;
+  const count = steps + Math.ceil(beyond / (wide / steps));   // (the same step size, carried on)
   const pos = [], col = [], idx = [];
   const base = new THREE.Color(colour), top = new THREE.Color(snow ? C.snow : colour).lerp(base, snow ? 0.4 : 0.6);
   const n = (x) => Math.sin(x * 0.55 + seed) * 0.5 + Math.sin(x * 1.3 + seed * 2.1) * 0.3 + Math.sin(x * 2.9 + seed * 0.7) * 0.12;
-  for (let i = 0; i <= steps; i++) {
+  for (let i = 0; i <= count; i++) {
     const x = -wide / 2 + (wide * i) / steps;
     const h = y + amp * (0.55 + 0.45 * n(x));
     pos.push(x, h, z, x, y - 2.2, z);
     col.push(top.r, top.g, top.b, 1, base.r, base.g, base.b, 0);
-    if (i < steps) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+    if (i < count) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
   }
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
