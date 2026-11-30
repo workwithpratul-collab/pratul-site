@@ -102,6 +102,9 @@ if (home) {
 // 2. The top bar, the altitude meter and the thumb bar. ("Book a call" goes where the menu's does.)
 initPhoneNav({ home, contactHref: document.querySelector('.nav__book')?.getAttribute('href') || '#contact' });
 
+// 4. The other sections, phone versions (home page).
+if (home) import('./sections.js').then((m) => m.initPhoneSections());
+
 // 3. Work as Trails: set up once Work comes near (its pictures and code aren't needed before).
 const work = document.getElementById('work');
 if (work) {

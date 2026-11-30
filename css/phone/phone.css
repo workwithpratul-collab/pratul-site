@@ -434,3 +434,120 @@ html.mobile-site .ph-trail__actions .btn { min-height: 48px; justify-content: ce
 html.mobile-site .ph-trail__visit { border: 1px solid var(--hair-strong); background: transparent; color: var(--cream); }
 html.mobile-site .ph-trail__visit[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) { html.mobile-site .ph-trail { transition: none; transform: none; } }
+
+/* =====================================================================
+   4. THE OTHER SECTIONS (js/phone/sections.js)
+   ===================================================================== */
+
+/* ---------- No blur on phones: plain see-through colours instead (blur is heavy for a phone's chip) ---------- */
+html.mobile-site *, html.mobile-site *::before, html.mobile-site *::after, html.mobile-site ::backdrop { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html.mobile-site .reel::backdrop { background: var(--ph-glass); }
+
+/* ---------- Tighter spacing: no huge empty gaps between sections ---------- */
+html.mobile-site :is(.services, .work, .about, .tools) { padding-block: 56px; }
+html.mobile-site .quote { padding-block: 48px; }
+html.mobile-site .contact { padding-top: 56px; }
+html.mobile-site .contact__range { margin-top: 32px; height: 90px; }
+
+/* ---------- A row to swipe through, with dots below ---------- */
+html.mobile-site .ph-swipe {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 84%;
+  grid-template-columns: none;
+  gap: 12px;
+  margin: 0 calc(-1 * var(--page-gutter));
+  padding: 4px var(--page-gutter) 6px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--page-gutter);
+  scrollbar-width: none;
+  list-style: none;
+}
+html.mobile-site .ph-swipe::-webkit-scrollbar { display: none; }
+html.mobile-site .ph-swipe > * { scroll-snap-align: start; min-width: 0; }
+html.mobile-site .ph-swipe > li > .scard { height: 100%; }
+html.mobile-site .ph-dots { display: flex; justify-content: center; gap: 2px; margin-top: 10px; }
+html.mobile-site .ph-dots__dot { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; background: transparent; }
+html.mobile-site .ph-dots__dot::before { content: ""; width: 6px; height: 6px; border-radius: 3px; background: var(--hair-strong); transition: width var(--t-fast) var(--ease-arrive), background var(--t-fast) var(--ease-arrive); }
+html.mobile-site .ph-dots__dot[aria-current]::before { width: 18px; background: var(--amber); }
+
+/* ---------- Services: the before / after picture, dragged with the thumb ---------- */
+html.mobile-site .ph-compare { margin: 28px 0 0; }
+html.mobile-site .ph-compare__labels { display: flex; justify-content: space-between; margin-bottom: 8px; font-family: var(--font-altitude); font-size: 10px; letter-spacing: 0.14em; color: var(--lavender); }
+html.mobile-site .ph-compare__box { position: relative; overflow: hidden; aspect-ratio: 346 / 236; border-radius: 16px; background: var(--dusk); box-shadow: inset 0 0 0 1px var(--hair); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+html.mobile-site .ph-compare__box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+html.mobile-site .ph-compare__before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--split)) 0 0); }
+html.mobile-site .ph-compare__line { position: absolute; top: 0; bottom: 0; left: var(--split); width: 2px; margin-left: -1px; background: var(--cream); pointer-events: none; }
+html.mobile-site .ph-compare__knob { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 44px; height: 44px; translate: -50% -50%; border-radius: 50%; background: var(--cream); color: var(--night); font-size: 18px; box-shadow: 0 6px 18px -6px var(--night); }
+/* (the slider is there for keyboards and screen readers; the thumb drags the picture itself) */
+html.mobile-site .ph-compare__range { position: absolute; inset: auto 0 0; width: 100%; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+html.mobile-site .ph-compare__box:has(.ph-compare__range:focus-visible) { outline: 2px solid var(--cream); outline-offset: 3px; }
+
+/* ---------- Process: the steps as cards to swipe through (no tall trail on phones) ---------- */
+html.mobile-site .process { height: auto; }
+html.mobile-site .process__pin { position: relative; top: auto; height: auto; overflow: clip; padding: 56px 0 64px; }
+html.mobile-site .process__layer { transform: none !important; }
+html.mobile-site .process .trail { display: none; }
+html.mobile-site .process__head { padding-top: 0; }
+html.mobile-site .ph-steps { position: relative; z-index: 3; margin-top: 28px; padding-inline: var(--page-gutter); margin-inline: 0; }
+html.mobile-site .ph-step {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 22px 22px 26px;
+  border: 1px solid var(--hair);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--dusk) 88%, transparent);
+}
+html.mobile-site .ph-step__mark { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 6px; border-radius: 50%; background: var(--amber); color: var(--night); }
+html.mobile-site .ph-step__mark svg { width: 22px; height: 22px; fill: currentColor; }
+html.mobile-site .ph-step__count { font-family: var(--font-altitude); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber); }
+html.mobile-site .ph-step__name { font-family: var(--font-display); font-weight: 400; font-size: 30px; line-height: 1.1; color: var(--cream); }
+html.mobile-site .ph-step__text { font-size: 16px; line-height: 1.55; color: var(--lavender); text-wrap: pretty; }
+html.mobile-site .process .ph-dots { position: relative; z-index: 3; }
+
+/* ---------- Work: a still painting of the ridge and its prayer flags at the foot ---------- */
+html.mobile-site .work { position: relative; padding-bottom: 0; }
+html.mobile-site .ph-ridge { margin-top: 28px; line-height: 0; }
+html.mobile-site .ph-ridge svg { display: block; width: 100%; height: auto; aspect-ratio: 390 / 170; }
+html.mobile-site .ph-ridge__far { fill: color-mix(in srgb, var(--lavender) 18%, var(--night)); }
+html.mobile-site .ph-ridge__mid { fill: color-mix(in srgb, var(--plum) 80%, var(--night)); }
+html.mobile-site .ph-ridge__near { fill: var(--dusk); }
+html.mobile-site .ph-ridge__pole { stroke: var(--lavender-quiet); stroke-width: 1.6; }
+html.mobile-site .ph-ridge__string { fill: none; stroke: var(--hair-strong); stroke-width: 1; }
+html.mobile-site .ph-ridge__flag { opacity: 0.85; }
+html.mobile-site .ph-ridge__flag--0 { fill: var(--lavender); }
+html.mobile-site .ph-ridge__flag--1 { fill: var(--rose); }
+html.mobile-site .ph-ridge__flag--2 { fill: var(--cream); }
+html.mobile-site .ph-ridge__flag--3 { fill: var(--lavender-quiet); }
+html.mobile-site .ph-ridge__flag--4 { fill: color-mix(in srgb, var(--rose) 55%, var(--lavender)); }
+
+/* ---------- About: one column. The photo, "Designed by me. Built by me.", the words, the three promises, the signature ---------- */
+html.mobile-site .about :is(.about__head, .about__short, .about__values) { display: none !important; }
+html.mobile-site .about .heading.f-only { display: block !important; margin-bottom: 16px; font-size: clamp(38px, 11vw, 48px); }
+html.mobile-site .about :is(.about__standfirst, .about__story).f-only { display: block !important; }
+html.mobile-site .about__standfirst { font-size: 18px; line-height: 1.55; color: var(--cream); text-wrap: pretty; }
+html.mobile-site .about__story { margin-top: 14px; font-size: 16px; line-height: 1.65; color: var(--lavender); }
+html.mobile-site .about .about__promises.f-only { display: grid !important; grid-template-columns: 1fr; gap: 18px; margin-top: 28px; padding: 22px 0 0; border-top: 1px solid var(--hair); }
+html.mobile-site .about__promise { font-size: 24px; }
+html.mobile-site .about__promises p { margin-top: 4px; font-size: 15px; line-height: 1.55; }
+html.mobile-site .about .about__signature.f-only { display: block !important; width: min(220px, 60%); height: auto; margin-top: 24px; }
+
+/* ---------- Testimonial, contact and footer: readable sizes, buttons a thumb can't miss ---------- */
+html.mobile-site .quote__text { font-size: clamp(27px, 7.6vw, 34px); }
+html.mobile-site .quote__name { font-size: 14px; }
+html.mobile-site .contact__actions { display: grid; gap: 10px; }
+html.mobile-site .contact__actions .btn { width: 100%; min-height: 52px; justify-content: center; }
+html.mobile-site .form__actions .btn { min-height: 52px; }
+html.mobile-site .footer__ctas .btn { min-height: 52px; }
+/* the footer's picture: cropped so the trekker on the summit always stays in view */
+html.mobile-site .footer__art { aspect-ratio: 4 / 3.6; }
+html.mobile-site .footer__art img { object-position: 52% 18%; }
+html.mobile-site .footer__col a { font-size: 16px; }
+
+/* ---------- Tools: a tap pauses the ribbon (a quiet ring says so), another lets it drift on ---------- */
+html.mobile-site .ribbon.ph-paused { outline: none; }
+html.mobile-site .ribbon:focus-visible { outline: none; }
+html.mobile-site .footer__art::before { height: 44px; }   /* (a shorter fade at its top, so it never covers the trekker's head) */
