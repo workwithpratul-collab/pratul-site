@@ -17,7 +17,8 @@
 // scrolling, never held or slowed by a script). The box is 1.5 screens taller than the phone, so the
 // whole film takes about 1.5 screens of scrolling. Each frame works out `p`, how far through that you
 // are (0 to 1), and render(p) places everything: it only changes transforms and opacity (and the
-// score's number). Scrolling back plays it backwards; a fast fling simply passes through.
+// score's number). It only moves forward: scrolling back up doesn't rewind it. A fast fling simply
+// passes through.
 //
 // "Reduce motion": no film; the finished website, with the list of changes beside it.
 // The pictures are three small webp crops of my project pictures (assets/mobile/morph-*.webp, ~27 KB),
@@ -188,13 +189,16 @@ export function initMorph(root) {
 
   // ---------- The scroll: p from where the sticky phone is in its tall box ----------
   const stick = q('.ph-morph__stick');
-  let raf = 0, active = false;
+  // It plays once, forward only (as on desktop): scrolling down moves it on; scrolling back up leaves it
+  // where it got to (the finished website, once it has been reached). A reload starts it fresh.
+  let raf = 0, active = false, furthest = 0;
   const update = () => {
     raf = 0;
     const r = root.getBoundingClientRect();
     const travel = root.offsetHeight - stick.offsetHeight;
     const top = parseFloat(getComputedStyle(stick).top) || 0;
-    render(cl((top - r.top) / Math.max(travel, 1)));
+    furthest = Math.max(furthest, cl((top - r.top) / Math.max(travel, 1)));
+    render(furthest);
   };
   const onScroll = () => { if (active && !raf) raf = requestAnimationFrame(update); };
   // (only while it's near the screen: elsewhere the scroll costs nothing here)

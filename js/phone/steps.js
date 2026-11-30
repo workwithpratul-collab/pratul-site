@@ -15,7 +15,8 @@
 //
 // The scroll turns the cards too: the stack is "sticky" in a box 1.8 screens taller than itself (the
 // browser's own scrolling, never held), and every 40% of a screen scrolled there turns one card over,
-// with the dot climbing to its camp. Swiping still works: the scroll only sets the card when it crosses
+// with the dot climbing to its camp. Forward only, like desktop: scrolling back up never turns them back
+// (they stay at the furthest card reached; a reload starts fresh). Swiping still works: the scroll only sets the card when it crosses
 // into a new step, so a swipe isn't undone by the next small scroll.
 
 import { reduceMotion, buzz } from './env.js';
@@ -123,7 +124,8 @@ export function initStepStack() {
     raf = requestAnimationFrame(() => {
       raf = 0;
       const held = parseFloat(box.style.top) - run.getBoundingClientRect().top;
-      const i = Math.min(n - 1, Math.max(0, Math.floor(held / (window.innerHeight * PER_CARD))));
+      // (forward only: scrolling back up never turns the cards back; swipes and arrows still go both ways)
+      const i = Math.max(fromScroll, Math.min(n - 1, Math.max(0, Math.floor(held / (window.innerHeight * PER_CARD)))));
       if (i !== fromScroll) { fromScroll = i; if (i !== current) show(i, { announce: false }); }   // (no read-out while scrolling)
     });
   };
