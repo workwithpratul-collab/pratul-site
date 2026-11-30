@@ -62,8 +62,8 @@ function initCompare() {
   fig.innerHTML = `
     <div class="ph-compare__labels" aria-hidden="true"><span>${labels[0] || ''}</span><span>${labels[1] || ''}</span></div>
     <div class="ph-compare__box" style="--split: 50%">
-      <img src="${after}" alt="" width="346" height="236" loading="lazy" decoding="async">
-      <div class="ph-compare__before"><img src="${before}" alt="" width="346" height="236" loading="lazy" decoding="async"></div>
+      <img src="${after}" alt="" width="346" height="236" loading="lazy" decoding="async" fetchpriority="low">
+      <div class="ph-compare__before"><img src="${before}" alt="" width="346" height="236" loading="lazy" decoding="async" fetchpriority="low"></div>
       <span class="ph-compare__line" aria-hidden="true"><span class="ph-compare__knob">↔</span></span>
       <input class="ph-compare__range" type="range" min="0" max="100" value="50" aria-label="${(labels[0] || 'Before')} and ${(labels[1] || 'after').toLowerCase()}">
     </div>`;

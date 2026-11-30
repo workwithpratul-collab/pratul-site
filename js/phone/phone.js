@@ -34,42 +34,19 @@ function canRun3D() {
 }
 
 // ---------- 1. The loading screen (about a second) ----------
-// The same mountain-and-snow painting as desktop's loading screen: the snow sweeps down the
-// mountain once, quickly, and it fades away onto the summit. It doesn't wait for anything: the
-// still picture is already there underneath, and the live summit takes over when it's ready.
-// (css/phone/phone.css also hides it on its own after a few seconds, should this script fail.)
-const LOADER_FILL = 850;    // ms for the snow to sweep down
-const LOADER_FADE = 600;    // ms to fade away
+// The same mountain-and-snow painting as desktop's loading screen: the snow sweeps down the mountain
+// once, quickly, and it fades away onto the summit. It runs on CSS alone from the first paint (css/
+// phone/phone.css), so it never waits for this script; here it is only tidied away once it's done.
+const SUMMIT_AFTER = 2600;  // ms: the live summit is built no earlier than this (the words have settled)
+const LOADER_DONE = 1500;   // ms: the snow (0.8 s), then the fade (0.5 s from 0.9 s)
+const ARRIVAL = 950;        // ms: when the words start to settle in (the CSS --ph-wait)
 function runLoader() {
   const loader = document.getElementById('loader');
-  if (!loader || reduceMotion || html.dataset.mode !== 'mobile') { arrive(); return; }
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    loader.style.setProperty('--p', '1');
+  if (loader && html.dataset.mode === 'mobile' && !reduceMotion) {
     loader.setAttribute('aria-valuenow', '100');
-  }));
-  // The number counts up with the snow (eased like it: quick at first, settling at 100).
-  const pct = document.getElementById('loader-pct');
-  const t0 = performance.now();
-  const count = (now) => {
-    const t = Math.min((now - t0) / LOADER_FILL, 1);
-    if (pct) pct.textContent = String(Math.round(100 * (1 - Math.pow(1 - t, 3))));
-    if (t < 1) requestAnimationFrame(count);
-  };
-  requestAnimationFrame(count);
-  setTimeout(() => {
-    loader.classList.add('is-done');
-    arrive();
-    setTimeout(() => { loader.hidden = true; }, LOADER_FADE + 50);
-  }, LOADER_FILL + 150);
-}
-
-// ---------- The arrival: the hero's words settle in (css/phone/phone.css, .ph-arrived) ----------
-let arrived = false;
-function arrive() {
-  if (arrived) return;
-  arrived = true;
-  html.classList.add('ph-arrived');
-  window.dispatchEvent(new CustomEvent('phone:arrived'));
+    setTimeout(() => { loader.hidden = true; }, Math.max(0, LOADER_DONE - performance.now()));
+  }
+  setTimeout(() => window.dispatchEvent(new CustomEvent('phone:arrived')), Math.max(0, ARRIVAL - performance.now()));
 }
 
 // ---------- The live summit ----------
@@ -94,11 +71,15 @@ async function startSummit() {
 // ---------- Start ----------
 const home = !!hero;   // (the home page; the case study page has no hero)
 if (home) {
-  html.classList.add('ph-intro');
   runLoader();
-  // The live summit is built after the first paint, at low priority: the words and the still come first.
-  if ('requestIdleCallback' in window) requestIdleCallback(startSummit, { timeout: 800 });
-  else setTimeout(startSummit, 200);
+  // The live summit comes last: once the page has fully loaded and the words have settled in, at a quiet
+  // moment. Until then the still picture of the same scene is the summit (it is what the eye sees
+  // first), and the first view never waits for three.js or the trekker's files.
+  const later = () => setTimeout(() => {
+    if ('requestIdleCallback' in window) requestIdleCallback(startSummit, { timeout: 1500 });
+    else startSummit();
+  }, Math.max(0, SUMMIT_AFTER - performance.now()));
+  if (document.readyState === 'complete') later(); else window.addEventListener('load', later, { once: true });
 }
 // 2. The top bar, the altitude meter and the thumb bar. ("Book a call" goes where the menu's does.)
 initPhoneNav({ home, contactHref: document.querySelector('.nav__book')?.getAttribute('href') || '#contact' });
@@ -113,7 +94,7 @@ if (work) {
     if (!e.isIntersecting) return;
     io.disconnect();
     import('./trails.js').then((m) => m.initTrails());
-  }, { rootMargin: '150% 0px' });
+  }, { rootMargin: '60% 0px' });
   io.observe(work);
 }
 

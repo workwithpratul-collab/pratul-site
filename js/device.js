@@ -99,12 +99,17 @@
     // phone's 3D summit) is the first thing to fetch, so the first screen paints fast. The live summit
     // (js/phone/summit3d.js) takes over from it once it's ready (css/phone/phone.css shows it).
     if (mode !== 'film') {
-      var still = document.createElement('link');
-      still.rel = 'preload';
-      still.as = 'image';
-      still.href = 'assets/mobile/summit-still.webp';
-      still.setAttribute('fetchpriority', 'high');
-      document.head.appendChild(still);
+      // (phones open on a one-second version of the loading screen: its two small paintings come first)
+      var pics = mode === 'mobile' ? ['assets/loader/mountain-bare-1280.webp', 'assets/loader/mountain-snow-1280.webp'] : [];
+      pics.push('assets/mobile/summit-still.webp');
+      pics.forEach(function (href) {
+        var pic = document.createElement('link');
+        pic.rel = 'preload';
+        pic.as = 'image';
+        pic.href = href;
+        pic.setAttribute('fetchpriority', 'high');
+        document.head.appendChild(pic);
+      });
     }
   }
 

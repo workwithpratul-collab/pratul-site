@@ -66,12 +66,12 @@ export function initTrails({ root = '' } = {}) {
       </div>
       <div class="ph-trail__stage">
         <img class="ph-trail__soft" src="" alt="" aria-hidden="true">
-        <div class="ph-device ph-device--laptop" aria-hidden="true">
-          <div class="ph-device__lid"><span class="ph-device__cam"></span><div class="ph-device__screen"><video muted loop playsinline preload="none"></video></div></div>
-          <div class="ph-device__base"></div>
+        <div class="ph-device ph-device--laptop">
+          <div class="ph-device__lid" aria-hidden="true"><span class="ph-device__cam"></span><div class="ph-device__screen"><video muted loop playsinline preload="none"></video></div></div>
+          <div class="ph-device__base" aria-hidden="true"></div>
+          <p class="ph-trail__note">Best viewed on a laptop</p>
         </div>
         <div class="ph-device ph-device--phone" aria-hidden="true"><div class="ph-device__screen"><video muted loop playsinline preload="none"></video></div></div>
-        <p class="ph-trail__note">Best viewed on a laptop</p>
         <figure class="ph-trail__quote"><blockquote></blockquote><figcaption></figcaption></figure>
         <button class="ph-trail__zone ph-trail__zone--prev" type="button" aria-label="Previous project"></button>
         <button class="ph-trail__zone ph-trail__zone--next" type="button" aria-label="Next project"></button>
@@ -268,11 +268,11 @@ function readTrails(root) {
   const text = (el, s) => el?.querySelector(s)?.textContent.trim() || '';
   const quoteEl = document.querySelector('[data-quote] p');
   const list = [
-    { id: 'dermae', slug: 'dermae', phone: rec('phone/dermae'), laptop: rec('cases/dermae'), visit: 'https://workwithpratul-collab.github.io/Dermae/' },
-    { id: 'olive-ember', slug: 'olive-ember', phone: rec('phone/olive-ember'), laptop: rec('cases/olive-ember') },
-    { id: 'agency', slug: 'agency', phone: rec('phone/agency-site'), laptop: rec('cases/agency-site'), visit: 'https://workwithpratul-collab.github.io/Trinetra-Demo/',
+    { id: 'dermae', slug: 'dermae', thumb: 'dermae', phone: rec('phone/dermae'), laptop: rec('cases/dermae'), visit: 'https://workwithpratul-collab.github.io/Dermae/' },
+    { id: 'olive-ember', slug: 'olive-ember', thumb: 'olive-ember', phone: rec('phone/olive-ember'), laptop: rec('cases/olive-ember') },
+    { id: 'agency', slug: 'agency', thumb: 'agency-site', phone: rec('phone/agency-site'), laptop: rec('cases/agency-site'), visit: 'https://workwithpratul-collab.github.io/Trinetra-Demo/',
       hook: 'The full agency site, bold with a touch of luxury.' },
-    { id: 'plant-nursery', slug: 'plant-nursery', laptop: rec('cases/plant-nursery'), soft: `${root}recordings/phone/plant-nursery-soft.webp`,
+    { id: 'plant-nursery', slug: 'plant-nursery', thumb: 'plant-nursery', laptop: rec('cases/plant-nursery'), soft: `${root}recordings/phone/plant-nursery-soft.webp`,
       quote: { text: quoteEl?.textContent.trim() || 'Fantastic! Absolutely fantastic… I was stunned the moment I saw my website it was pure art 🤌🏽', by: '— Akash, owner of a plant nursery' } },
   ];
   return list.map((t) => {
@@ -284,7 +284,8 @@ function readTrails(root) {
       tag: text(c, '.wcard__kind .honest'),
       hook: t.hook || text(c, '.wcard__text'),
       caseHref: `${root}case-studies/#${t.slug}`,
-      thumb: t.phone ? t.phone.poster : `${root}recordings/cases/plant-nursery-poster.webp`,
+      // (a small square picture for the bubble and the viewer's top: assets/mobile/trail-*.webp)
+      thumb: `${root}assets/mobile/trail-${t.thumb}.webp`,
     };
   }).filter(Boolean);
 }

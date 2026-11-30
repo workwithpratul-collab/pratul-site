@@ -14,6 +14,8 @@ export function slowData() {
 const android = /Android/i.test(navigator.userAgent);
 export function buzz(ms = 8) {
   if (!android || reduceMotion || typeof navigator.vibrate !== 'function') return;
+  // (browsers only allow it once the visitor has touched the page: asking earlier is refused, noisily)
+  if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
   try { navigator.vibrate(ms); } catch { /* not allowed here: no buzz */ }
 }
 

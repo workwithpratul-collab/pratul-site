@@ -42,6 +42,12 @@ const CLIPS = ['idle', 'walk', 'jog', 'wave', 'sit', 'sitToStand', 'point', 'loo
 // shifted so the trekker and the flag stand in the lower part of the screen, under the words.
 const PORTRAIT = { fov: 48, shiftX: 0.62, shiftY: 0.0 };
 
+// A breath: hand the browser a moment between building steps (scrolls and taps are answered meanwhile).
+const breathe = () => new Promise((resolve) => {
+  if (globalThis.scheduler?.yield) scheduler.yield().then(resolve);
+  else setTimeout(resolve, 0);
+});
+
 // hero: the hero element; still: true to draw one frame and return its picture (making the poster).
 export async function createPhoneSummit({ hero, onSlow, still = false }) {
   const canvas = document.createElement('canvas');
@@ -64,16 +70,22 @@ export async function createPhoneSummit({ hero, onSlow, still = false }) {
   renderer.debug.checkShaderErrors = false;
 
   // ---------- The world: the summit's parts only, in the summit's light ----------
+  // Built in small steps, with a breath between them, so the phone stays smooth to scroll meanwhile.
   setClimb(1);   // sunrise (the palette's whole mood follows this one number: palette.js)
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 6000);
   const sky = createSky(scene, { sunLightDir: new THREE.Vector3(0.62, 0.32, -0.78) });
+  await breathe();
   const cameraPath = createCameraPath();
+  await breathe();
   const mountains = createMountains(scene);
+  await breathe();
   // (only the land around the summit: the knoll he stands on and the slopes falling into the clouds)
   const [sx, sz] = SUMMIT.top;
-  await createGround(scene, { region: { minX: sx - GROUND_REACH, maxX: sx + GROUND_REACH, minZ: sz - GROUND_REACH, maxZ: sz + GROUND_REACH } });
-  const summit = await createSummitZone(scene, { sunDir: sky.sunDir });
+  await createGround(scene, { region: { minX: sx - GROUND_REACH, maxX: sx + GROUND_REACH, minZ: sz - GROUND_REACH, maxZ: sz + GROUND_REACH }, pause: breathe });
+  await breathe();
+  const summit = await createSummitZone(scene, { sunDir: sky.sunDir, pause: breathe });
+  await breathe();
   const motes = createMotes(scene);
   scene.traverse((o) => { if (o.isPoints) o.geometry.setDrawRange(0, MOTES_ON_PHONES); });
   const trekker = createTrekker(scene, renderer, camera, { clips: CLIPS, clipFile: 'assets/animations/clips.bin' });
@@ -163,8 +175,11 @@ export async function createPhoneSummit({ hero, onSlow, still = false }) {
 
   // Prepare every shader before the first frame (a frame that compiles them on the spot stutters).
   await renderer.compileAsync(scene, camera).catch(() => {});
+  await breathe();
   await heroWord.compile(renderer).catch(() => {});
+  await breathe();
   await trekker.ready.catch(() => {});
+  await breathe();
 
   if (still) {
     // Settle him and the snow, then one clean frame.
