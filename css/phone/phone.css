@@ -606,7 +606,12 @@ html.mobile-site .process__pin { position: relative; top: auto; height: auto; ov
 html.mobile-site .process__layer { transform: none !important; }
 html.mobile-site .process .trail { display: none; }
 html.mobile-site .process__head { padding-top: 0; }
-html.mobile-site .ph-stack { position: relative; z-index: 3; margin-top: 24px; padding-inline: var(--page-gutter); }
+/* The stack is sticky in a tall box: 1.8 screens of scrolling turn its five cards (one per 40% of a
+   screen, then a short hold on the last). The browser's own scrolling: nothing holds the page. Its top
+   is set by js/phone/steps.js, so it sits in the middle of the screen. */
+html.mobile-site .ph-stack-run { position: relative; z-index: 3; margin-top: 24px; }
+html.mobile-site .ph-stack-run::after { content: ""; display: block; height: 180svh; }
+html.mobile-site .ph-stack { position: sticky; top: 64px; padding-inline: var(--page-gutter); }
 
 /* The tiny trail: five camps climbing to the right; an amber dot at the current one, passed ones amber */
 html.mobile-site .ph-climb { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto 14px; overflow: visible; }

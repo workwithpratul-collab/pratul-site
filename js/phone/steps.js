@@ -12,6 +12,11 @@
 // pile (--d: 0 is the top). css/phone/phone.css turns that depth into an offset and a size, and
 // animates any change. So moving on is just "current + 1": every card's depth changes by one, and
 // they all glide to their new places together.
+//
+// The scroll turns the cards too: the stack is "sticky" in a box 1.8 screens taller than itself (the
+// browser's own scrolling, never held), and every 40% of a screen scrolled there turns one card over,
+// with the dot climbing to its camp. Swiping still works: the scroll only sets the card when it crosses
+// into a new step, so a swipe isn't undone by the next small scroll.
 
 import { reduceMotion, buzz } from './env.js';
 
@@ -20,6 +25,7 @@ import { reduceMotion, buzz } from './env.js';
 const CAMPS = [[22, 62], [96, 48], [160, 44], [228, 28], [298, 14]];
 const SWIPE = 56;      // px: a drag at least this far moves on...
 const FLICK = 0.45;    // ...or a quick flick (px per ms) of any length
+const PER_CARD = 0.4;  // screens of scrolling for each card
 
 export function initStepStack() {
   const process = document.getElementById('process');
@@ -55,7 +61,11 @@ export function initStepStack() {
       <button class="ph-stack__arrow" type="button" data-go="1" aria-label="Next step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
     <p class="visually-hidden" aria-live="polite"></p>`;
-  process.querySelector('.process__head').after(box);
+  // (the sticky stack's tall box: css/phone/phone.css)
+  const run = document.createElement('div');
+  run.className = 'ph-stack-run';
+  run.appendChild(box);
+  process.querySelector('.process__head').after(run);
 
   const deck = box.querySelector('.ph-stack__deck');
   const cards = [...box.querySelectorAll('.ph-step')];
@@ -99,6 +109,27 @@ export function initStepStack() {
     if (current !== before) buzz(6);
   };
   show(0, { announce: false });
+
+  // ---------- The scroll turns the cards ----------
+  // How far the stack has been held in place, in screens: one card for every PER_CARD of them.
+  let fromScroll = 0;
+  const place = () => {
+    // (the stack sits in the middle of the screen, above the thumb bar)
+    box.style.top = `${Math.max(64, (window.innerHeight - box.offsetHeight - 76) / 2).toFixed(0)}px`;
+  };
+  let raf = 0;
+  const onScroll = () => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      const held = parseFloat(box.style.top) - run.getBoundingClientRect().top;
+      const i = Math.min(n - 1, Math.max(0, Math.floor(held / (window.innerHeight * PER_CARD))));
+      if (i !== fromScroll) { fromScroll = i; if (i !== current) show(i, { announce: false }); }   // (no read-out while scrolling)
+    });
+  };
+  place();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', () => { place(); onScroll(); });
 
   // ---------- The arrow buttons and the arrow keys ----------
   box.querySelector('.ph-stack__nav').addEventListener('click', (e) => {
