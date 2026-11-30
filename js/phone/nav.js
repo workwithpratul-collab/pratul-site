@@ -18,6 +18,18 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 // TODO(Pratul): your WhatsApp number, digits only with the country code (as in index.html's footer).
 const WHATSAPP_NUMBER = 'WHATSAPP_NUMBER';
 const WHATSAPP_TEXT = "Hi Pratul, I saw your website and I'd like to talk about a project.";
+// The WhatsApp link, and what a tap on it does while the number isn't set yet (shared with the contact
+// section's "or message me on WhatsApp": js/phone/askform.js).
+export const WHATSAPP_HREF = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_TEXT)}`;
+export function onWhatsAppTap(e, { home = true, contactHref = '#contact' } = {}) {
+  if (!WHATSAPP_NUMBER.includes('WHATSAPP')) return;
+  // The number isn't set yet: do what the footer's WhatsApp link does (the contact form, with a short
+  // note), or on other pages, go to the contact form on the home page.
+  e.preventDefault();
+  const footerLink = document.querySelector('a[data-placeholder="WHATSAPP_NUMBER"]');
+  if (home && footerLink) footerLink.click();
+  else location.href = contactHref;
+}
 
 // Something covers the page (the menu, a Trail): the meter and the thumb bar step aside.
 const covered = () => html.classList.contains('ph-menu-open') || html.classList.contains('ph-trail-open');
@@ -63,22 +75,14 @@ function initThumbBar({ home, contactHref }) {
   bar.className = 'ph-thumb';
   bar.setAttribute('role', 'group');
   bar.setAttribute('aria-label', 'Get in touch');
-  const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_TEXT)}`;
+  const wa = WHATSAPP_HREF;
   bar.innerHTML = `
     <a class="btn btn--primary ph-thumb__book" href="${contactHref}">Book a call<svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>
     <a class="btn ph-thumb__chat" href="${wa}" rel="noopener" target="_blank">
       <svg class="ph-thumb__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18.5V7.5a2.5 2.5 0 0 1 2.5-2.5h9A2.5 2.5 0 0 1 19 7.5v6a2.5 2.5 0 0 1-2.5 2.5H9z"/><path d="M9 10h6M9 13h4"/></svg>WhatsApp</a>`;
   document.body.appendChild(bar);
 
-  // The number isn't set yet: do what the footer's WhatsApp link does (the contact form, with a short
-  // note), or on other pages, go to the contact form on the home page.
-  bar.querySelector('.ph-thumb__chat').addEventListener('click', (e) => {
-    if (!WHATSAPP_NUMBER.includes('WHATSAPP')) return;
-    e.preventDefault();
-    const footerLink = document.querySelector('a[data-placeholder="WHATSAPP_NUMBER"]');
-    if (home && footerLink) footerLink.click();
-    else location.href = contactHref;
-  });
+  bar.querySelector('.ph-thumb__chat').addEventListener('click', (e) => onWhatsAppTap(e, { home, contactHref }));
 
   let pastHero = !home, overFooter = false, keyboard = false;
   const set = () => bar.classList.toggle('is-shown', pastHero && !overFooter && !keyboard && !covered());

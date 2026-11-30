@@ -380,7 +380,20 @@ html.mobile-site .reel::backdrop { background: var(--ph-glass); }
 /* ---------- Tighter spacing: no huge empty gaps between sections ---------- */
 html.mobile-site :is(.services, .work, .about, .tools) { padding-block: 56px; }
 html.mobile-site .quote { padding-block: 48px; }
-html.mobile-site .contact { padding-top: 56px; padding-bottom: 48px; }   /* (48 px: the drawing that used to sit here now closes the page) */
+/* Contact and the footer's picture are one scene: the section is the sky above the trekker. The page's
+   dusk (where Tools ends) fades softly down into the picture's own dusky sky colour (the palette's plum
+   with a touch of rose, matched to the picture's top edge, warmer at the right as it is), so there's no
+   band and no edge where the picture begins. A generous gap after Tools; the trekker stays whole below. */
+html.mobile-site .contact {
+  --ph-sky: color-mix(in srgb, var(--plum) 80%, var(--rose));
+  padding-top: 112px;
+  padding-bottom: 56px;
+  background:
+    radial-gradient(70% 34% at 78% 100%, color-mix(in srgb, var(--rose) 30%, transparent), transparent 72%),
+    linear-gradient(180deg, var(--dusk) 0%, color-mix(in srgb, var(--plum) 55%, var(--dusk)) 48%, var(--ph-sky) 100%);
+}
+/* (the picture's top fade starts from that same sky colour, instead of a darker band) */
+html.mobile-site .footer__art::before { height: 40px; background: linear-gradient(180deg, color-mix(in srgb, var(--plum) 80%, var(--rose)) 0%, transparent 100%); }
 /* The small mountain drawing closes the page (moved to the footer's end by js/phone/sections.js): it lies
    softly BEHIND "PRATUL.dev" and the copyright line, which rest over its peaks. Pinned to the footer's foot,
    above the safe area; the footer's text sits on a layer in front of it. */
@@ -588,9 +601,15 @@ html.mobile-site .form__actions .btn { min-height: 52px; }
 /* ---------- Contact: "Have a project in mind?", bigger, and one amber "Yes" (js/phone/askform.js) ----------
    (its paragraph is not shown on phones; the form stays closed until "Yes" is tapped, then opens smoothly) */
 html.mobile-site .contact__inner .lead.m-only { display: none; }
-html.mobile-site .contact__inner .heading.m-only { font-size: clamp(46px, 13vw, 60px); line-height: 1.02; }
-html.mobile-site .ph-yes { min-width: 148px; min-height: 56px; margin-top: 28px; justify-content: center; font-size: 18px; }
-html.mobile-site .ph-yes[hidden] { display: none; }
+html.mobile-site .contact__inner .heading.m-only { font-size: clamp(46px, 13vw, 60px); line-height: 1.02; text-wrap: balance; }
+/* one amber pill, about three quarters of the column, and a quiet line under it */
+html.mobile-site .ph-yes-wrap { margin-top: 32px; }
+html.mobile-site .ph-yes-wrap[hidden] { display: none; }
+html.mobile-site .ph-yes { width: 76%; min-height: 56px; justify-content: center; gap: 10px; font-size: 17px; }
+html.mobile-site .ph-yes__meta { margin-top: 14px; font-size: 14px; line-height: 1.5; color: var(--lavender); }
+html.mobile-site .ph-yes__meta span { margin: 0 4px; }
+html.mobile-site .ph-yes__meta a { color: var(--lavender); text-decoration: underline; text-decoration-color: var(--hair-strong); text-underline-offset: 3px; }
+html.mobile-site .ph-yes__meta a:active { color: var(--cream); }
 html.mobile-site .form.is-ask { transition: opacity 0.5s var(--ease-out), translate 0.6s var(--ease-out); }
 html.mobile-site .form.is-ask.is-closed { display: none; }
 @starting-style { html.mobile-site .form.is-ask { opacity: 0; translate: 0 14px; } }
@@ -606,7 +625,6 @@ html.mobile-site .footer__col a { font-size: 16px; }
 /* ---------- Tools: a tap pauses the ribbon (a quiet ring says so), another lets it drift on ---------- */
 html.mobile-site .ribbon.ph-paused { outline: none; }
 html.mobile-site .ribbon:focus-visible { outline: none; }
-html.mobile-site .footer__art::before { height: 44px; }   /* (a shorter fade at its top, so it never covers the trekker's head) */
 
 /* =====================================================================
    5. THE CASE STUDY PAGE (case-studies/index.html)

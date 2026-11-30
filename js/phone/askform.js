@@ -13,6 +13,7 @@
 // form's "submit" first and sends it itself, exactly as pages.js does.
 
 import { reduceMotion, loadLaterCss } from './env.js';
+import { WHATSAPP_HREF, onWhatsAppTap } from './nav.js';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;   // (the same check as pages.js)
 const NEEDS = ['New website', 'Redesign', 'Online shop', 'Not sure yet'];
@@ -196,9 +197,17 @@ export function initAskForm() {
       : at === 4 ? email
       : step.querySelector('input, textarea') || step.querySelector('.ph-ask__q');
     target?.focus({ preventScroll: true });
-    // (keep the question in view, under the top bar)
-    const top = ask.getBoundingClientRect().top;
-    if (top < 70 || top > window.innerHeight * 0.5) window.scrollBy({ top: top - 90, behavior: reduceMotion ? 'auto' : 'smooth' });
+    keepInView();
+  }
+  // The question, its field and Back / Next all in the part of the screen that's visible (above the
+  // keyboard when it's up): if they aren't, the page moves so the question sits just under the top.
+  function keepInView() {
+    const vv = window.visualViewport;
+    const top = (vv ? vv.offsetTop : 0) + 72;
+    const bottom = (vv ? vv.offsetTop + vv.height : window.innerHeight) - 12;
+    const q = steps[at].getBoundingClientRect();
+    const nav = ask.querySelector('.ph-ask__nav').getBoundingClientRect();
+    if (q.top < top || nav.bottom > bottom) window.scrollBy({ top: q.top - top, behavior: reduceMotion ? 'auto' : 'smooth' });
   }
   // "Next", or "Skip" on the optional question while it's empty.
   function label() {
@@ -277,16 +286,21 @@ export function initAskForm() {
 
   go(0, { focus: false });
 
-  // ---------- "Yes": the only thing under the heading at first ----------
-  // "Have a project in mind?" and one amber "Yes". Nothing of the form shows until it's tapped; then
-  // the form opens smoothly on its first question, and the focus moves to the name field.
-  const yes = document.createElement('button');
-  yes.type = 'button';
-  yes.className = 'btn btn--primary ph-yes';
-  yes.textContent = 'Yes';
-  yes.setAttribute('aria-expanded', 'false');
-  yes.setAttribute('aria-controls', 'contact-form');
-  form.before(yes);
+  // ---------- "Yes, let's talk": the only thing under the heading at first ----------
+  // "Have a project in mind?" ("in mind?" in italic amber, like the site's other headings), one amber
+  // pill, and a quiet line under it. Nothing of the form shows until the pill is tapped; then the form
+  // opens smoothly on its first question, and the focus moves to the name field.
+  const heading = document.getElementById('contact-title-m');
+  if (heading && !heading.querySelector('em')) heading.innerHTML = 'Have a project <em>in mind?</em>';
+  const start = document.createElement('div');
+  start.className = 'ph-yes-wrap';
+  start.innerHTML = `
+    <button type="button" class="btn btn--primary ph-yes" aria-expanded="false" aria-controls="contact-form">Yes, let's talk<svg class="i" aria-hidden="true"><use href="#i-right"/></svg></button>
+    <p class="ph-yes__meta">Takes about a minute <span aria-hidden="true">·</span> <a href="${WHATSAPP_HREF}" target="_blank" rel="noopener">or message me on WhatsApp</a></p>`;
+  form.before(start);
+  const yes = start.querySelector('.ph-yes');
+  // (the same link as the thumb bar's WhatsApp, and the same behaviour while the number isn't set)
+  start.querySelector('.ph-yes__meta a').addEventListener('click', (e) => onWhatsAppTap(e));
   form.classList.add('is-closed');
   let opened = false;
   const openAsk = (focus = true) => {
@@ -294,11 +308,19 @@ export function initAskForm() {
     opened = true;
     loadLaterCss();   // (the form's styles, if they haven't come yet)
     yes.setAttribute('aria-expanded', 'true');
-    yes.hidden = true;
+    start.hidden = true;
     form.classList.remove('is-closed');
     go(0, { focus: false });
     if (focus) name.focus({ preventScroll: true });
   };
+  // With the keyboard up, the current question stays in view above it: when the visible screen changes
+  // size (the keyboard opening or closing), the question moves up under the top of the screen if it
+  // has to.
+  let settle = 0;
+  window.visualViewport?.addEventListener('resize', () => {
+    clearTimeout(settle);
+    settle = setTimeout(() => { if (ask.contains(document.activeElement)) keepInView(); }, 120);
+  });
   yes.addEventListener('click', () => openAsk());
   // (the site's placeholder links open the form on their own, js/pages/pages.js: open it here too)
   new MutationObserver(() => { if (form.classList.contains('is-open')) openAsk(false); }).observe(form, { attributes: true, attributeFilter: ['class'] });

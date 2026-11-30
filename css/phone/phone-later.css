@@ -154,45 +154,47 @@ html.mobile-site .pm-code__note { color: var(--svx-faint); }
 /* ---------- 3. Contact: the form, one question at a time (js/phone/askform.js) ---------- */
 /* (everything the form held before is put away: its fields now live inside the steps) */
 html.mobile-site .form.is-ask > :not(.ph-ask) { display: none; }
-html.mobile-site .ph-ask { display: grid; gap: 16px; }
+html.mobile-site .ph-ask { display: grid; gap: 22px; }
 /* the thin amber line: how far along you are */
 html.mobile-site .ph-ask__bar { height: 2px; border-radius: 1px; background: var(--hair); overflow: hidden; }
 html.mobile-site .ph-ask__bar span { display: block; height: 100%; background: var(--amber); transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--ease-out); }
 html.mobile-site .ph-ask__step { display: grid; gap: 12px; min-width: 0; margin: 0; padding: 0; border: 0; }
 html.mobile-site .ph-ask__step[hidden] { display: none; }
-html.mobile-site .ph-ask__q { display: block; padding: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(25px, 7vw, 30px); line-height: 1.18; color: var(--cream); text-wrap: balance; outline: none; }
+html.mobile-site .ph-ask__q { display: block; padding: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 8.8vw, 38px); line-height: 1.1; color: var(--cream); text-wrap: balance; outline: none; }   /* (each question: a big serif line) */
 html.mobile-site .ph-ask__opt { font-family: var(--font-body); font-size: 15px; color: var(--lavender); }
 html.mobile-site .ph-ask__hint { font-size: 15px; line-height: 1.5; color: var(--lavender); }
 html.mobile-site .ph-ask__label { margin-top: 4px; font-size: 14px; font-weight: 500; color: var(--lavender); }
 html.mobile-site .ph-ask :is(input[type="text"], input[type="email"], input[type="tel"], textarea) {
   width: 100%;
+  /* underline only: no boxes, the answer is written on a line */
   min-height: 52px;
-  padding: 14px 16px;
-  border: 1px solid var(--hair-strong);
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--night) 55%, transparent);
+  padding: 12px 0 10px;
+  border: 0;
+  border-bottom: 1px solid var(--hair-strong);
+  border-radius: 0;
+  background: transparent;
   color: var(--cream);
   font: inherit;
-  font-size: 17px;
+  font-size: 19px;
   transition: border-color var(--t-fast) var(--ease-arrive);
 }
-html.mobile-site .ph-ask textarea { min-height: 120px; resize: vertical; }
+html.mobile-site .ph-ask textarea { min-height: 96px; resize: none; line-height: 1.5; }
 html.mobile-site .ph-ask :is(input, textarea)::placeholder { color: var(--lavender); opacity: 1; }
 html.mobile-site .ph-ask :is(input, textarea):focus-visible { outline: none; border-color: var(--amber); }
 html.mobile-site .ph-ask [aria-invalid="true"]:not([type="radio"]) { border-color: var(--danger); }
 html.mobile-site .ph-ask__error { font-size: 15px; line-height: 1.45; color: var(--danger); }
 html.mobile-site .ph-ask__error:empty { display: none; }
-/* the four choices: big, tappable pills, two to a row */
+/* the four choices: thin outlined pills, two to a row */
 html.mobile-site .ph-ask__choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 html.mobile-site .ph-ask__choice { position: relative; display: block; }
 html.mobile-site .ph-ask__choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 html.mobile-site .ph-ask__choice span {
   display: grid;
   place-items: center;
-  min-height: 56px;
-  padding: 8px 12px;
+  min-height: 50px;
+  padding: 8px 14px;
   border: 1px solid var(--hair-strong);
-  border-radius: 14px;
+  border-radius: 999px;
   font-size: 16px;
   text-align: center;
   color: var(--cream);
@@ -209,17 +211,18 @@ html.mobile-site .ph-ask__row dd { grid-column: 1; margin: 4px 0 0; font-size: 1
 html.mobile-site .ph-ask__row dd.ph-ask__edit { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0; }
 html.mobile-site .ph-ask__edit button { min-height: 44px; padding: 0 6px; border: 0; background: none; color: var(--amber); font: inherit; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
 /* "Back" and "Next" (or "Send message") */
-html.mobile-site .ph-ask__nav { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
-html.mobile-site .ph-ask__nav .btn { flex: 1; min-height: 52px; justify-content: center; }
+/* "Back" a quiet text link at the left, "Next" (or "Send message") the amber pill at the right */
+html.mobile-site .ph-ask__nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 6px; }
+html.mobile-site .ph-ask__nav .btn { flex: 0 1 auto; min-width: 58%; min-height: 56px; margin-left: auto; justify-content: center; }
 html.mobile-site .ph-ask__nav [hidden] { display: none; }
-html.mobile-site .ph-ask__back { min-height: 52px; padding: 0 20px; border: 1px solid var(--hair-strong); border-radius: 999px; background: transparent; color: var(--cream); font: inherit; font-size: 16px; }
-html.mobile-site .ph-ask__back:active { background: var(--ph-press); }
+html.mobile-site .ph-ask__back { min-height: 48px; padding: 0 4px; border: 0; background: transparent; color: var(--lavender); font: inherit; font-size: 16px; text-decoration: underline; text-decoration-color: var(--hair-strong); text-underline-offset: 4px; }
+html.mobile-site .ph-ask__back:active { color: var(--cream); }
 html.mobile-site .ph-ask__back:focus-visible, html.mobile-site .ph-ask__edit button:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
-/* a light slide in, from the side you're heading to */
-html.mobile-site .ph-ask__step.is-in-next { animation: ph-ask-in-next 0.36s var(--ease-out) both; }
-html.mobile-site .ph-ask__step.is-in-back { animation: ph-ask-in-back 0.36s var(--ease-out) both; }
-@keyframes ph-ask-in-next { from { opacity: 0; transform: translateX(18px); } }
-@keyframes ph-ask-in-back { from { opacity: 0; transform: translateX(-18px); } }
+/* a smooth fade between questions (with the slightest drift from the side you're heading to) */
+html.mobile-site .ph-ask__step.is-in-next { animation: ph-ask-in-next 0.5s var(--ease-out) both; }
+html.mobile-site .ph-ask__step.is-in-back { animation: ph-ask-in-back 0.5s var(--ease-out) both; }
+@keyframes ph-ask-in-next { from { opacity: 0; transform: translateX(8px); } }
+@keyframes ph-ask-in-back { from { opacity: 0; transform: translateX(-8px); } }
 @media (prefers-reduced-motion: reduce) {
   html.mobile-site .ph-ask__step { animation: none !important; }
   html.mobile-site .ph-ask__bar span { transition: none; }
