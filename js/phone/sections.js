@@ -2,19 +2,20 @@
 //
 //   Services   the three service cards become a row to swipe through (dots below), and a
 //              before/after picture you drag with your thumb (the café, before and after styling)
-//   Process    the five steps become cards to swipe through (dots below), instead of the tall trail
+//   Process    the five steps become a stack of cards to swipe, with a tiny trail above (js/phone/steps.js)
 //   Work       a still painting of the ridge and its prayer flags at the foot (no moving layers)
 //   Tools      the ribbon keeps drifting; a tap pauses it, another tap lets it drift on
 // All the words come from the page itself. About, testimonial, contact and footer are restyled in
 // css/phone/phone.css only.
 
 import { reduceMotion } from './env.js';
+import { initStepStack } from './steps.js';
 
 export function initPhoneSections() {
   const services = document.querySelector('.scards__list');
   if (services) swipeRow(services, 'Service');
   initCompare();
-  initProcessCards();
+  initStepStack();
   initWorkPainting();
   initToolsTap();
 }
@@ -84,25 +85,6 @@ function initCompare() {
   const stop = () => { dragging = false; };
   box.addEventListener('pointerup', stop);
   box.addEventListener('pointercancel', stop);
-}
-
-// ---------- Process: one card per step ----------
-function initProcessCards() {
-  const process = document.getElementById('process');
-  const steps = process ? [...process.querySelectorAll('.trail__steps .step')] : [];
-  if (!steps.length) return;
-  const list = document.createElement('ol');
-  list.className = 'ph-steps';
-  list.setAttribute('role', 'list');
-  list.innerHTML = steps.map((s) => `
-    <li class="ph-step">
-      <span class="ph-step__mark" aria-hidden="true">${s.querySelector('.step__mark')?.innerHTML || ''}</span>
-      <p class="ph-step__count">${s.querySelector('.step__count')?.textContent.trim() || ''}</p>
-      <h3 class="ph-step__name">${s.querySelector('.step__name')?.textContent.trim() || ''}</h3>
-      <p class="ph-step__text">${s.querySelector('.step__text')?.textContent.trim() || ''}</p>
-    </li>`).join('');
-  process.querySelector('.process__head').after(list);
-  swipeRow(list, 'Step');
 }
 
 // ---------- Work: a still painting of the ridge and its prayer flags ----------
