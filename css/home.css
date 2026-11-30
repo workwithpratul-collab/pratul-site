@@ -1156,7 +1156,6 @@ html:not(.climb-done) .hero__replay { visibility: hidden; }
   border-top: 1px solid var(--hair-strong);
   list-style: none;
 }
-.about__num { display: block; margin-bottom: 8px; font-family: var(--font-altitude); font-size: 11px; letter-spacing: 0.12em; color: var(--lavender-quiet); }
 .about__promise { font-family: var(--font-display); font-weight: 400; font-size: clamp(20px, min(1.6vw, 2.9vh), 24px); line-height: 1.15; color: var(--cream); text-wrap: balance; }
 .about__promises .nowrap { white-space: nowrap; }   /* ("hand-offs" never splits at its hyphen) */
 .about__promises p { margin-top: 6px; font-size: 14px; line-height: 1.5; color: var(--lavender); text-wrap: pretty; }
