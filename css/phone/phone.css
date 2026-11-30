@@ -157,7 +157,8 @@ html.mobile-site .hero__shade {
   background: linear-gradient(180deg, var(--ph-shade) 0, transparent 22%, transparent 70%, var(--ph-shade-soft) 84%, var(--ph-shade) 100%);
 }
 
-/* The two buttons: at the foot of the first screen, full width, easy for a thumb. */
+/* The buttons: ONE row at the foot of the first screen, where a thumb rests (above the safe area): the
+   wide amber "Explore my work" fills the row, and a round ▶ beside it opens the showreel. */
 html.mobile-site .hero__cta {
   display: block;
   position: absolute;
@@ -165,8 +166,13 @@ html.mobile-site .hero__cta {
   right: var(--ph-gutter);
   bottom: calc(20px + var(--ph-safe-bottom));
 }
-html.mobile-site .hero__actions { display: grid; gap: 10px; width: 100%; margin: 0; }
-html.mobile-site .hero__actions .btn, html.mobile-site .hero__reel { width: 100%; min-height: 52px; justify-content: center; }
+html.mobile-site .hero__actions { display: grid; grid-template-columns: minmax(0, 1fr) 52px; align-items: center; gap: 10px; width: 100%; margin: 0; }
+html.mobile-site .hero__actions .btn { width: 100%; min-height: 52px; justify-content: center; }
+/* The round ▶: 52 px, outlined like the old showreel pill. Its words are hidden from the eye (font-size 0)
+   and its name for screen readers is "Watch showreel" (aria-label, set in js/phone/phone.js). */
+html.mobile-site .hero__reel { width: 52px; height: 52px; min-height: 52px; padding: 0; gap: 0; font-size: 0; line-height: 0; justify-content: center; }
+html.mobile-site .hero__reel .hero__play { width: 100%; height: 100%; border: 0; }
+html.mobile-site .hero__reel .hero__play .i { width: 30px; height: 30px; margin: 0 0 0 2px; }   /* (2 px right: a triangle looks centred a touch past the middle) */
 /* (the altitude meter and the thumb bar take over from these on phones) */
 html.mobile-site .hero__down, html.mobile-site .hero__place { display: none; }
 

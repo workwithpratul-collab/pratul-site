@@ -70,6 +70,9 @@ async function startSummit() {
 
 // ---------- Start ----------
 const home = !!hero;   // (the home page; the case study page has no hero)
+// The hero's showreel button is a round ▶ on phones (its words are hidden from the eye in phone.css):
+// this gives it its name for screen readers.
+hero?.querySelector('.hero__reel')?.setAttribute('aria-label', 'Watch showreel');
 if (home) {
   runLoader();
   // The live summit comes last: once the page has fully loaded and the words have settled in, at a quiet
