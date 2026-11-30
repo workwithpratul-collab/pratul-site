@@ -89,6 +89,8 @@ initPhoneNav({ home, contactHref: document.querySelector('.nav__book')?.getAttri
 
 // 4. The other sections, phone versions (home page).
 if (home) import('./sections.js').then((m) => m.initPhoneSections());
+// The contact form, one question at a time (home page).
+if (home) import('./askform.js').then((m) => m.initAskForm());
 
 // 3. Work as Trails: set up once Work comes near (its pictures and code aren't needed before).
 const work = document.getElementById('work');
