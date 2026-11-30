@@ -88,7 +88,9 @@ html.mobile-site.ph-live .phone-summit { opacity: 1; }
    live scene the HTML "move" is see-through: the 3D scene paints it behind the range (world/heroword.js
    reads this box). On the still picture it shows, with its foot fading into the haze. */
 html.mobile-site .hero__inner {
-  --ph-move: min(36vw, 17svh, 150px);           /* "move"'s size: as wide as the screen allows (Gloock's "move" is 2.42 em wide) */
+  /* "move"'s size: nearly edge to edge, 94% of the screen's width (Gloock's "move" is 2.42 em wide, so
+     38.8vw of type), unless the screen is short (then 19% of its height) */
+  --ph-move: min(38.8vw, 19svh, 180px);
   --ph-small: clamp(28px, 8.4vw, 38px);         /* the other words */
   --ph-move-base: 44.5svh;                      /* where "move"'s baseline sits */
   position: absolute;
@@ -119,7 +121,11 @@ html.mobile-site .hero__that {
   line-height: 1;
 }
 html.mobile-site .hero__move {
-  --word-color: var(--amber);
+  /* deep plum (the palette's dusk, #241D3A), so it stands out against the bright sunrise sky; the 3D
+     word reads this same colour from here (world/heroword.js) */
+  --word-color: var(--dusk);
+  /* (centred, with 3% of the screen either side: a little left of the other lines' gutter) */
+  margin-left: calc(3cqw - var(--ph-gutter));
   display: block;
   font-family: var(--font-move);
   font-style: normal;
@@ -141,9 +147,9 @@ html.mobile-site .hero__move {
   -webkit-mask-size: var(--ph-pic-w) var(--ph-pic-h);
   mask-size: var(--ph-pic-w) var(--ph-pic-h);
   /* (the picture's corner, measured from "move"'s own corner: its box starts one "move" line above the
-     baseline's 0.875, at the gutter) */
-  -webkit-mask-position: calc((100cqw - var(--ph-pic-w)) / 2 - var(--ph-gutter)) calc((100cqh - var(--ph-pic-h)) / 2 - (var(--ph-move-base) - 0.875 * var(--ph-move)));
-  mask-position: calc((100cqw - var(--ph-pic-w)) / 2 - var(--ph-gutter)) calc((100cqh - var(--ph-pic-h)) / 2 - (var(--ph-move-base) - 0.875 * var(--ph-move)));
+     baseline's 0.875, 3% of the screen in from the left) */
+  -webkit-mask-position: calc((100cqw - var(--ph-pic-w)) / 2 - 3cqw) calc((100cqh - var(--ph-pic-h)) / 2 - (var(--ph-move-base) - 0.875 * var(--ph-move)));
+  mask-position: calc((100cqw - var(--ph-pic-w)) / 2 - 3cqw) calc((100cqh - var(--ph-pic-h)) / 2 - (var(--ph-move-base) - 0.875 * var(--ph-move)));
   transition: color 0s;
 }
 /* The live scene paints "move" itself, behind the same peaks. The HTML word stays on top until the live
