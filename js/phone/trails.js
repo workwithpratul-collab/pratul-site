@@ -27,7 +27,7 @@
 // The words come from the page itself (the Work cards and the case studies), so nothing new is
 // invented here. A Trail that has been watched gets a soft grey ring (remembered on this phone).
 
-import { reduceMotion, slowData, buzz, store, loadLaterCss } from './env.js';
+import { reduceMotion, slowData, buzz, store, loadLaterCss, afterFirstView } from './env.js';
 
 const WATCHED_KEY = 'ph-trails-watched';
 const SWIPE = 60;                  // px: a swipe, not a tap
@@ -102,10 +102,18 @@ export function initTrails({ root = '' } = {}) {
       v.load();
     }
   }
-  // Work is near (this file is loaded then): every poster now, so no Trail ever opens on an empty
-  // screen, and the first Trail's videos.
-  for (const t of trails) for (const src of [t.laptop, t.phone]) if (src) new Image().src = src.poster;
-  warm(0);
+  // When Work really comes near (within a screen of it): every poster, so no Trail ever opens on an
+  // empty screen, and the first Trail's videos. (Never during the first view: this file is loaded
+  // earlier, while the page below the hero is still being laid out and Work only looks near.)
+  afterFirstView(() => {
+    const near = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      near.disconnect();
+      for (const t of trails) for (const src of [t.laptop, t.phone]) if (src) new Image().src = src.poster;
+      warm(0);
+    }, { rootMargin: '100% 0px' });
+    near.observe(work);
+  });
 
   // ---------- The viewer (built once, the first time it's needed) ----------
   let viewer = null, els = null;
