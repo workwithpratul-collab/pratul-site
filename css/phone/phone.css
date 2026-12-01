@@ -628,6 +628,42 @@ html.mobile-site .footer__ctas .btn { min-height: 52px; }
 /* the footer's picture: cropped so the trekker on the summit always stays in view */
 html.mobile-site .footer__art { aspect-ratio: 4 / 3.6; }
 html.mobile-site .footer__art img { object-position: 52% 18%; }
+/* On a phone, the portrait picture instead (js/phone/footer.js adds it, the same on the home page and the
+   case study page): shown WHOLE, at its own shape (941 x 1672), so the trekker, the summit and every pointing
+   hand stay in view. Its top is empty sky that fades in from the colour above it (--ph-foot-from: the page's
+   own colour, or Contact's sky on the home page), and its foot fades into the page colour, where "Be the
+   business they look up to." follows. */
+@media (max-width: 600px) {
+  html.mobile-site .footer { --ph-foot-from: var(--night); }
+  html.mobile-site body:has(#contact) .footer {
+    --ph-foot-from: color-mix(in srgb, var(--plum) 80%, var(--rose));
+    /* (Contact's soft rose glow at its lower right carries on into the picture's top: the same width and
+       place across, so the two halves meet without a line) */
+    --ph-foot-glow: radial-gradient(70% 150px at 78% 0%, color-mix(in srgb, var(--rose) 30%, transparent), transparent 72%);
+  }
+  html.mobile-site .footer__art.ph-portrait { aspect-ratio: 941 / 1672; }
+  html.mobile-site .footer__art.ph-portrait img { object-position: 50% 50%; }
+  /* (the picture's sky reaches the colour above only about a third of the way down: the fade holds that
+     colour over the darkest sky, then lets go, so there's no band and no edge) */
+  html.mobile-site .footer__art.ph-portrait::before {
+    height: 34%;
+    background: var(--ph-foot-glow, linear-gradient(transparent, transparent)), linear-gradient(180deg,
+      var(--ph-foot-from) 0%,
+      color-mix(in srgb, var(--ph-foot-from) 92%, transparent) 22%,
+      color-mix(in srgb, var(--ph-foot-from) 62%, transparent) 50%,
+      color-mix(in srgb, var(--ph-foot-from) 22%, transparent) 78%,
+      transparent 100%);
+  }
+  /* (the foot: under the arms, into the page colour; the hands above it stay clear) */
+  html.mobile-site .footer__art.ph-portrait::after {
+    height: 20%;
+    background: linear-gradient(180deg,
+      transparent 0%,
+      color-mix(in srgb, var(--night) 45%, transparent) 40%,
+      color-mix(in srgb, var(--night) 88%, transparent) 75%,
+      var(--night) 100%);
+  }
+}
 html.mobile-site .footer__col a { font-size: 16px; }
 
 /* ---------- Tools: a tap pauses the ribbon (a quiet ring says so), another lets it drift on ---------- */
