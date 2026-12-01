@@ -7,6 +7,8 @@
 //   2. the picture settles softly into place as the footer arrives (on the home page js/pages/pages.js
 //      already does this; the case study page never did, so its picture stayed zoomed in and spilled out
 //      under its own fade: the "strip" above "Be the business they look up to").
+//   3. the small mountain drawing lies behind "PRATUL.dev" and "© 2026". It lives once, in the home
+//      page's Contact section; on the case study page it is borrowed from there (never copied).
 
 import { reduceMotion } from './env.js';
 
@@ -20,6 +22,7 @@ export function initPhoneFooter() {
   if (!footer) return;
   usePortraitPicture(footer);
   settleOnArrival(footer);
+  placeRange(footer);
 }
 
 // ---------- 1. The portrait picture ----------
@@ -55,3 +58,23 @@ function settleOnArrival(footer) {
   io.observe(footer);
 }
 
+// ---------- 3. The small mountain drawing, behind PRATUL.dev ----------
+// It closes the page: moved to the footer's end, where css/phone/phone.css lays it behind the small print.
+function placeRange(footer) {
+  const range = document.querySelector('.contact__range');
+  if (range) { footer.appendChild(range); return; }
+  // The case study page has no Contact section: the drawing is fetched from the home page once the
+  // footer comes near (the browser usually has that page already, from the visit).
+  const home = footer.querySelector('.footer__mark')?.getAttribute('href');
+  if (!home) return;
+  const io = new IntersectionObserver(async ([e]) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    try {
+      const page = await fetch(new URL(home, location.href)).then((r) => (r.ok ? r.text() : ''));
+      const drawing = new DOMParser().parseFromString(page, 'text/html').querySelector('.contact__range');
+      if (drawing) footer.appendChild(document.importNode(drawing, true));
+    } catch { /* no drawing: the footer reads just as well without it */ }
+  }, { rootMargin: '100% 0px' });
+  io.observe(footer);
+}

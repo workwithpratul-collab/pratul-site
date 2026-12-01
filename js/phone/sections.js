@@ -17,7 +17,6 @@ export function initPhoneSections() {
   initStepStack();
   initWorkPainting();
   initToolsTap();
-  initClosingRange();
 }
 
 // ---------- Services: an editorial list ----------
@@ -100,14 +99,7 @@ function initToolsTap() {
   ribbon.addEventListener('blur', () => ribbon.classList.remove('ph-paused'));
 }
 
-// ---------- The small mountain drawing: the page's closing signature ----------
-// It sat between Contact and the footer's picture; on phones it moves to the very bottom of the page,
-// under "PRATUL.dev / © 2026", full width. (The same drawing, only moved: css/phone/phone.css sizes it.)
-function initClosingRange() {
-  const range = document.querySelector('.contact__range');
-  const footer = document.querySelector('.footer');
-  if (range && footer) footer.appendChild(range);
-}
+// (The small mountain drawing that closes the page is placed by js/phone/footer.js, on both pages.)
 
 // ---------- Services: "one screen, many changes" (js/phone/morph.js) ----------
 // Its tall box is placed now (so the page's height never changes later); what goes inside it, and its
