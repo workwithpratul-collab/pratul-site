@@ -11,6 +11,7 @@
 import { initPhoneNav } from './nav.js';
 import { initExtras } from './extras.js';
 import { slowData, afterFirstView, loadLaterCss } from './env.js';
+import { paintStillWord } from './moveword.js';
 
 const html = document.documentElement;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -75,6 +76,9 @@ const home = !!hero;   // (the home page; the case study page has no hero)
 hero?.querySelector('.hero__reel')?.setAttribute('aria-label', 'Watch showreel');
 if (home) {
   runLoader();
+  // "move" on the still picture: plum with the sunrise's amber rim, painted sharp (js/phone/moveword.js;
+  // the live summit's 3D word uses the same painter)
+  paintStillWord(hero.querySelector('.hero__move'));
   // The live summit comes last: once the page has fully loaded and the words have settled in, at a quiet
   // moment. Until then the still picture of the same scene is the summit (it is what the eye sees
   // first), and the first view never waits for three.js or the trekker's files.

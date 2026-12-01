@@ -157,6 +157,14 @@ html.mobile-site .hero__title .hero__move {
 /* The live scene paints "move" itself, behind the same peaks. The HTML word stays on top until the live
    scene has fully faded in (0.9 s), then fades away over it, so the eye never sees a switch. */
 html.mobile-site.ph-live .hero__move { color: transparent; transition: color 0.9s var(--ease-flow) 0.9s; }
+/* The painted word (js/phone/moveword.js): plum with a thin amber rim on the edges facing the sunrise, painted
+   at the phone's full pixel ratio. It lies inside the HTML word, so the same range mask cuts it; the HTML
+   letters turn see-through once it's painted (they stay the real word, for reading and screen readers). */
+html.mobile-site .hero__title .hero__move { position: relative; }
+html.mobile-site .hero__title .hero__move.ph-painted { color: transparent; }
+html.mobile-site .ph-move-paint { position: absolute; pointer-events: none; }
+/* (on the live scene it fades away with the HTML word, as the 3D word takes over) */
+html.mobile-site.ph-live .ph-move-paint { opacity: 0; transition: opacity 0.9s var(--ease-flow) 0.9s; }
 /* "business forward": in front of the range, just under the line where "move" disappears */
 html.mobile-site .hero__l3 { margin-top: calc(-0.11 * var(--ph-move)); }
 /* Nothing dark behind the words: only a soft fade at the top (under the top bar) and at the foot (under

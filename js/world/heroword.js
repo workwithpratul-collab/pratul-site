@@ -42,7 +42,16 @@ const WORD_POOL = [0.55, 170, 120];
 // watchColor: true repaints the word whenever its colour (--word-color) changes. The phone's summit
 // asks for that, because on a phone the phone stylesheet (which sets the plum) may arrive after the word
 // was first painted. Desktop leaves it off and paints exactly as before.
-export function createHeroWord({ el, inner, shade: withShade = true, watchColor = false }) {
+// The phone's summit also passes (desktop passes none of these, and paints exactly as before):
+//   painter: paints the word itself (js/phone/moveword.js: plum with the sunrise's amber rim), instead of
+//            the plain fill below; given the 2D context, the word, the padding and the pixel ratio
+//   pixelRatio: the least pixel ratio to paint the word's picture at (sharper than the scene's own
+//            pixels on a phone; the picture is then shrunk smoothly, with mipmaps)
+//   mask: { texture, feather }: the outline of the snow range, covering the canvas (drawn by the phone's
+//            summit from the live scene, anti-aliased: js/phone/summit3d.js). The word fades out along
+//            it over `feather` device pixels, reaching nothing right at the peaks, so where the peaks cut
+//            the letters the edge is smooth, never the depth test's stair steps.
+export function createHeroWord({ el, inner, shade: withShade = true, watchColor = false, painter = null, pixelRatio = 0, mask = null }) {
   // ---------- The picture of the word ----------
   const canvas = document.createElement('canvas');
   const texture = new THREE.CanvasTexture(canvas);
@@ -52,6 +61,11 @@ export function createHeroWord({ el, inner, shade: withShade = true, watchColor 
   texture.generateMipmaps = false;           // it's shown at exactly its own size: no blurring
   texture.minFilter = THREE.LinearFilter;
   texture.premultiplyAlpha = true;           // clean, soft letter edges over the sky
+  if (pixelRatio) {
+    // (painted sharper than the screen's pixels: shrunk smoothly, through mipmaps)
+    texture.generateMipmaps = true;
+    texture.minFilter = THREE.LinearMipmapLinearFilter;
+  }
   let painted = null;   // what the picture was painted for: "width x height @ pixel ratio"
   let pad = 0;          // room around the letters' box (a "v" reaches a little past it)
 
@@ -72,20 +86,39 @@ export function createHeroWord({ el, inner, shade: withShade = true, watchColor 
   const wordMaterial = new THREE.ShaderMaterial({
     ...common,
     premultipliedAlpha: true,
+    // (the range's soft outline: compiled in only when a mask is given, so desktop's shader is unchanged)
+    defines: mask ? { USE_RANGE_MASK: '' } : {},
     uniforms: {
       uRect: { value: new THREE.Vector4() },
       uDepth: { value: 0 },
       uMap: { value: texture },
       uAlpha: { value: 0 },
+      uMask: { value: mask ? mask.texture : null },
+      uMaskPixel: { value: new THREE.Vector2() },  // one device pixel across the mask, in its own 0..1 units
+      uMaskStep: { value: new THREE.Vector2() },   // one feather step across the mask, in the same units
     },
     vertexShader,
     fragmentShader: /* glsl */ `
       uniform sampler2D uMap;
       uniform float uAlpha;
       varying vec2 vUv;
+      #ifdef USE_RANGE_MASK
+        uniform sampler2D uMask;
+        uniform vec2 uMaskPixel, uMaskStep;
+      #endif
       void main() {
         // (the picture is already in screen colours with its edges premultiplied: shown as it is)
         gl_FragColor = texture2D(uMap, vUv) * uAlpha;
+        #ifdef USE_RANGE_MASK
+          // How much open sky lies around this pixel (a small soft average of the range's outline), then
+          // eased so it is nothing AT the outline and full a feather's width into the sky: the word fades
+          // out just before the peaks, so the depth test never cuts a visible edge.
+          vec2 at = gl_FragCoord.xy * uMaskPixel;
+          float sky = 0.0;
+          for (int i = -2; i <= 2; i++) for (int j = -2; j <= 2; j++) sky += texture2D(uMask, at + vec2(float(i), float(j)) * uMaskStep).a;
+          sky /= 25.0;
+          gl_FragColor *= smoothstep(0.4, 0.95, sky);
+        #endif
       }
     `,
   });
@@ -150,11 +183,18 @@ export function createHeroWord({ el, inner, shade: withShade = true, watchColor 
     const cs = getComputedStyle(el);
     const size = parseFloat(cs.fontSize);
     pad = Math.ceil(size * 0.12);
+    if (pixelRatio) dpr = Math.max(dpr, pixelRatio);
     canvas.width = Math.ceil((w + pad * 2) * dpr);
     canvas.height = Math.ceil((h + pad * 2) * dpr);
     const ctx = canvas.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w + pad * 2, h + pad * 2);
+    if (painter) {
+      painter(ctx, el, pad, dpr);
+      texture.needsUpdate = true;
+      painted = key;
+      return;
+    }
     ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${size}px ${cs.fontFamily}`;
     ctx.letterSpacing = cs.letterSpacing === 'normal' ? '0px' : cs.letterSpacing;
     // The amber of the interface (tokens.css), read from the twin's own CSS.
@@ -223,6 +263,12 @@ export function createHeroWord({ el, inner, shade: withShade = true, watchColor 
       const e = camera.projectionMatrix.elements;
       const depth = (e[10] * -DISTANCE + e[14]) / DISTANCE;
       wordMaterial.uniforms.uDepth.value = depth;
+      if (mask) {
+        // (five taps across the feather, each this far apart; the mask covers the canvas, pixel for pixel)
+        const img = mask.texture.image;
+        wordMaterial.uniforms.uMaskPixel.value.set(1 / img.width, 1 / img.height);
+        wordMaterial.uniforms.uMaskStep.value.set(mask.feather / 4 / img.width, mask.feather / 4 / img.height);
+      }
       shadeMaterial.uniforms.uDepth.value = depth;
       wordMaterial.uniforms.uAlpha.value = wordShown;
       shadeMaterial.uniforms.uAlpha.value = shadeShown;
