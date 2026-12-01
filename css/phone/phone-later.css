@@ -56,13 +56,15 @@ html.mobile-site .ph-device--laptop .ph-device__screen { border-radius: 4px; }
 html.mobile-site .ph-device__cam { position: absolute; left: 50%; top: 1.3%; width: 4px; height: 4px; translate: -50% 0; border-radius: 50%; background: var(--hair-strong); }
 html.mobile-site .ph-device__base { height: 9px; margin: 0 -4%; border-radius: 0 0 10px 10px; background: linear-gradient(180deg, var(--hair-strong), var(--dusk)); }
 /* the phone: overlapping the laptop's lower right corner (a 4.5% frame round its screen) */
+/* (a thin bezel, 4.5 px: js/phone/trails.js sizes the frame with this same number. It used to be 4.5%,
+   and a percentage padding is a share of the whole stage's width, not the phone's: a 17 px bezel.) */
 html.mobile-site .ph-device--phone {
-  padding: 4.5%;
+  padding: 4.5px;
   border-radius: 22px;
   background: var(--night);
   box-shadow: inset 0 0 0 1px var(--hair-strong), 0 26px 50px -20px color-mix(in srgb, var(--night) 95%, transparent);
 }
-html.mobile-site .ph-device--phone .ph-device__screen { border-radius: 16px; }
+html.mobile-site .ph-device--phone .ph-device__screen { border-radius: 17.5px; }   /* (22 px less the bezel: the corners stay parallel) */
 html.mobile-site .ph-device--phone[hidden] { display: none; }
 /* (the note hangs just under the laptop, so it never meets the quote below, whatever the screen's height) */
 html.mobile-site .ph-trail__note {

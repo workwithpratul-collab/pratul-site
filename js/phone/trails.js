@@ -28,6 +28,7 @@ const SWIPE = 60;                  // px: a swipe, not a tap
 const HOLD = 220;                  // ms: a press this long is "hold to pause", not a tap
 const LAPTOP_SHAPE = 1280 / 800;   // the recordings' shapes, until each video says its own
 const PHONE_SHAPE = 390 / 844;
+const PHONE_BEZEL = 4.5;           // px: the phone frame's thin bezel (css/phone/phone-later.css, the same number)
 
 // root: '' on the home page ('../' from a page one folder down). Where the case studies live.
 export function initTrails({ root = '' } = {}) {
@@ -223,7 +224,9 @@ export function initTrails({ root = '' } = {}) {
     const edge = 14;                       // px kept free at the stage's sides
     // The laptop: a lid (a thin bezel around the screen) on a base that's 4% wider each side.
     const laptopSize = (lw) => { const bz = lw * 0.032; return { bz, sh: (lw - 2 * bz) / aL, lh: (lw - 2 * bz) / aL + bz + lw * 0.04, base: 9 }; };   // (base: the 9 px base, css)
-    const phoneSize = (pw) => { const pad = pw * 0.045; return { pad, ph: (pw - 2 * pad) / aP + 2 * pad }; };
+    // The phone: a thin bezel round a screen exactly the video's shape (the frame keeps its width; the
+    // screen inside is as big as it can be).
+    const phoneSize = (pw) => { const pad = PHONE_BEZEL; return { pad, ph: (pw - 2 * pad) / aP + 2 * pad }; };
     const put = (el, x, y, w) => Object.assign(el.style, { left: `${x.toFixed(1)}px`, top: `${y.toFixed(1)}px`, width: `${w.toFixed(1)}px` });
     els.laptop.parentElement.style.aspectRatio = String(aL);
     els.phone.parentElement.style.aspectRatio = String(aP);
@@ -233,14 +236,20 @@ export function initTrails({ root = '' } = {}) {
       // standing a little lower: the pair is `room` wide. If the pair is taller than the stage, both
       // shrink together (k) and the pair stays centred, so both always fit whole, between the bars and
       // the close button above and the hook line and "View case study" below.
+      // (The pair keeps the room and the place it was given before the phone's bezel was thinned, so the
+      // laptop stays exactly where it was: `placed` is the phone's height then, with its old 4.5%-of-its-
+      // width bezel. The thinner-bezelled phone, a few px taller, still fits; only on a screen too short
+      // for it does the pair shrink to its real height.)
+      const placed = (pw) => pw * 0.91 / aP + pw * 0.09;
       const fit = (k) => {
         const lw = room * 0.8 * k, pw = room * 0.38 * k;
         const L = laptopSize(lw), P = phoneSize(pw), drop = L.lh * 0.4;
-        return { lw, pw, drop, h: Math.max(L.lh + L.base, drop + P.ph) };
+        return { lw, pw, drop, h: Math.max(L.lh + L.base, drop + placed(pw)), real: Math.max(L.lh + L.base, drop + P.ph) };
       };
-      const k = Math.min(1, (H - 8) / fit(1).h);
+      let k = Math.min(1, (H - 8) / fit(1).h);
+      if (fit(k).real > H) k = Math.min(k, (H - 8) / fit(1).real);
       const f = fit(k);
-      const left = (W - room * k) / 2, y0 = (H - f.h) / 2;
+      const left = (W - room * k) / 2, y0 = Math.max(0, Math.min((H - f.h) / 2, H - f.real));
       put(els.laptopBox, left + f.lw * 0.04, y0, f.lw);
       put(els.phoneBox, left + room * k - f.pw, y0 + f.drop, f.pw);
     } else {
