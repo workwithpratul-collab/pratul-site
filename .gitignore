@@ -29,3 +29,6 @@ references/mockups/
 # Pratul's original signature photo: private, never on GitHub. The site uses the cleaned
 # cut-out in assets/brand/ (signature-cream.png) instead.
 references/signature-photo.jpg
+
+# Client walkthrough videos and their recording files: kept on this computer, not on GitHub.
+walkthrough/
