@@ -80,7 +80,7 @@ html.mobile-site .ph-trail__note {
   text-align: center;
   color: var(--lavender);
 }
-html.mobile-site .ph-trail__note[hidden], html.mobile-site .ph-trail__quote[hidden], html.mobile-site .ph-trail__ahead { display: none; }
+html.mobile-site .ph-trail__note[hidden], html.mobile-site .ph-trail__quote[hidden] { display: none; }
 /* Akash's words, as a small sticker */
 html.mobile-site .ph-trail__quote {
   position: absolute;

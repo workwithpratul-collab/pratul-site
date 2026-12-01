@@ -12,7 +12,13 @@
 // the plant nursery, its laptop video), the other one loops beside it. The amber line follows the
 // leading video's real playback (its currentTime out of its duration), so while a video loads or
 // buffers the line simply waits; the next Trail comes when the leading video has played to its end.
-// The next Trail's videos are fetched ahead (their first details at once, the rest halfway through).
+//
+// Starting at once: every Trail has its own pair of players, made once and kept (never re-loaded). When
+// Work comes near, all four posters (each video's first frame) load, and the first Trail's videos start
+// to download; while a Trail plays, the next and the previous ones download in the background. Tapping
+// across then only moves an already-loaded player onto the screen. (Data saver: the posters only, and the
+// videos wait for a tap.) The files are light versions made for phones: recordings/trails/ (the laptop)
+// and recordings/phone/ (the phone).
 //
 // The devices are sized here, from the space on screen and each video's real shape (the laptop at the left,
 // the phone in front of its lower right corner), so the whole
@@ -58,12 +64,55 @@ export function initTrails({ root = '' } = {}) {
     if (b) open(Number(b.dataset.i), b);
   });
 
+  // ---------- The players: one pair per Trail, made once and kept ----------
+  // (made the first time they're needed; their videos keep what they've downloaded, so going back and
+  // forth never loads anything twice)
+  const players = [];
+  function playerFor(i) {
+    if (players[i]) return players[i];
+    const t = trails[i];
+    const make = (src) => {
+      if (!src) return null;
+      const v = document.createElement('video');
+      v.muted = true;
+      v.playsInline = true;
+      v.loop = true;           // (until we know which one leads: pickLead)
+      v.preload = 'none';      // (warm() asks for more)
+      v.poster = src.poster;   // (its first frame, shown at once, before a single byte of video)
+      v.setAttribute('aria-hidden', 'true');
+      for (const [type, url] of [['video/webm', src.webm], ['video/mp4', src.mp4]]) {
+        const el = document.createElement('source');
+        el.type = type; el.src = url;
+        v.appendChild(el);
+      }
+      // Each video's real shape sizes its screen (so the whole page shows, nothing cropped).
+      v.addEventListener('loadedmetadata', () => { if (current === i) { pickLead(); layout(); } });
+      v.addEventListener('ended', () => { if (current === i && v === lead && !reduceMotion) go(1, true); });
+      return v;
+    };
+    players[i] = { laptop: make(t.laptop), phone: make(t.phone) };
+    return players[i];
+  }
+  // Download a Trail's videos in the background (not on data saver: there, only when tapped).
+  function warm(i) {
+    if (i < 0 || i >= trails.length || slowData()) return;
+    for (const v of Object.values(playerFor(i))) {
+      if (!v || v.preload === 'auto') continue;
+      v.preload = 'auto';
+      v.load();
+    }
+  }
+  // Work is near (this file is loaded then): every poster now, so no Trail ever opens on an empty
+  // screen, and the first Trail's videos.
+  for (const t of trails) for (const src of [t.laptop, t.phone]) if (src) new Image().src = src.poster;
+  warm(0);
+
   // ---------- The viewer (built once, the first time it's needed) ----------
   let viewer = null, els = null;
   let current = -1, paused = false, holding = false, raf = 0, opener = null, pushed = false;
   let lead = null;          // the video that sets the Trail's length (the longer one)
   let started = false;      // (data saver: the videos wait for a first tap)
-  let warmedNext = false;   // (the next Trail's videos are being fetched in full)
+  let cur = { laptop: null, phone: null };   // the Trail on screen: its two players
 
   function build() {
     viewer = document.createElement('div');
@@ -81,11 +130,11 @@ export function initTrails({ root = '' } = {}) {
       </div>
       <div class="ph-trail__stage">
         <div class="ph-device ph-device--laptop">
-          <div class="ph-device__lid" aria-hidden="true"><span class="ph-device__cam"></span><div class="ph-device__screen"><video muted playsinline preload="none"></video></div></div>
+          <div class="ph-device__lid" aria-hidden="true"><span class="ph-device__cam"></span><div class="ph-device__screen"></div></div>
           <div class="ph-device__base" aria-hidden="true"></div>
           <p class="ph-trail__note">Best viewed on a laptop</p>
         </div>
-        <div class="ph-device ph-device--phone" aria-hidden="true"><div class="ph-device__screen"><video muted playsinline preload="none"></video></div></div>
+        <div class="ph-device ph-device--phone" aria-hidden="true"><div class="ph-device__screen"></div></div>
         <figure class="ph-trail__quote"><blockquote></blockquote><figcaption></figcaption></figure>
         <button class="ph-trail__zone ph-trail__zone--prev" type="button" aria-label="Previous project"></button>
         <button class="ph-trail__zone ph-trail__zone--next" type="button" aria-label="Next project"></button>
@@ -96,7 +145,6 @@ export function initTrails({ root = '' } = {}) {
           <a class="btn btn--primary ph-trail__case" href="">View case study<svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>
         </div>
       </div>
-      <div class="ph-trail__ahead" hidden><video muted preload="none"></video><video muted preload="none"></video></div>
       <p class="visually-hidden ph-trail__live" aria-live="polite"></p>`;
     document.body.appendChild(viewer);
     const q = (s) => viewer.querySelector(s);
@@ -105,18 +153,12 @@ export function initTrails({ root = '' } = {}) {
       avatar: q('.ph-trail__avatar'), name: q('.ph-trail__name'), tag: q('.ph-trail__tag'),
       stage: q('.ph-trail__stage'),
       laptopBox: q('.ph-device--laptop'), phoneBox: q('.ph-device--phone'),
-      laptop: q('.ph-device--laptop video'), phone: q('.ph-device--phone video'),
+      laptopScreen: q('.ph-device--laptop .ph-device__screen'), phoneScreen: q('.ph-device--phone .ph-device__screen'),
       note: q('.ph-trail__note'), quote: q('.ph-trail__quote'),
       hook: q('.ph-trail__hook'), caseLink: q('.ph-trail__case'), live: q('.ph-trail__live'),
       close: q('.ph-trail__close'),
-      ahead: [...viewer.querySelectorAll('.ph-trail__ahead video')],
     };
     els.close.addEventListener('click', () => close());
-    for (const v of [els.laptop, els.phone]) {
-      // Each video's real shape sizes its screen (so the whole page shows, nothing cropped).
-      v.addEventListener('loadedmetadata', () => { pickLead(); layout(); });
-      v.addEventListener('ended', () => { if (v === lead && !reduceMotion) go(1, true); });
-    }
     wireGestures();
     viewer.addEventListener('keydown', onKey);
     window.addEventListener('popstate', () => { if (!viewer.hidden) { pushed = false; finishClose(); } });
@@ -140,11 +182,12 @@ export function initTrails({ root = '' } = {}) {
   }
 
   function show(i) {
+    // The Trail that was on screen: stopped and rewound (it keeps what it downloaded).
+    for (const v of playing()) { v.pause(); if (v.currentTime) v.currentTime = 0; }
     current = (i + trails.length) % trails.length;
     const t = trails[current];
     paused = false;
     lead = null;
-    warmedNext = false;
     viewer.dataset.kind = t.phone ? 'both' : 'laptop';
     els.avatar.src = t.thumb;
     els.name.textContent = t.name;
@@ -158,59 +201,33 @@ export function initTrails({ root = '' } = {}) {
       els.quote.querySelector('figcaption').textContent = t.quote.by;
     }
     els.phoneBox.hidden = !t.phone;
-    // Both videos start from the beginning.
-    setVideo(els.laptop, t.laptop);
-    setVideo(els.phone, t.phone);
+    // Its own players onto the screens (already loading, or loaded: nothing starts over).
+    cur = playerFor(current);
+    els.laptopScreen.replaceChildren(cur.laptop);
+    els.phoneScreen.replaceChildren(...(cur.phone ? [cur.phone] : []));
+    pickLead();
     els.bars.forEach((b, k) => { b.style.transform = `scaleX(${k < current ? 1 : 0})`; });
     els.live.textContent = `${t.name}, ${t.tag}. ${t.hook}`;
     layout();
     // Data saver: the recordings wait for a first tap on the stage. Otherwise they just play.
     started = !slowData();
-    if (started) playVideos();
-    // The next Trail: its videos' first details now (unless saving data).
-    aheadFor(current + 1, 'metadata');
-  }
-
-  function setVideo(video, src) {
-    video.pause();
-    video.removeAttribute('src');
-    video.innerHTML = '';
-    video.loop = true;   // (until we know which one leads: pickLead)
-    if (!src) { video.removeAttribute('poster'); video.load(); return; }
-    video.poster = src.poster;
-    video.preload = slowData() ? 'none' : 'auto';
-    for (const [type, url] of [['video/webm', src.webm], ['video/mp4', src.mp4]]) {
-      const s = document.createElement('source');
-      s.type = type; s.src = url;
-      video.appendChild(s);
-    }
-    video.load();
+    if (started) { warm(current); playVideos(); }
+    // The Trails either side: downloading in the background, so tapping across starts at once.
+    warm(current + 1);
+    warm(current - 1);
   }
   // The leading video: the plant nursery's laptop video, or the longer of the two. It plays once
   // (the Trail ends with it); the other loops. ("Reduce motion": no moving on, so it loops too.)
   function pickLead() {
     const t = trails[current];
-    const vids = t.phone ? [els.laptop, els.phone] : [els.laptop];
-    if (vids.some((v) => !(v.duration > 0))) return;
+    const vids = t.phone ? [cur.laptop, cur.phone] : [cur.laptop];
+    if (vids.some((v) => !(v.duration > 0))) { for (const v of vids) v.loop = true; return; }
     lead = vids.reduce((a, b) => (b.duration > a.duration ? b : a));
     for (const v of vids) v.loop = v !== lead || reduceMotion;
   }
-  const playing = () => [els.laptop, els.phone].filter((v) => v.querySelector('source'));
+  const playing = () => [cur.laptop, cur.phone].filter(Boolean);
   function playVideos() { if (started) for (const v of playing()) v.play().catch(() => {}); }
-  function pauseVideos() { els.laptop.pause(); els.phone.pause(); }
-
-  // The next Trail's videos, fetched ahead in two hidden players ("metadata" first, "auto" later).
-  function aheadFor(i, how) {
-    if (slowData() || i >= trails.length) { els.ahead.forEach((v) => { v.removeAttribute('src'); v.load(); }); return; }
-    const t = trails[i];
-    [t.laptop, t.phone].forEach((src, k) => {
-      const v = els.ahead[k];
-      if (!src) { v.removeAttribute('src'); return; }
-      const url = v.canPlayType('video/webm') ? src.webm : src.mp4;
-      v.preload = how;
-      if (v.getAttribute('src') !== url) { v.src = url; v.load(); }
-    });
-  }
+  function pauseVideos() { for (const v of playing()) v.pause(); }
 
   // ---------- Sizing the devices: as big as the stage allows, never cut off ----------
   function layout() {
@@ -220,7 +237,7 @@ export function initTrails({ root = '' } = {}) {
     const W = stage.clientWidth, H = stage.clientHeight;
     if (!W || !H) return;
     const shape = (v, fallback) => (v.videoWidth && v.videoHeight ? v.videoWidth / v.videoHeight : fallback);
-    const aL = shape(els.laptop, LAPTOP_SHAPE), aP = shape(els.phone, PHONE_SHAPE);
+    const aL = cur.laptop ? shape(cur.laptop, LAPTOP_SHAPE) : LAPTOP_SHAPE, aP = cur.phone ? shape(cur.phone, PHONE_SHAPE) : PHONE_SHAPE;
     const edge = 14;                       // px kept free at the stage's sides
     // The laptop: a lid (a thin bezel around the screen) on a base that's 4% wider each side.
     const laptopSize = (lw) => { const bz = lw * 0.032; return { bz, sh: (lw - 2 * bz) / aL, lh: (lw - 2 * bz) / aL + bz + lw * 0.04, base: 9 }; };   // (base: the 9 px base, css)
@@ -228,8 +245,8 @@ export function initTrails({ root = '' } = {}) {
     // screen inside is as big as it can be).
     const phoneSize = (pw) => { const pad = PHONE_BEZEL; return { pad, ph: (pw - 2 * pad) / aP + 2 * pad }; };
     const put = (el, x, y, w) => Object.assign(el.style, { left: `${x.toFixed(1)}px`, top: `${y.toFixed(1)}px`, width: `${w.toFixed(1)}px` });
-    els.laptop.parentElement.style.aspectRatio = String(aL);
-    els.phone.parentElement.style.aspectRatio = String(aP);
+    els.laptopScreen.style.aspectRatio = String(aL);
+    els.phoneScreen.style.aspectRatio = String(aP);
     const room = W - 2 * edge;
     if (t.phone) {
       // Laptop at the left (its base 4% wider each side), the phone in front of its lower right corner,
@@ -282,10 +299,8 @@ export function initTrails({ root = '' } = {}) {
   }
   function finishClose() {
     if (lead && lead.currentTime > lead.duration / 2) markWatched(current);
-    pauseVideos();
-    setVideo(els.laptop, null);
-    setVideo(els.phone, null);
-    aheadFor(trails.length, 'none');
+    // (stopped and rewound; they keep what they downloaded, so opening again is instant too)
+    for (const v of playing()) { v.pause(); if (v.currentTime) v.currentTime = 0; }
     viewer.classList.remove('is-open');
     document.documentElement.classList.remove('ph-trail-open');
     cancelAnimationFrame(raf);
@@ -300,8 +315,6 @@ export function initTrails({ root = '' } = {}) {
     if (!lead || !(lead.duration > 0)) return;   // (still loading: the line waits)
     const p = Math.min(lead.currentTime / lead.duration, 1);
     els.bars[current].style.transform = `scaleX(${p.toFixed(4)})`;
-    // Halfway through: fetch the next Trail's videos in full.
-    if (!warmedNext && p > 0.5) { warmedNext = true; aheadFor(current + 1, 'auto'); }
   }
 
   // ---------- Touch: tap left / right, hold, swipe down / up ----------
@@ -366,15 +379,18 @@ export function initTrails({ root = '' } = {}) {
 // because its Trail shows that site (not the hoarding film the Work card describes).
 function readTrails(root) {
   const rec = (name) => ({ webm: `${root}recordings/${name}.webm`, mp4: `${root}recordings/${name}.mp4`, poster: `${root}recordings/${name}-poster.webp` });
+  // (the laptop recordings, in light versions made for a phone's screen: 960 x 600, the same length and look
+  //  as recordings/cases/, which the desktop case study page keeps using)
+  const lap = (name) => rec(`trails/${name}-laptop`);
   const card = (slug) => document.querySelector(`.wcard__link[href$="#${slug}"]`)?.closest('.wcard');
   const text = (el, s) => el?.querySelector(s)?.textContent.trim() || '';
   const quoteEl = document.querySelector('[data-quote] p');
   const list = [
-    { id: 'dermae', slug: 'dermae', thumb: 'dermae', phone: rec('phone/dermae'), laptop: rec('cases/dermae') },
-    { id: 'olive-ember', slug: 'olive-ember', thumb: 'olive-ember', phone: rec('phone/olive-ember'), laptop: rec('cases/olive-ember') },
-    { id: 'agency', slug: 'agency', thumb: 'agency-site', phone: rec('phone/agency-site'), laptop: rec('cases/agency-site'),
+    { id: 'dermae', slug: 'dermae', thumb: 'dermae', phone: rec('phone/dermae'), laptop: lap('dermae') },
+    { id: 'olive-ember', slug: 'olive-ember', thumb: 'olive-ember', phone: rec('phone/olive-ember'), laptop: lap('olive-ember') },
+    { id: 'agency', slug: 'agency', thumb: 'agency-site', phone: rec('phone/agency-site'), laptop: lap('agency-site'),
       hook: 'The full agency site, bold with a touch of luxury.' },
-    { id: 'plant-nursery', slug: 'plant-nursery', thumb: 'plant-nursery', laptop: rec('cases/plant-nursery'),
+    { id: 'plant-nursery', slug: 'plant-nursery', thumb: 'plant-nursery', laptop: lap('plant-nursery'),
       quote: { text: quoteEl?.textContent.trim() || 'Fantastic! Absolutely fantastic… I was stunned the moment I saw my website it was pure art 🤌🏽', by: '— Akash, owner of a plant nursery' } },
   ];
   return list.map((t) => {
