@@ -641,7 +641,16 @@ html.mobile-site .footer__art img { object-position: 52% 18%; }
        place across, so the two halves meet without a line) */
     --ph-foot-glow: radial-gradient(70% 150px at 78% 0%, color-mix(in srgb, var(--rose) 30%, transparent), transparent 72%);
   }
-  html.mobile-site .footer__art.ph-portrait { aspect-ratio: 941 / 1672; }
+  /* (overflow: clip: while the picture settles into place it is a touch larger; it never spills out of its
+     box, under its own fade. On the case study page it used to, as a strip above the closing line.) */
+  html.mobile-site .footer__art.ph-portrait { aspect-ratio: 941 / 1672; overflow: clip; }
+  /* The case study page's closing section sinks into the page colour at its foot, so the footer's picture
+     rises out of the same colour as on the home page, with no line where its soft glow used to stop. */
+  html.mobile-site .cases-close {
+    background:
+      linear-gradient(180deg, transparent 55%, var(--night) 100%),
+      radial-gradient(60% 70% at 50% 85%, color-mix(in srgb, var(--plum) 60%, transparent), transparent 75%);
+  }
   html.mobile-site .footer__art.ph-portrait img { object-position: 50% 50%; }
   /* (the picture's sky reaches the colour above only about a third of the way down: the fade holds that
      colour over the darkest sky, then lets go, so there's no band and no edge) */

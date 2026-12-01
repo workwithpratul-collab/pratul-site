@@ -4,6 +4,11 @@
 //   1. the portrait picture: the trekker on the summit, with the hands pointing up at him. The page's
 //      <picture> only lists the wide desktop picture, so a phone-sized source is added in front of it
 //      here (before the picture is fetched: it's lazy, and the footer is far down the page).
+//   2. the picture settles softly into place as the footer arrives (on the home page js/pages/pages.js
+//      already does this; the case study page never did, so its picture stayed zoomed in and spilled out
+//      under its own fade: the "strip" above "Be the business they look up to").
+
+import { reduceMotion } from './env.js';
 
 // The portrait picture, for screens up to this wide (wider ones keep the wide desktop picture).
 const PORTRAIT_MEDIA = '(max-width: 600px)';
@@ -14,6 +19,7 @@ export function initPhoneFooter() {
   const footer = document.querySelector('.footer');
   if (!footer) return;
   usePortraitPicture(footer);
+  settleOnArrival(footer);
 }
 
 // ---------- 1. The portrait picture ----------
@@ -34,5 +40,18 @@ function usePortraitPicture(footer) {
   // The CSS shows the whole portrait picture only once it's really in use (if this script never ran,
   // the wide picture keeps its old, wide box).
   art.classList.add('ph-portrait');
+}
+
+// ---------- 2. The picture settles into place as it arrives ----------
+// (the same moment as on the home page: js/pages/pages.js, initFooter)
+function settleOnArrival(footer) {
+  if (footer.classList.contains('is-in')) return;
+  if (reduceMotion) { footer.classList.add('is-in'); return; }
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    footer.classList.add('is-in');
+    io.disconnect();
+  }, { rootMargin: '0px 0px -10% 0px' });
+  io.observe(footer);
 }
 
