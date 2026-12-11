@@ -53,18 +53,53 @@
   <meta name="twitter:image" content="https://workwithpratul-collab.github.io/pratul-site/assets/share-summit.jpg">
   <meta name="twitter:image:alt" content="The summit at sunrise, under the words &quot;I build websites that move business forward.&quot;">
 
-  <!-- Who this site is about, for search engines. -->
+  <!-- Who this site is about, for Google (schema.org). Written for the launch address, https://pratul.dev
+       (it is not part of set-site-url.mjs). sameAs lists profiles that are the same person: empty until the
+       real links are in (content/contact.json). -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Pratul",
-    "jobTitle": "Web designer and developer",
-    "description": "Builds websites that move business forward.",
-    "url": "https://workwithpratul-collab.github.io/pratul-site/",
-    "image": "https://workwithpratul-collab.github.io/pratul-site/assets/about/trekker.jpg",
-    "sameAs": ["https://github.com/workwithpratul-collab"],
-    "knowsAbout": ["Web design", "Web development", "Scroll animation", "Three.js", "SEO"]
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://pratul.dev/#pratul",
+        "name": "Pratul",
+        "jobTitle": "Web designer and developer",
+        "description": "Builds websites that move business forward.",
+        "url": "https://pratul.dev",
+        "image": "https://pratul.dev/assets/about/trekker.jpg",
+        "sameAs": [],
+        "knowsAbout": [
+          "Web design",
+          "Web development",
+          "Scroll animation",
+          "Three.js",
+          "SEO"
+        ]
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://pratul.dev/#service",
+        "name": "Pratul",
+        "description": "Web design and development: cinematic scroll films, interactive experiences, online stores, redesigns and SEO, for businesses in India and worldwide.",
+        "url": "https://pratul.dev",
+        "image": "https://pratul.dev/assets/about/trekker.jpg",
+        "founder": {
+          "@id": "https://pratul.dev/#pratul"
+        },
+        "areaServed": "Worldwide"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://pratul.dev/#website",
+        "name": "Pratul",
+        "url": "https://pratul.dev",
+        "inLanguage": "en",
+        "publisher": {
+          "@id": "https://pratul.dev/#pratul"
+        }
+      }
+    ]
   }
   </script>
 

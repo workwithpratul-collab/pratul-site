@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The pages Google should know about, at the site's launch address (https://pratul.dev). The 404 page
+     isn't listed: it isn't a page anyone should land on from a search. Update lastmod when a page changes. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://pratul.dev/</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://pratul.dev/case-studies/</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://pratul.dev/privacy.html</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+</urlset>
