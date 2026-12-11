@@ -63,13 +63,26 @@ html.mobile-site .loader__snow { background-image: url("../../assets/loader/moun
 /* ---------- The hero: the summit, live (or its still picture) ---------- */
 html.mobile-site .hero { height: 100svh; min-height: 560px; overflow: clip; }
 /* The still picture of the live scene: what shows first, while the live summit loads, and on phones
-   that don't get it. (The painting used before is no longer fetched on phones.) */
+   that don't get it. (The painting used before is no longer fetched on phones.)
+   It is wider than any phone (1536 x 1864, for screens 360 to 430 wide and up to 932 tall, at 2x) and is
+   placed the way the live camera frames the scene, so it lines up with the live summit on every portrait
+   phone, not just one shape. The live camera (js/phone/summit3d.js, PORTRAIT) keeps the same height of
+   the world on screen and shifts its view by a share of the screen's WIDTH (0.62), so a wider phone sees
+   further right. The picture spans the view directions from 0.08 (its left edge) to 1.73 (in units of the
+   camera's half-height): fitted to the hero's height, its left edge belongs 0.04 x height - 0.12 x width
+   from the hero's left edge (the same formula sets the range mask under "move", below). */
 html.mobile-site .hero__poster {
   inset: 0;
-  background: var(--night) url("../../assets/mobile/summit-still.webp") 50% 50% / cover no-repeat;
+  background: var(--night) url("../../assets/mobile/summit-still.webp") no-repeat;
+  background-size: auto 100%;
+  background-position: calc(0.04 * max(100svh, 560px) - 12vw) 0;
   transform: none !important;   /* (the old phone page drifted the painting with the scroll: not the live scene's twin) */
 }
 html.mobile-site .hero__poster::after { content: none; }
+/* (a phone on its side: the live camera frames it differently (no shift), so the picture simply covers) */
+@media (orientation: landscape) {
+  html.mobile-site .hero__poster { background-size: cover; background-position: 50% 50%; }
+}
 html.mobile-site .hero__snow { display: none; }   /* (the live scene has its own snow and motes) */
 /* The live summit's canvas (js/phone/summit3d.js): it fades in over its own picture once it's ready. */
 html.mobile-site .phone-summit {
@@ -140,19 +153,30 @@ html.mobile-site .hero__title .hero__move {
      the still picture (assets/mobile/summit-range-mask.webp, rendered from the same 3D scene: opaque where
      the sky lies behind the range). It is laid over "move" exactly where the still picture lies, so the
      same peaks cut the same letters, before, during and after the live scene takes over.
-     The still picture covers the hero ("cover", centred; it is 780 x 1688), so its size and place come
-     from the hero's size (cqw / cqh, from .hero__inner) and from where "move" sits in it (the CSS above). */
-  --ph-pic-w: max(100cqw, 100cqh * 0.462085);   /* 780 / 1688 */
-  --ph-pic-h: max(100cqh, 100cqw * 2.164103);   /* 1688 / 780 */
+     The still picture's size and place (above, .hero__poster) come from the hero's size (cqw / cqh, from
+     .hero__inner); the mask's place is then measured from where "move" sits in it (the CSS above). */
+  --ph-pic-w: calc(100cqh * 0.824034);   /* 1536 / 1864: fitted to the hero's height */
+  --ph-pic-h: 100cqh;
+  --ph-pic-x: calc(0.04 * 100cqh - 12cqw);   /* the picture's left edge, in the hero */
+  --ph-pic-y: 0px;
   -webkit-mask: url("../../assets/mobile/summit-range-mask.webp") no-repeat;
   mask: url("../../assets/mobile/summit-range-mask.webp") no-repeat;
   -webkit-mask-size: var(--ph-pic-w) var(--ph-pic-h);
   mask-size: var(--ph-pic-w) var(--ph-pic-h);
   /* (the picture's corner, measured from "move"'s own corner: its box starts one "move" line above the
      baseline's 0.875, 3% of the screen in from the left) */
-  -webkit-mask-position: calc((100cqw - var(--ph-pic-w)) / 2 - 3cqw) calc((100cqh - var(--ph-pic-h)) / 2 - (var(--ph-move-base) - 0.875 * var(--ph-move)));
-  mask-position: calc((100cqw - var(--ph-pic-w)) / 2 - 3cqw) calc((100cqh - var(--ph-pic-h)) / 2 - (var(--ph-move-base) - 0.875 * var(--ph-move)));
+  -webkit-mask-position: calc(var(--ph-pic-x) - 3cqw) calc(var(--ph-pic-y) - (var(--ph-move-base) - 0.875 * var(--ph-move)));
+  mask-position: calc(var(--ph-pic-x) - 3cqw) calc(var(--ph-pic-y) - (var(--ph-move-base) - 0.875 * var(--ph-move)));
   transition: color 0s;
+}
+/* (a phone on its side: the picture covers the hero, centred) */
+@media (orientation: landscape) {
+  html.mobile-site .hero__title .hero__move {
+    --ph-pic-w: max(100cqw, 100cqh * 0.824034);
+    --ph-pic-h: max(100cqh, 100cqw * 1.213542);   /* 1864 / 1536 */
+    --ph-pic-x: calc((100cqw - var(--ph-pic-w)) / 2);
+    --ph-pic-y: calc((100cqh - var(--ph-pic-h)) / 2);
+  }
 }
 /* The live scene paints "move" itself, behind the same peaks. The HTML word stays on top until the live
    scene has fully faded in (0.9 s), then fades away over it, so the eye never sees a switch. */
