@@ -29,9 +29,16 @@ Benchmark: my King's Garden site. This must be clearly better: sharper, smoother
 - **Sound:** none for now. Later only soft ambience, off by default. Never swoosh effects.
 
 ## Tech rules
-- Plain HTML, CSS and JavaScript. **No React, no Next.js, no build step.**
-- Libraries load as ES modules from a CDN using an import map, with pinned versions:
-  three, @pixiv/three-vrm, gsap (+ ScrollTrigger), lenis.
+- Plain HTML, CSS and JavaScript. **No React, no Next.js.** The site itself needs no build step to work on:
+  the helper scripts in `tools/` are run by hand and only write plain files.
+- Libraries load as ES modules through the import map in `index.html`, from copies kept on the site in
+  `js/vendor/` (pinned: three 0.187.0, @pixiv/three-vrm 3.5.5, gsap 3.15.1 + ScrollTrigger/SplitText,
+  lenis 1.3.27; see js/vendor/README.md). **Nothing loads from other websites** (no CDN, fonts self-hosted).
+- **Nothing is stored on the visitor's device:** no cookies, localStorage, sessionStorage or IndexedDB.
+  Keep state in memory only.
+- **Security headers and the Content Security Policy live in `_headers.template`.** No eval, no new inline
+  scripts without rebuilding (the build fingerprints them), no new outside origins without adding them to
+  the CSP. `_redirects` is copied as is.
 - Run locally with VS Code's Live Server extension (3D files don't load from file://).
 - Keep files small and organised:
   - `index.html`, `css/style.css`
@@ -49,11 +56,28 @@ Benchmark: my King's Garden site. This must be clearly better: sharper, smoother
     the <h1> sets its place). All four case studies are one page, case-studies/index.html (css/cases.css,
     js/cases.js, recordings in recordings/cases/); the old case-study addresses forward to its chapters.
     The site's address lives in site-url.txt (change it everywhere with tools/set-site-url.mjs).
+  - Phones: js/mobile/mobile.js starts the phone page and loads js/phone/ (phone.js and its parts: Trails,
+    step form, summit 3D, nav). The case study page loads js/phone/phone.js on phones too.
+  - privacy.html (+ css/privacy.css) is the privacy policy, linked from every footer and under the form.
+  - Contact form: js/pages/form-guard.js (honeypot + minimum time; Formspree-ready).
+- **One source for content, one script for each:**
+  - `content/projects.json` → `node tools/build-projects.mjs` rewrites the project parts of index.html,
+    case-studies/index.html and js/world/journey.js (only between `projects:` marker comments).
+  - `content/contact.json` → `node tools/set-contact.mjs` writes the form endpoint, email, WhatsApp,
+    booking and social links everywhere they're used.
+  - `site-url.txt` → `node tools/set-site-url.mjs https://pratul.dev/` changes the address in every page.
+- **Publishing:** `node tools/build-dist.mjs` copies only what the live site uses into `dist/` (allowlist +
+  crawl, ignored by git) and writes `dist/_headers` from `_headers.template`. Cloudflare Pages runs it
+  (output `dist`). Media are cached for a year: **a replaced picture or video needs a new file name.**
+  Notes, reports, references/, tools/, drafts/ never ship. LAUNCH-GUIDE.md covers going live.
 - Desktop first. The mobile version comes later (Phase 7), so don't over-optimise for phones yet.
 
 ## Folders
-- `content/site-copy.md`: all site text (headlines, story, services, projects)
-- `recordings/`: dermae.mp4, kings-garden.mp4, trinetra.mp4
+- `content/site-copy.md`: site text (headlines, story, services); `content/projects.json`: every project;
+  `content/contact.json`: contact details (see content/README.md)
+- `recordings/`: cases/ (case study), hd/ (film camps), trails/ and phone/ (phone Trails), showreel.mp4.
+  The old full-size dermae/kings-garden/trinetra.mp4 are kept but never shipped.
+- `drafts/`: texts waiting for Pratul's approval (FAQ, terms). Never linked, never shipped.
 - `references/`: mood images and websites.txt
 - `assets/`: pratul-trekker.vrm and other 3D files
 
