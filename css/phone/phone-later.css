@@ -212,6 +212,7 @@ html.mobile-site .ph-ask__edit button { min-height: 44px; padding: 0 6px; border
 /* "Back" and "Next" (or "Send message") */
 /* "Back" a quiet text link at the left, "Next" (or "Send message") the amber pill at the right */
 html.mobile-site .ph-ask__nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 6px; }
+html.mobile-site .ph-ask .form__privacy { margin-top: 14px; font-size: 14px; }   /* (the line under "Send message": js/phone/askform.js) */
 html.mobile-site .ph-ask__nav .btn { flex: 0 1 auto; min-width: 58%; min-height: 56px; margin-left: auto; justify-content: center; }
 html.mobile-site .ph-ask__nav [hidden] { display: none; }
 html.mobile-site .ph-ask__back { min-height: 48px; padding: 0 4px; border: 0; background: transparent; color: var(--lavender); font: inherit; font-size: 16px; text-decoration: underline; text-decoration-color: var(--hair-strong); text-underline-offset: 4px; }

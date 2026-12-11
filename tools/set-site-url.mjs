@@ -24,7 +24,7 @@ if (!/^https:\/\/[^ ]+$/.test(newUrl)) {
 if (!newUrl.endsWith('/')) newUrl += '/';   // (always ends with "/", so "assets/..." can follow it)
 
 // Every page of the site (not the style guides, which aren't shared).
-const pages = ['index.html', '404.html', ...fs.readdirSync(path.join(root, 'case-studies')).filter((f) => f.endsWith('.html')).map((f) => `case-studies/${f}`)];
+const pages = ['index.html', '404.html', 'privacy.html', ...fs.readdirSync(path.join(root, 'case-studies')).filter((f) => f.endsWith('.html')).map((f) => `case-studies/${f}`)];
 let changed = 0;
 for (const page of pages) {
   const file = path.join(root, page);

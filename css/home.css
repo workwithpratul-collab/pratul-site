@@ -1402,6 +1402,10 @@ html:not(.climb-done) .hero__replay { visibility: hidden; }
 .form__status { font-size: 15px; color: var(--lavender); }
 .form__status:empty { display: none; }
 .form__status.is-error { color: var(--danger); }
+/* One small line under "Send": what the details are for, and the privacy policy. */
+.form__privacy { margin: 0; font-size: 13px; line-height: 1.5; color: var(--lavender); }
+.form__privacy a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.form__privacy a:hover, .form__privacy a:focus-visible { color: var(--amber); }
 .form-done { margin-top: var(--s-7); max-width: 40ch; outline: none; }
 .form-done h3 { font-family: var(--font-display); font-weight: 400; font-size: var(--t-line); line-height: 1.1; }
 .form-done p { margin-top: var(--s-3); color: var(--lavender); }

@@ -1,0 +1,54 @@
+/* privacy.css: the privacy policy page (privacy.html). A calm, readable column in the case study page's
+   style: the same top bar and footer (home.css), the same quiet mono labels, serif headings and lavender
+   text. No 3D and no motion. Colours and sizes only from css/tokens.css. */
+
+.privacy {
+  --col: min(720px, 100% - 2 * var(--page-gutter));
+  width: var(--col);
+  margin-inline: auto;
+  padding: calc(76px + var(--s-8)) 0 var(--s-8);   /* (the top bar, then room to breathe) */
+}
+
+/* ---------- The opening ---------- */
+.privacy__kicker {
+  font-family: var(--font-altitude);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--lavender-quiet);
+}
+.privacy__title {
+  margin-top: 18px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(44px, 5vw, 72px);
+  line-height: var(--lh-display);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.privacy__title em { font-style: italic; color: var(--amber); }
+.privacy__lead { margin-top: var(--s-5); font-size: var(--t-lead); line-height: 1.6; color: var(--lavender-light); text-wrap: pretty; }
+.privacy__updated { margin-top: var(--s-4); font-family: var(--font-altitude); font-size: 12px; letter-spacing: 0.08em; color: var(--lavender-quiet); }
+
+/* ---------- The sections: one short heading and a few lines each ---------- */
+.privacy__body { margin-top: var(--s-7); border-top: 1px solid var(--hair); }
+.privacy__body section { padding: var(--s-6) 0; border-bottom: 1px solid var(--hair); }
+.privacy__body h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(26px, 2.4vw, 34px);
+  line-height: 1.15;
+  color: var(--cream);
+}
+.privacy__body p, .privacy__body li { font-size: 17px; line-height: 1.7; color: var(--lavender); }
+.privacy__body p { margin-top: var(--s-3); max-width: 62ch; }
+.privacy__body ul { margin: var(--s-3) 0 0; padding-left: 1.2em; }
+.privacy__body li + li { margin-top: 6px; }
+.privacy__body li::marker { color: var(--amber); }
+.privacy__body strong { font-weight: 600; color: var(--cream); }
+.privacy__body a { color: var(--cream); text-decoration: underline; text-underline-offset: 3px; }
+.privacy__body a:hover, .privacy__body a:focus-visible { color: var(--amber); }
+
+/* Phones: a little more room at the sides is already in --page-gutter; the text a touch larger. */
+html.mobile-site .privacy { padding-top: calc(64px + var(--s-7)); }
+html.mobile-site .privacy__body p, html.mobile-site .privacy__body li { font-size: 17px; }

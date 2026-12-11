@@ -96,6 +96,9 @@ export function initAskForm() {
   // "Send message" and the status line move to the end; everything else the form held is put away.
   ask.querySelector('.ph-ask__nav').append(send);
   ask.append(status);
+  // (the privacy line goes just under "Send message", and shows on the last step only, where it's sent)
+  const privacy = form.querySelector('.form__privacy');
+  if (privacy) ask.querySelector('.ph-ask__nav').after(privacy);
   form.querySelector('#f-need')?.setAttribute('disabled', '');   // (the old menu: never sent)
   form.classList.add('is-ask');
   form.prepend(ask);
@@ -188,6 +191,7 @@ export function initAskForm() {
     back.hidden = at === 0;
     next.hidden = at === SUMMARY;
     send.hidden = at !== SUMMARY;
+    if (privacy) privacy.hidden = at !== SUMMARY;
     label();
     status.textContent = '';
     status.classList.remove('is-error');
