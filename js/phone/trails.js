@@ -25,7 +25,7 @@
 // website frame always shows (never cropped) and nothing is cut off at the screen's edges.
 //
 // The words come from the site's one list of projects (content/projects.json, written into the page as
-// data), so nothing new is invented here. A Trail that has been watched gets a soft grey ring (remembered on this phone).
+// data), so nothing new is invented here. A Trail that has been watched gets a soft grey ring (until the page is reloaded: nothing is stored on the phone).
 
 import { reduceMotion, slowData, buzz, store, loadLaterCss, afterFirstView } from './env.js';
 

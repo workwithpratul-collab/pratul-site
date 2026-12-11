@@ -56,7 +56,6 @@ const stillParam = params.has('still') ? Number(params.get('still')) || 0 : null
 const STILL = stillParam === null ? null : (STILL_POINTS[stillParam] ?? Math.min(Math.max(stillParam, 0), 1));
 if (STILL !== null) document.documentElement.classList.add('is-still');
 // Coming back from a project page (?return=dermae): start at the same spot on the trail.
-const RETURN_KEY = 'ascent:return';
 const returning = params.get('return');
 
 // ---------- Building in small steps ----------
@@ -956,10 +955,9 @@ setTimeout(startTheRest, 6000);   // (in case the loading screen never reports: 
 
 // Back from a project page: same spot on the trail, rising out of the mist (camp-ui.js).
 function comeBack() {
-  let saved = null;
-  try { saved = JSON.parse(sessionStorage.getItem(RETURN_KEY)); } catch { /* nothing saved */ }
+  // (nothing is stored on the device, so it comes back to the camp's stop on the trail)
   const stop = cameraPath.stops.find((st) => st.at === returning);
-  const progress = saved?.camp === returning ? saved.progress : stop?.arrive ?? 0;
+  const progress = stop?.arrive ?? 0;
   history.replaceState(null, '', location.pathname);
   jumpTo(progress);
   campUI.returnFrom(returning);

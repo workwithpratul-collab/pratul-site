@@ -12,7 +12,6 @@ import * as THREE from 'three';
 import { gsap } from 'gsap';
 import { veil } from './veil.js';
 
-const RETURN_KEY = 'ascent:return';   // where to come back to on the trail (see main.js)
 
 export function createCampUI({ camps, defs, camera, cameraPath, getProgress, reduceMotion }) {
   const v = new THREE.Vector3();
@@ -84,8 +83,6 @@ export function createCampUI({ camps, defs, camera, cameraPath, getProgress, red
     if (opening) return;
     opening = true;
     const href = entry.hit.getAttribute('href');
-    // Remember where we were, so "Back to the trail" returns to this exact spot.
-    sessionStorage.setItem(RETURN_KEY, JSON.stringify({ camp: entry.def.id, progress: getProgress() }));
     setHover(entry, true);
     if (reduceMotion) {
       // The calm version: no camera flight, just the mist.

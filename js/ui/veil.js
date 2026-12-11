@@ -6,7 +6,6 @@
 import { mood } from '../world/palette.js';
 
 const el = document.getElementById('veil');
-const KEY = 'ascent:veil';   // remembered between pages, so the next page rises out of the same mist
 
 // The mist's colour right now, as CSS hex.
 export function mistColour() {
@@ -19,13 +18,12 @@ export function veil(on, { duration = 1000 } = {}) {
   if (on) el.style.setProperty('--veil', mistColour());
   el.style.transitionDuration = `${duration}ms`;
   el.classList.toggle('is-on', on);
-  if (on) sessionStorage.setItem(KEY, mistColour());
   return new Promise((resolve) => setTimeout(resolve, duration));
 }
 
 // Start with the mist fully in place (no fade), e.g. when arriving back from a project.
 export function veilInstantly() {
-  el.style.setProperty('--veil', sessionStorage.getItem(KEY) || mistColour());
+  el.style.setProperty('--veil', mistColour());   // (nothing is stored between pages: the mist of this moment)
   el.style.transitionDuration = '0ms';
   el.classList.add('is-on');
   void el.offsetWidth;   // apply it now, before any later fade starts

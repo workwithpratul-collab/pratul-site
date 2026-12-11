@@ -19,14 +19,13 @@ export function buzz(ms = 8) {
   try { navigator.vibrate(ms); } catch { /* not allowed here: no buzz */ }
 }
 
-// localStorage, wrapped: private browsing or blocked storage must never break the page.
+// Small things to remember while the page is open (e.g. which Trails have been watched). Kept in memory
+// only, never on the device (no localStorage, cookies or the like), so the site never needs a cookie
+// notice: it all starts fresh on the next visit.
+const memory = new Map();
 export const store = {
-  get(key, fallback) {
-    try { const v = localStorage.getItem(key); return v === null ? fallback : JSON.parse(v); } catch { return fallback; }
-  },
-  set(key, value) {
-    try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage blocked: it just won't be remembered */ }
-  },
+  get(key, fallback) { return memory.has(key) ? memory.get(key) : fallback; },
+  set(key, value) { memory.set(key, value); },
 };
 
 // After the first view: once the page has loaded and the one-second loading screen has lifted (and the
