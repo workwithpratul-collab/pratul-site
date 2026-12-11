@@ -285,6 +285,50 @@
           }
         ]
       }
+    },
+    {
+      "id": "shopify-store",
+      "order": 6,
+      "hidden": true,
+      "name": "Shopify store",
+      "tag": {
+        "trail": "Client project",
+        "work": "Client project"
+      },
+      "kind": {
+        "work": "E-commerce",
+        "case": "E-commerce",
+        "camp": "E-commerce"
+      },
+      "hook": "",
+      "pitch": "",
+      "filters": "websites stores",
+      "featured": {
+        "home": true,
+        "trails": true,
+        "filmCamp": null
+      },
+      "campA11y": "a client project",
+      "live": null,
+      "lighthouse": null,
+      "media": {
+        "frame": "",
+        "thumb": "",
+        "camp": "",
+        "trailLaptop": "",
+        "phone": null
+      },
+      "testimonial": null,
+      "caseStudy": {
+        "heading": "SHOPIFY STORE",
+        "people": "",
+        "goal": "",
+        "builtHtml": "",
+        "recordings": [],
+        "decisions": [],
+        "honest": "",
+        "links": []
+      }
     }
   ]
 }
