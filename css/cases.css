@@ -158,6 +158,11 @@
 .chapter__honest { max-width: 44em; font-size: 17px; line-height: 1.65; color: var(--lavender); }
 .chapter__honest .honest { margin-right: 10px; }
 .chapter__links { display: flex; flex-wrap: wrap; gap: 12px; }
+/* The real Lighthouse scores, where a project has them: one small, quiet line, in the same type as the
+   browser frame's address (the numbers a touch brighter). */
+.chapter__lighthouse { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; row-gap: 4px; font-family: var(--font-altitude); font-size: 12px; letter-spacing: 0.04em; color: var(--lavender-quiet); }
+.chapter__lighthouse-label { margin-right: 8px; text-transform: uppercase; letter-spacing: 0.12em; font-size: 11px; }
+.chapter__lighthouse strong { font-weight: 400; color: var(--cream); }
 .chapter__end .btn--line, .chapter__links .btn--line { min-height: 50px; border-color: var(--hair-strong); background: transparent; }
 
 /* ---------- Closing ---------- */

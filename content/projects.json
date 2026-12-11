@@ -92,8 +92,14 @@
         "filmCamp": "lake"
       },
       "campA11y": "a Mediterranean restaurant concept",
-      "live": null,
-      "lighthouse": null,
+      "live": "https://workwithpratul-collab.github.io/olive-and-ember/",
+      "lighthouse": {
+        "performance": 98,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "source": "references/olive-ember-lighthouse.png"
+      },
       "media": {
         "frame": "olive-ember",
         "thumb": "olive-ember",
@@ -110,7 +116,7 @@
         "recordings": [
           {
             "file": "recordings/cases/olive-ember",
-            "bar": "Olive & Ember · not live yet",
+            "bar": "workwithpratul-collab.github.io/olive-and-ember",
             "label": "Screen recording of the Olive and Ember site: the hero, the story of the restaurant, the menu, the reservation form and the gallery.",
             "caption": "From the first screen to the menu, the reservations and the gallery."
           }
@@ -129,8 +135,14 @@
             "text": "Few colours, lots of space and gentle motion. A good restaurant doesn't shout, and neither does its website."
           }
         ],
-        "honest": "A restaurant I imagined, to show what a warm, booking-first site can do. It isn't live yet.",
-        "links": []
+        "honest": "A restaurant I imagined, to show what a warm, booking-first site can do.",
+        "links": [
+          {
+            "href": "https://workwithpratul-collab.github.io/olive-and-ember/",
+            "label": "Visit site",
+            "srText": " (Olive & Ember, opens in a new tab)"
+          }
+        ]
       }
     },
     {
