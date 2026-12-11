@@ -435,9 +435,9 @@
            quiet ridge at the foot of the menu. -->
       <a class="btn btn--primary nav__book m-only" href="#contact">Book a call<svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>
       <span class="nav__social m-only">
-        <a href="LINKEDIN_URL" data-placeholder="LINKEDIN_URL" rel="me noopener" target="_blank">LinkedIn</a>
+        <a href="#contact" data-placeholder="LINKEDIN_URL" rel="me noopener" target="_blank">LinkedIn</a>
         <a href="https://github.com/workwithpratul-collab" rel="me noopener" target="_blank">GitHub</a>
-        <a href="INSTAGRAM_URL" data-placeholder="INSTAGRAM_URL" rel="me noopener" target="_blank">Instagram</a>
+        <a href="#contact" data-placeholder="INSTAGRAM_URL" rel="me noopener" target="_blank">Instagram</a>
       </span>
       <svg class="nav__range m-only" aria-hidden="true" viewBox="0 0 390 120" preserveAspectRatio="none"><polygon points="0,70 60,40 120,62 190,20 260,58 330,34 390,50 390,120 0,120"/></svg>
     </nav>
@@ -1047,8 +1047,8 @@
           <h2 class="heading heading--display f-only" id="contact-title">Websites people remember.<br> Let's build <em>yours.</em></h2>
           <p class="lead f-only">Tell me about your business and what you'd like your website to do. I'll reply within 24 hours.</p>
           <div class="contact__actions f-only">
-            <!-- TODO(Pratul): replace BOOKING_LINK (here and in the form below) with your booking page. -->
-            <a class="btn btn--primary" href="BOOKING_LINK" data-placeholder="BOOKING_LINK">Book a 20-min call<svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>
+            <!-- TODO(Pratul): your booking page goes in href (and remove data-placeholder): see the footer note. -->
+            <a class="btn btn--primary" href="#contact" data-placeholder="BOOKING_LINK">Book a 20-min call<svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>
           </div>
         </div>
         <!-- TODO(Pratul): replace FORMSPREE_ENDPOINT with your Formspree form ID. -->
@@ -1109,8 +1109,11 @@
   <!-- The trekker on a summit at sunset with a crowd below pointing up at him, full width. The closing
        line and the two ways to get in touch sit over the sky (top left); the wordmark and the links over a
        soft dark fade at the bottom. Phones: the picture on top, everything else stacked below it.
-       TODO(Pratul): replace YOUR_EMAIL, BOOKING_LINK, LINKEDIN_URL, WHATSAPP_NUMBER (digits only, with
-       country code) and INSTAGRAM_URL. Until then those links open the contact form with a short note. -->
+       TODO(Pratul): each link marked data-placeholder still needs its real address: BOOKING_LINK (your booking
+       page), YOUR_EMAIL (href="mailto:you@..."), LINKEDIN_URL, INSTAGRAM_URL and WHATSAPP_NUMBER
+       (href="https://wa.me/" + digits only, with country code; also in js/phone/nav.js). Put the real address
+       in href and delete the data-placeholder attribute. Until then each one points at #contact, and the
+       page opens the contact form with a short note, so no link is ever dead (even before the scripts load). -->
   <footer class="footer" aria-labelledby="footer-title">
     <picture class="footer__art">
       <img src="assets/footer/footer-summit-crowd-1774.webp" srcset="assets/footer/footer-summit-crowd-960.webp 960w, assets/footer/footer-summit-crowd-1774.webp 1774w" sizes="100vw" width="1774" height="887" loading="lazy" decoding="async" alt="The trekker standing on a snowy summit at sunset while a crowd below points up at him">
@@ -1119,8 +1122,8 @@
       <h2 class="footer__title" id="footer-title">Be the business they <em>look up to.</em></h2>
      
       <div class="footer__ctas">
-        <a class="btn btn--primary" href="BOOKING_LINK" data-placeholder="BOOKING_LINK">Book a call<svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>
-        <a class="btn btn--line" href="mailto:YOUR_EMAIL" data-placeholder="YOUR_EMAIL">Email me</a>
+        <a class="btn btn--primary" href="#contact" data-placeholder="BOOKING_LINK">Book a call<svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>
+        <a class="btn btn--line" href="#contact" data-placeholder="YOUR_EMAIL">Email me</a>
       </div>
     </div>
     <div class="footer__base">
@@ -1141,16 +1144,16 @@
         <div class="footer__col">
           <h3 class="footer__label">Elsewhere</h3>
           <ul role="list">
-            <li><a href="LINKEDIN_URL" data-placeholder="LINKEDIN_URL" rel="me noopener" target="_blank">LinkedIn</a></li>
+            <li><a href="#contact" data-placeholder="LINKEDIN_URL" rel="me noopener" target="_blank">LinkedIn</a></li>
             <li><a href="https://github.com/workwithpratul-collab" rel="me noopener" target="_blank">GitHub</a></li>
-            <li><a href="INSTAGRAM_URL" data-placeholder="INSTAGRAM_URL" rel="me noopener" target="_blank">Instagram</a></li>
+            <li><a href="#contact" data-placeholder="INSTAGRAM_URL" rel="me noopener" target="_blank">Instagram</a></li>
           </ul>
         </div>
         <div class="footer__col">
           <h3 class="footer__label">Say hello</h3>
           <ul role="list">
-            <li><a href="https://wa.me/WHATSAPP_NUMBER" data-placeholder="WHATSAPP_NUMBER" rel="noopener" target="_blank">WhatsApp</a></li>
-            <li><a href="mailto:YOUR_EMAIL" data-placeholder="YOUR_EMAIL">Email</a></li>
+            <li><a href="#contact" data-placeholder="WHATSAPP_NUMBER" rel="noopener" target="_blank">WhatsApp</a></li>
+            <li><a href="#contact" data-placeholder="YOUR_EMAIL">Email</a></li>
             <li><a class="footer__top-link" href="#hero" data-to-top>Back to the summit<span aria-hidden="true"> ↑</span></a></li>
           </ul>
         </div>

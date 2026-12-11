@@ -74,12 +74,13 @@ function initShare() {
 }
 
 // ---------- Tap my email to copy it ----------
-// (Captured before the page's own handlers: while the address is still the YOUR_EMAIL placeholder,
-// the page would otherwise send the tap to the contact form.)
+// (Captured before the page's own handlers. While the email is still a placeholder, its links point at
+// #contact and the page opens the contact form instead: nothing is copied.)
 function initEmailCopy() {
   document.addEventListener('click', async (e) => {
     const a = e.target.closest('a[href^="mailto:"]');
     if (!a) return;
+    if (a.getAttribute('href').includes('YOUR_EMAIL')) return;   // (still a placeholder: the page sends the tap to the contact form)
     e.preventDefault();
     e.stopPropagation();
     const address = decodeURIComponent(a.getAttribute('href').slice(7).split('?')[0]);

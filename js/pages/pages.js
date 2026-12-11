@@ -386,17 +386,30 @@ function initContact({ lenis }) {
 
 // ---------- Links that are still placeholders ----------
 // Until Pratul fills in the real booking link, email and social links, these lead to the contact
-// form with a short note instead of a broken page.
+// form with a short note instead of a broken page. (In the HTML they point at #contact, so even before
+// this runs they're never dead. A link counts as a placeholder while it still points there, or still
+// holds its placeholder word.)
+const isPlaceholder = (a) => {
+  const href = a.getAttribute('href') || '';
+  return !!a.dataset.placeholder && (href === '#contact' || href.includes(a.dataset.placeholder));
+};
 function initPlaceholders({ lenis }) {
   for (const a of document.querySelectorAll('[data-placeholder]')) {
-    if (!a.getAttribute('href').includes(a.dataset.placeholder)) continue;
+    if (!isPlaceholder(a)) continue;
     a.removeAttribute('target');
     a.addEventListener('click', (e) => {
       e.preventDefault();
+      // (It points at #contact: stop the smooth scroller's own jump there, so the form lands where it
+      // always has. That also stops the phone menu's "a link was chosen" close, so close it here.)
+      e.stopPropagation();
+      document.querySelector('#site-nav.is-open .nav__menu')?.click();
       openForm(false);
       document.getElementById('form-status').textContent = 'That link isn\'t set up yet. This form reaches me just as well.';
-      lenis.scrollTo('#contact-form', { offset: -140, duration: reduceMotion ? 0 : 1.2 });
-      document.getElementById('f-name').focus({ preventScroll: true });
+      // (On phones that form is hidden and the contact section asks its questions instead
+      // (js/phone/askform.js): go to the section, and let the visitor tap in when ready.)
+      const formShown = !!document.getElementById('contact-form').offsetParent;
+      lenis.scrollTo(formShown ? '#contact-form' : '#contact', { offset: formShown ? -140 : 0, duration: reduceMotion ? 0 : 1.2 });
+      if (formShown) document.getElementById('f-name').focus({ preventScroll: true });
     });
   }
 }
