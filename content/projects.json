@@ -89,7 +89,7 @@
       "featured": {
         "home": true,
         "trails": true,
-        "filmCamp": null
+        "filmCamp": "lake"
       },
       "campA11y": "a Mediterranean restaurant concept",
       "live": null,
@@ -153,7 +153,7 @@
       "featured": {
         "home": true,
         "trails": true,
-        "filmCamp": null
+        "filmCamp": "sign"
       },
       "campA11y": "a client project for a gym",
       "live": "https://workwithpratul-collab.github.io/bodyfid-site/",
@@ -224,7 +224,7 @@
       "featured": {
         "home": true,
         "trails": true,
-        "filmCamp": "sign"
+        "filmCamp": null
       },
       "campA11y": "a pitch demo",
       "live": "https://workwithpratul-collab.github.io/Trinetra-Demo/",
@@ -306,7 +306,7 @@
       "featured": {
         "home": true,
         "trails": true,
-        "filmCamp": "lake"
+        "filmCamp": null
       },
       "campA11y": "a derma clinic concept",
       "live": "https://workwithpratul-collab.github.io/Dermae/",

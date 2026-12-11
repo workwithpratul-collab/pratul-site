@@ -14,9 +14,9 @@
 // content/projects.json (featured.filmCamp); tools/build-projects.mjs writes this list. Don't edit it by hand.
 const CAMP_VIDEOS = {
 // projects:camp-videos (made by tools/build-projects.mjs from content/projects.json)
-  'dermae': 'recordings/hd/dermae.mp4',   // the lake: DERMAÉ
+  'dermae': 'recordings/hd/olive-ember.mp4',   // the lake: Olive & Ember
   'kings-garden': 'recordings/hd/kings-garden.mp4',   // the hut: E-commerce plant nursery
-  'trinetra': 'recordings/hd/trinetra.mp4',   // the sign: Advertising & branding agency
+  'trinetra': 'recordings/hd/bodyfid.mp4',   // the sign: BODYFID
 // /projects:camp-videos
 };
 
