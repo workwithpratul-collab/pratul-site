@@ -10,14 +10,14 @@
 //   4. Interaction  the photos fade into place, and "Add" becomes "Added ✓"
 //   5. Commerce     the page moves up and the booking section slides in and settles
 //   6. Code         a quick flip to the code behind it, and back
-//   7. Speed        a small score counts up to 100; then the phone rests on the finished site
+//   7. Speed        the phone rests on the finished site (no score: the site is made up, so any number would be too)
 // A small label under the phone names each change as it happens.
 //
 // How the scroll drives it: the phone sits in a tall box and is "sticky" inside it (the browser's own
 // scrolling, never held or slowed by a script). The box is 1.5 screens taller than the phone, so the
 // whole film takes about 1.5 screens of scrolling. Each frame works out `p`, how far through that you
-// are (0 to 1), and render(p) places everything: it only changes transforms and opacity (and the
-// score's number). It only moves forward: scrolling back up doesn't rewind it. A fast fling simply
+// are (0 to 1), and render(p) places everything: it only changes transforms and opacity.
+// It only moves forward: scrolling back up doesn't rewind it. A fast fling simply
 // passes through.
 //
 // "Reduce motion": no film; the finished website, with the list of changes beside it.
@@ -34,7 +34,7 @@ const STEPS = [
   ['Interaction', 'photos fade into place'],
   ['Commerce', 'booking slides in and settles'],
   ['Code', 'a look at the code behind it'],
-  ['Speed', 'a score of 100'],
+  ['Speed', 'made to load fast'],
 ];
 
 // Where each block of the little website sits, as a share of the screen: [left, top, width, height],
@@ -79,7 +79,6 @@ export function initMorph(root) {
                 <div class="pm-b pm-foot" data-b="foot">aurel.studio</div>
               </div>
             </div>
-            <div class="pm-score"><span class="pm-score__n">0</span><span class="pm-score__k">Speed</span></div>
           </div>
           <div class="ph-morph__screen ph-morph__back">
             <div class="pm-code">
@@ -109,8 +108,6 @@ export function initMorph(root) {
   const photos = qa('.pm-photo');
   const add = q('.pm-add');
   const pick = q('.pm-pick');
-  const score = q('.pm-score');
-  const scoreN = q('.pm-score__n');
   const labels = qa('.ph-morph__label span');
 
   // Every block sits at its phone place (CSS from BLOCKS, as % of the screen).
@@ -168,10 +165,7 @@ export function initMorph(root) {
     // 6. Code: a flip to the code behind it, and back (once round, front to front).
     const t6 = stepAt(p, 5);
     put(flip, 'transform', `rotateY(${(t6 * 360).toFixed(1)}deg)`);
-    // 7. Speed: a small score appears and counts to 100, then goes, leaving the finished site.
-    const s = cl(p * n - 6);
-    put(score, 'opacity', (cl(s * 5) * (1 - cl((s - 0.8) * 5))).toFixed(3));
-    scoreN.textContent = String(Math.round(100 * ease(cl((s - 0.1) / 0.55))));
+    // 7. Speed: the finished site, at rest.
     // The label: the change happening now.
     const now = Math.min(n - 1, Math.max(0, Math.floor(p * n)));
     if (now !== shownLabel) {

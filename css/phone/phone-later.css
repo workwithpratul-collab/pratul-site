@@ -145,9 +145,6 @@ html.mobile-site .pm-days .pm-pick.is-on { background: var(--amber); color: var(
 html.mobile-site .pm-book__ask { justify-self: start; padding: 1.4cqw 4cqw; border: 1px solid var(--hair-strong); border-radius: 999px; font-size: 3.2cqw; color: var(--cream); }
 html.mobile-site .pm-foot { display: grid; place-items: center; background: var(--svx-layer); font-family: var(--font-altitude); font-size: 3cqw; color: var(--svx-quiet); }
 /* the score (Speed) */
-html.mobile-site .pm-score { position: absolute; left: 50%; top: 42%; display: grid; place-items: center; align-content: center; width: 46%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: color-mix(in srgb, var(--night) 88%, transparent); box-shadow: inset 0 0 0 2px var(--amber); color: var(--cream); opacity: 0; container-type: inline-size; }
-html.mobile-site .pm-score__n { font-family: var(--font-display); font-size: 34cqw; line-height: 1; color: var(--amber); }
-html.mobile-site .pm-score__k { margin-top: 2cqw; font-family: var(--font-altitude); font-size: 9cqw; letter-spacing: 0.14em; text-transform: uppercase; color: var(--lavender); }
 /* the code, on the back */
 html.mobile-site .pm-code { display: grid; align-content: center; gap: 1.6em; height: 100%; padding: 0 9%; font-family: var(--font-altitude); font-size: 10.5px; line-height: 1.5; color: var(--lavender); overflow-wrap: anywhere; }
 html.mobile-site .pm-code b { font-weight: 400; color: var(--amber); }
