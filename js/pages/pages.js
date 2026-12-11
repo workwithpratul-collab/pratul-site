@@ -7,6 +7,7 @@
 
 import { initProcess } from './process.js';
 import { initTools } from './tools.js';
+import { guardForm, looksAutomated } from './form-guard.js';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isFilm = !document.documentElement.classList.contains('mobile-site');
@@ -313,6 +314,7 @@ function liftFormCard(card) {
 function initContact({ lenis }) {
   markIn(document.getElementById('contact'), { margin: '0px 0px -30% 0px' });
   const form = document.getElementById('contact-form');
+  guardForm(form);   // (the spam checks' clock: js/pages/form-guard.js)
   if (isFilm) liftFormCard(form);
   // Each version shows its own way of choosing a need (desktop: chips; phones: one menu, and no
   // "business" field). Whatever isn't shown is switched off, so it's never sent with the form.
@@ -365,11 +367,15 @@ function initContact({ lenis }) {
       say('Sorry: this form isn\'t switched on yet, so your message wasn\'t sent. Your message is still here, ready to copy.', true);
       return;
     }
+    // (spam: not sent, but thanked all the same: js/pages/form-guard.js)
+    const automated = looksAutomated(form);
     button.disabled = true;
     say('Sending…');
     try {
-      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-      if (!res.ok) throw new Error(`status ${res.status}`);
+      if (!automated) {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(`status ${res.status}`);
+      }
       const done = document.createElement('div');
       done.className = 'form-done';
       done.setAttribute('role', 'status');

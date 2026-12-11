@@ -1053,7 +1053,8 @@
             <a class="btn btn--primary" href="#contact" data-placeholder="BOOKING_LINK">Book a 20-min call<svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>
           </div>
         </div>
-        <!-- TODO(Pratul): replace FORMSPREE_ENDPOINT with your Formspree form ID. -->
+        <!-- TODO(Pratul): the form's address (Formspree) and every contact link are filled in from ONE file,
+             content/contact.json: fill it in, then run  node tools/set-contact.mjs  -->
         <form class="form" id="contact-form" action="https://formspree.io/f/FORMSPREE_ENDPOINT" method="POST" novalidate>
           <div class="form__row">
             <div class="field">
@@ -1097,6 +1098,12 @@
             <textarea id="f-message" name="message" rows="4" placeholder="A few lines about your business and goals" required aria-describedby="f-message-err"></textarea>
             <p class="field__error" id="f-message-err"></p>
           </div>
+          <!-- Spam trap (js/pages/form-guard.js): hidden from people and screen readers, skipped by the keyboard.
+               Only a bot filling in every field writes here; Formspree drops anything with "_gotcha" filled in. -->
+          <div class="visually-hidden" aria-hidden="true">
+            <label for="f-gotcha">Leave this empty</label>
+            <input id="f-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+          </div>
           <div class="form__actions">
             <button class="btn btn--primary form__send" type="submit">Send message<svg class="i" aria-hidden="true"><use href="#i-right"/></svg></button>
           </div>
@@ -1112,10 +1119,10 @@
        line and the two ways to get in touch sit over the sky (top left); the wordmark and the links over a
        soft dark fade at the bottom. Phones: the picture on top, everything else stacked below it.
        TODO(Pratul): each link marked data-placeholder still needs its real address: BOOKING_LINK (your booking
-       page), YOUR_EMAIL (href="mailto:you@..."), LINKEDIN_URL, INSTAGRAM_URL and WHATSAPP_NUMBER
-       (href="https://wa.me/" + digits only, with country code; also in js/phone/nav.js). Put the real address
-       in href and delete the data-placeholder attribute. Until then each one points at #contact, and the
-       page opens the contact form with a short note, so no link is ever dead (even before the scripts load). -->
+       page), YOUR_EMAIL, LINKEDIN_URL, INSTAGRAM_URL and WHATSAPP_NUMBER. Fill them in content/contact.json and
+       run  node tools/set-contact.mjs  (it writes them here, in the form, and in js/phone/nav.js). Until then
+       each one points at #contact, and the page opens the contact form with a short note, so no link is ever
+       dead (even before the scripts load). -->
   <footer class="footer" aria-labelledby="footer-title">
     <picture class="footer__art">
       <img src="assets/footer/footer-summit-crowd-1774.webp" srcset="assets/footer/footer-summit-crowd-960.webp 960w, assets/footer/footer-summit-crowd-1774.webp 1774w" sizes="100vw" width="1774" height="887" loading="lazy" decoding="async" alt="The trekker standing on a snowy summit at sunset while a crowd below points up at him">

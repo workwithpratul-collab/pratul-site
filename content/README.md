@@ -52,3 +52,28 @@ Each project in `projects.json` has:
    (only between their `projects:` marker comments) and tells you if any file is missing.
 
 To show a hidden project later (like the Shopify store): set `"hidden": false`, add its files, run the command.
+
+## Your contact details (one file: `content/contact.json`)
+
+Your Formspree form, email, WhatsApp number, booking link and social links all go in
+`content/contact.json`. Fill in what you have (leave the rest as `""`), then run:
+
+```
+node tools/set-contact.mjs
+```
+
+| Field | What to write | Example |
+|---|---|---|
+| `formspreeEndpoint` | your Formspree form's ID, or its whole address | `xyzabcd` or `https://formspree.io/f/xyzabcd` |
+| `email` | your email address | `hello@pratul.dev` |
+| `whatsappNumber` | digits only, with the country code | `919876543210` |
+| `bookingLink` | your booking page | `https://cal.com/...` |
+| `linkedinUrl`, `instagramUrl` | your profiles' full addresses | `https://www.linkedin.com/in/...` |
+
+It writes each one into every place the site needs it (the links and the contact form in `index.html`,
+and the phone's WhatsApp button in `js/phone/nav.js`). Anything left empty stays a placeholder: its links
+open the contact form with a short note, and the form says plainly that it isn't switched on yet. You can
+run it again whenever something changes.
+
+The contact form already has quiet spam protection (`js/pages/form-guard.js`): a hidden "_gotcha" field
+that only bots fill in (Formspree drops those too) and a minimum time before "Send". No captcha.

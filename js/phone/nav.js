@@ -15,7 +15,8 @@ import { createNavHide } from '../nav-hide.js';
 const html = document.documentElement;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// TODO(Pratul): your WhatsApp number, digits only with the country code (as in index.html's footer).
+// TODO(Pratul): your WhatsApp number, digits only with the country code: put it in content/contact.json and
+// run  node tools/set-contact.mjs  (it writes it here and in index.html's footer).
 const WHATSAPP_NUMBER = 'WHATSAPP_NUMBER';
 const WHATSAPP_TEXT = "Hi Pratul, I saw your website and I'd like to talk about a project.";
 // The WhatsApp link, and what a tap on it does while the number isn't set yet (shared with the contact

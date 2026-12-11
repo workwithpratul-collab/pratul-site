@@ -14,6 +14,7 @@
 
 import { reduceMotion, loadLaterCss } from './env.js';
 import { WHATSAPP_HREF, onWhatsAppTap } from './nav.js';
+import { looksAutomated } from '../pages/form-guard.js';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;   // (the same check as pages.js)
 const NEEDS = ['New website', 'Redesign', 'Online shop', 'Not sure yet'];
@@ -266,11 +267,15 @@ export function initAskForm() {
       say('Sorry: this form isn\'t switched on yet, so your message wasn\'t sent. Your message is still here, ready to copy.', true);
       return;
     }
+    // (spam: not sent, but thanked all the same: js/pages/form-guard.js)
+    const automated = looksAutomated(form);
     send.disabled = true;
     say('Sending…');
     try {
-      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-      if (!res.ok) throw new Error(`status ${res.status}`);
+      if (!automated) {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(`status ${res.status}`);
+      }
       const done = document.createElement('div');
       done.className = 'form-done';
       done.setAttribute('role', 'status');
