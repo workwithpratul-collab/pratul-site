@@ -5,10 +5,10 @@
       "id": "plant-nursery",
       "order": 1,
       "hidden": false,
-      "name": "Plant nursery",
+      "name": "E-commerce plant nursery",
       "tag": {
         "trail": "Client project",
-        "work": "Client project"
+        "work": "One of a kind"
       },
       "kind": {
         "work": "",
@@ -46,7 +46,7 @@
         "recordings": [
           {
             "file": "recordings/cases/plant-nursery",
-            "bar": "Plant nursery · not live yet",
+            "bar": "E-commerce plant nursery · not live yet",
             "label": "Screen recording of the plant nursery site: the scroll film of the greenhouse and the plant being wrapped, the gold crest flying into the menu, a before and after slider in a styled café, and a monstera turned round in 360 degrees.",
             "caption": "The film, the crest flying into the menu, a before and after, and a plant turned in 360°."
           }
@@ -140,8 +140,7 @@
       "name": "Advertising & branding agency",
       "tag": {
         "trail": "Pitch demo",
-        "work": "Pitch demo",
-        "camp": "Concept"
+        "work": "Pitch demo"
       },
       "kind": {
         "work": "",
@@ -157,7 +156,7 @@
         "trails": true,
         "filmCamp": "sign"
       },
-      "campA11y": "a concept",
+      "campA11y": "a pitch demo",
       "live": "https://workwithpratul-collab.github.io/Trinetra-Demo/",
       "lighthouse": null,
       "media": {

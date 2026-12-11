@@ -15,7 +15,7 @@
 const CAMP_VIDEOS = {
 // projects:camp-videos (made by tools/build-projects.mjs from content/projects.json)
   'dermae': 'recordings/hd/dermae.mp4',   // the lake: DERMAÉ
-  'kings-garden': 'recordings/hd/kings-garden.mp4',   // the hut: Plant nursery
+  'kings-garden': 'recordings/hd/kings-garden.mp4',   // the hut: E-commerce plant nursery
   'trinetra': 'recordings/hd/trinetra.mp4',   // the sign: Advertising & branding agency
 // /projects:camp-videos
 };
