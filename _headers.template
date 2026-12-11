@@ -1,0 +1,38 @@
+# Security and caching settings for Cloudflare Pages. tools/build-dist.mjs copies this into dist/_headers,
+# putting the fingerprints of the pages' inline scripts in place of the SCRIPT_HASHES marker below. (Lines starting with
+# "#" are notes; Cloudflare ignores them.) Edit this file, not dist/_headers.
+#
+# Content-Security-Policy: the list of what the pages may load, and from where. Anything else is
+# refused. What's allowed and why:
+#   default-src 'self'            everything comes from this site unless a line below says otherwise
+#   script-src                    the site's own scripts, its few inline scripts (by fingerprint), and
+#                                 Cloudflare's cookieless analytics script
+#   style-src 'unsafe-inline'     the loading screen's <style> and the style="" settings in the pages
+#   img-src blob: data:           the 3D trekker's textures are unpacked in the browser (blob:)
+#   connect-src                   the 3D files (and their unpacked textures, blob:), the contact form
+#                                 (Formspree), and the analytics beacon
+#   form-action                   the contact form sends to Formspree
+#   frame-ancestors 'none'        no other site may show these pages inside a frame
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), hid=(), midi=(), magnetometer=(), gyroscope=(), accelerometer=(), display-capture=(), browsing-topics=(), interest-cohort=()
+  X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'self'; script-src 'self' {{SCRIPT_HASHES}} https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; media-src 'self'; connect-src 'self' blob: https://formspree.io https://cloudflareinsights.com; worker-src 'self'; manifest-src 'self'; form-action 'self' https://formspree.io; frame-src 'none'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Pictures, fonts, 3D files and videos: kept by browsers for a year. They don't change under the same
+# name: to replace one, give the new file a new name (e.g. summit-still-2.webp) and point the page at it.
+/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+/recordings/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+# The libraries' folders carry their version numbers, so they never change either.
+/js/vendor/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+# (Everything else, the pages and the site's own CSS and JS, is checked with the server on every visit
+#  (max-age=0, must-revalidate, from the /* block above), so a change shows up straight away.)

@@ -100,3 +100,13 @@ stops and says which file if so), and lists everything it left out. It also writ
 security settings, from `_headers.template`). `dist/` is never committed (it's in `.gitignore`) and is
 rebuilt from scratch each time. Nothing outside `dist/` is changed.
 
+**One rule that comes with it:** pictures, fonts, 3D files and videos (`assets/`, `recordings/`) are kept by
+visitors' browsers for a year (`_headers.template`), which makes return visits fast. So when you replace
+one, give the new file a **new name** (e.g. `summit-still-2.webp`) and point the page at it; a file changed
+under the same name could keep showing the old version for a year. Pages, CSS and JS are checked on every
+visit, so edits to those show up straight away.
+
+`_headers.template` also holds the security settings, including the Content Security Policy (the list of
+what the pages may load). If you ever add something from another website (a font, a script, an embed), it
+must be added there too, or the browser will block it. `_redirects` holds the www → pratul.dev redirect,
+switched off until launch.

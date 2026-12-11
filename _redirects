@@ -1,0 +1,5 @@
+# Redirects for Cloudflare Pages (copied into dist/ by tools/build-dist.mjs).
+#
+# Send www.pratul.dev to pratul.dev, keeping the rest of the address. Switched off for now: remove the
+# "# " at the start of the line below once both addresses point at the site (at launch).
+# https://www.pratul.dev/* https://pratul.dev/:splat 301
