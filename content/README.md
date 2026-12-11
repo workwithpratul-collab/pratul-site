@@ -77,3 +77,26 @@ run it again whenever something changes.
 
 The contact form already has quiet spam protection (`js/pages/form-guard.js`): a hidden "_gotcha" field
 that only bots fill in (Formspree drops those too) and a minimum time before "Send". No captcha.
+
+## Publishing (Cloudflare Pages): `node tools/build-dist.mjs`
+
+The project folder holds much more than the site (reference pictures, notes, test screenshots, tools,
+full-size originals, old recordings). `tools/build-dist.mjs` copies **only the files the live site uses**
+into `dist/`, and that folder is what goes online:
+
+```
+node tools/build-dist.mjs
+```
+
+In Cloudflare Pages, set:
+
+| Setting | Value |
+|---|---|
+| Build command | `node tools/build-dist.mjs` |
+| Build output directory | `dist` |
+
+It starts at the pages, follows every file they use, checks that nothing they use is missing (the build
+stops and says which file if so), and lists everything it left out. It also writes `dist/_headers` (the
+security settings, from `_headers.template`). `dist/` is never committed (it's in `.gitignore`) and is
+rebuilt from scratch each time. Nothing outside `dist/` is changed.
+

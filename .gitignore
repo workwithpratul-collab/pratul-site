@@ -32,3 +32,6 @@ references/signature-photo.jpg
 
 # Client walkthrough videos and their recording files: kept on this computer, not on GitHub.
 walkthrough/
+
+# The publish-ready copy of the site, made by tools/build-dist.mjs (rebuilt each time, never edited).
+dist/
