@@ -1489,6 +1489,9 @@ html:not(.mobile-site) .footer__cols { align-items: start; }
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--footer-label);
+  /* (the same soft night halo the hero's words wear: where the sunset behind the footer is brightest,
+     it keeps the small labels and links readable, AA, and over the dark mountain it can't be seen) */
+  text-shadow: var(--footer-halo);
 }
 .footer__col ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
 .footer__col a {
@@ -1496,6 +1499,7 @@ html:not(.mobile-site) .footer__cols { align-items: start; }
   align-items: center;
   min-height: 28px;
   color: var(--footer-link);
+  text-shadow: var(--footer-halo);
   font-size: 15px;
   text-decoration: none;
   transition: color var(--t-fast) var(--ease-arrive);

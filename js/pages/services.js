@@ -75,9 +75,11 @@ export function initServices({ core, lenis }) {
   let titleLines = focus.map(() => []);
   let endLines = [];
   document.fonts.ready.then(() => {
-    const split = (el) => SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 'split-line', aria: 'auto' }).lines;
+    const split = (el, aria = 'auto') => SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 'split-line', aria }).lines;
     titleLines = focus.map((f) => split(f.querySelector('.svx__title')));
-    endLines = split(q('[data-svx-end-title]'));
+    // (the closing line is a <p>, which can't carry the aria-label "auto" would give it, so screen readers
+    //  read its own words instead: splitting into lines leaves every word whole)
+    endLines = split(q('[data-svx-end-title]'), 'none');
     render(state.p);
   });
   const rise = (lines, op) => lines.forEach((line, i) => {

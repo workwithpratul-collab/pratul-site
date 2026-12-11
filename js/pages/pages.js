@@ -90,7 +90,7 @@ function initNav() {
 }
 
 // ---------- The phone menu ----------
-// Escape, choosing a link, or tapping anywhere outside closes it again.
+// Escape, choosing a link, or tapping anywhere outside closes it again. While it's open, Tab stays in it.
 function initMenu() {
   const nav = document.getElementById('site-nav');
   const button = nav.querySelector('.nav__menu');
@@ -103,6 +103,14 @@ function initMenu() {
   nav.querySelector('.nav__links').addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && nav.classList.contains('is-open')) { setOpen(false); button.focus(); }
+    // Tab stays inside the open menu (the bar's own links and buttons), so it never wanders behind it.
+    if (e.key === 'Tab' && nav.classList.contains('is-open')) {
+      const items = [...nav.querySelectorAll('a[href], button')].filter((el) => el.offsetParent);
+      const i = items.indexOf(document.activeElement);
+      const to = e.shiftKey ? (i <= 0 ? items.length - 1 : i - 1) : (i < 0 || i === items.length - 1 ? 0 : i + 1);
+      e.preventDefault();
+      items[to].focus();
+    }
   });
   document.addEventListener('pointerdown', (e) => { if (!nav.contains(e.target)) setOpen(false); });
 }
