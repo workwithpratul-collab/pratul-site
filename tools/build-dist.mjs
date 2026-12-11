@@ -36,7 +36,9 @@ const TOP_FILES = ['robots.txt', 'sitemap.xml', 'site.webmanifest', '_redirects'
 const FOLDERS = ['css', 'js', 'assets', 'recordings', 'case-studies'];
 // Never shipped, even from those folders: notes, scripts that make files, and full-size sources.
 // (.mjs files are the project's helper scripts, except in js/vendor, where a library can be one: lenis.)
-const NEVER = [/\.(md|sh|txt)$/i, /^(?!js\/vendor\/).*\.mjs$/i, /(^|\/)README/i, /^assets\/originals\//];
+// drafts/ holds texts waiting for approval (FAQ, terms): it must never go live, even if it is ever
+// moved inside an allowed folder, so it is refused here by name as well as by being outside FOLDERS.
+const NEVER = [/\.(md|sh|txt)$/i, /^(?!js\/vendor\/).*\.mjs$/i, /(^|\/)README/i, /^assets\/originals\//, /(^|\/)drafts\//];
 // A few names are put together from parts that aren't written as text anywhere. Each is listed here
 // with the file that makes it: when that file ships, so do these.
 const MADE_IN_CODE = {
