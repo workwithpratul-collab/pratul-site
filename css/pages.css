@@ -828,6 +828,9 @@
   background: var(--art-trekker);
 }
 .lost__text .btn { text-shadow: none; }
+/* The 404's small footer line: at the foot of the scene, on the near ground, as quiet as the other footers. */
+.lost__foot { position: absolute; left: 0; right: 0; bottom: var(--space-5); z-index: 2; padding: 0 var(--space-5); text-align: center; }
+.lost__foot p { margin: 0; font-size: var(--text-xs); color: var(--ink-muted); }
 .lost__text p { color: var(--ink); }
 
 /* The booking demo and the score rings size to their content (their steps and labels must never be cut off). */

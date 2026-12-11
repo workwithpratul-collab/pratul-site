@@ -66,6 +66,10 @@
       <p>This path doesn't lead anywhere. The page may have moved, or the address has a typo.</p>
       <a class="btn btn--primary" href="index.html">Head back to base camp<svg class="btn__arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
+    <!-- The same small line as the other pages' footers, quiet at the foot of the scene. The year fills
+         itself in (2026 is what shows without JavaScript). -->
+    <footer class="lost__foot"><p>© <span data-year>2026</span> Pratul · Based in India, working worldwide</p></footer>
+    <script>document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });</script>
   </main>
 </body>
 </html>
