@@ -2,78 +2,8 @@
   "_about": "The one list of projects for the whole site. Edit this, then run: node tools/build-projects.mjs (see content/README.md). Text fields are plain text; fields ending in Html may hold simple HTML (<strong>, <em>).",
   "projects": [
     {
-      "id": "dermae",
-      "order": 1,
-      "hidden": false,
-      "name": "DERMAÉ",
-      "tag": {
-        "trail": "Concept",
-        "work": "Concept"
-      },
-      "kind": {
-        "work": "Dermatology clinic",
-        "case": "Dermatology clinic",
-        "camp": "Derma clinic"
-      },
-      "hook": "A premium clinic that feels luxurious and trustworthy, so people feel safe booking.",
-      "pitch": "A premium clinic that needed to feel luxurious and trustworthy, so people feel safe booking: a soft palette and a scroll film that moves like a luxury advert.",
-      "filters": "websites experiences",
-      "featured": {
-        "home": true,
-        "trails": true,
-        "filmCamp": "lake"
-      },
-      "campA11y": "a derma clinic concept",
-      "live": "https://workwithpratul-collab.github.io/Dermae/",
-      "lighthouse": null,
-      "media": {
-        "frame": "dermae",
-        "thumb": "dermae",
-        "camp": "recordings/hd/dermae.mp4",
-        "trailLaptop": "trails/dermae-laptop",
-        "phone": "phone/dermae"
-      },
-      "testimonial": null,
-      "caseStudy": {
-        "heading": "DERMAÉ",
-        "people": "Think of someone booking their first appointment for a skin worry they've lived with for years. They're a little nervous, and they've seen too many clinics promise miracles. Before anything else, they want to feel safe.",
-        "goal": "Feel like walking into a calm, careful clinic, and make asking for a consultation feel easy, not like a sales pitch.",
-        "builtHtml": "<p class=\"beat__text\">A short film you drive with your scroll: a drop of serum on skin, then a slow drift into a quiet treatment room, past the treatments, the doctor and the care journey. When it ends, the page turns plain and practical: treatments you can filter by what's bothering you, answers to 25 common questions, and booking in three short steps.</p>",
-        "recordings": [
-          {
-            "file": "recordings/cases/dermae",
-            "bar": "workwithpratul-collab.github.io/Dermae",
-            "label": "Screen recording: scrolling through the DERMAÉ film, from the drop of serum into the treatment room and on to the treatments.",
-            "caption": "The opening film, recorded in a real browser."
-          }
-        ],
-        "decisions": [
-          {
-            "title": "Honest words, by rule.",
-            "text": "Health websites slide easily into promises. Every treatment says what it's designed to do, never \"guaranteed\" or \"permanent\", and every sample review, figure and before-and-after is labelled as a sample."
-          },
-          {
-            "title": "A film you never have to sit through.",
-            "text": "One button on the first screen glides past the film to the treatments, and every section ends with a clear next step. Someone who already knows what they want shouldn't have to wait."
-          },
-          {
-            "title": "Start from the worry, not the medical term.",
-            "text": "Visitors pick what's bothering them and the matching treatments open. \"Book for this concern\" carries that choice straight into the booking form."
-          }
-        ],
-        "honest": "DERMAÉ isn't a real clinic. I made it to show clinics what their website could be, so there are no patients or results to report.",
-        "links": [
-          {
-            "href": "https://workwithpratul-collab.github.io/Dermae/",
-            "label": "Visit the live site",
-            "srText": " (DERMAÉ, opens in a new tab)"
-          }
-        ]
-      }
-    },
-    {
       "id": "plant-nursery",
-      "order": 2,
+      "order": 1,
       "hidden": false,
       "name": "Plant nursery",
       "tag": {
@@ -136,6 +66,70 @@
           }
         ],
         "honest": "Built for Akash's nursery. It isn't live yet, so there's no link to share. Until it launches, the prices, photos and reviews on it are placeholders.",
+        "links": []
+      }
+    },
+    {
+      "id": "olive-ember",
+      "order": 2,
+      "hidden": false,
+      "name": "Olive & Ember",
+      "tag": {
+        "trail": "Concept",
+        "work": "Concept"
+      },
+      "kind": {
+        "work": "Mediterranean restaurant",
+        "case": "Mediterranean restaurant",
+        "camp": "Mediterranean restaurant"
+      },
+      "hook": "A warm, editorial restaurant site with a menu to linger over and a table request form.",
+      "pitch": "A restaurant that needed visitors to feel the warmth of the room and ask for a table: editorial type, warm food photography, and \"Reserve a Table\" waiting in the header and the first screen.",
+      "filters": "websites",
+      "featured": {
+        "home": true,
+        "trails": true,
+        "filmCamp": null
+      },
+      "campA11y": "a Mediterranean restaurant concept",
+      "live": null,
+      "lighthouse": null,
+      "media": {
+        "frame": "olive-ember",
+        "thumb": "olive-ember",
+        "camp": "recordings/hd/olive-ember.mp4",
+        "trailLaptop": "trails/olive-ember-laptop",
+        "phone": "phone/olive-ember"
+      },
+      "testimonial": null,
+      "caseStudy": {
+        "heading": "OLIVE & EMBER",
+        "people": "Choosing where to have dinner is often a family decision made on a phone, half an hour before leaving. Will it feel special? Is there something for everyone? Can we get a table tonight?",
+        "goal": "Let the warmth of the room come through the screen, and turn that feeling into a booking.",
+        "builtHtml": "<p class=\"beat__text\">A warm, editorial site in ivory, olive and terracotta: big serif headlines, the food and the room in large photographs, a menu to linger over, a gallery, and a reservation form that checks itself as you type. \"Reserve a Table\" is waiting in the header and on the first screen.</p>",
+        "recordings": [
+          {
+            "file": "recordings/cases/olive-ember",
+            "bar": "Olive & Ember · not live yet",
+            "label": "Screen recording of the Olive and Ember site: the hero, the story of the restaurant, the menu, the reservation form and the gallery.",
+            "caption": "From the first screen to the menu, the reservations and the gallery."
+          }
+        ],
+        "decisions": [
+          {
+            "title": "Let the food set the mood.",
+            "text": "Large, warm photographs and an editorial layout make it feel like a magazine about the place, not a list of dishes."
+          },
+          {
+            "title": "Keep the table one tap away.",
+            "text": "\"Reserve a Table\" sits in the header and on the first screen, so the moment someone feels hungry, the next step is right there."
+          },
+          {
+            "title": "Restraint over decoration.",
+            "text": "Few colours, lots of space and gentle motion. A good restaurant doesn't shout, and neither does its website."
+          }
+        ],
+        "honest": "A restaurant I imagined, to show what a warm, booking-first site can do. It isn't live yet.",
         "links": []
       }
     },
@@ -224,67 +218,73 @@
       }
     },
     {
-      "id": "olive-ember",
+      "id": "dermae",
       "order": 4,
       "hidden": false,
-      "name": "Olive & Ember",
+      "name": "DERMAÉ",
       "tag": {
         "trail": "Concept",
         "work": "Concept"
       },
       "kind": {
-        "work": "Mediterranean restaurant",
-        "case": "Mediterranean restaurant",
-        "camp": "Mediterranean restaurant"
+        "work": "Dermatology clinic",
+        "case": "Dermatology clinic",
+        "camp": "Derma clinic"
       },
-      "hook": "A warm, editorial restaurant site with a menu to linger over and a table request form.",
-      "pitch": "A restaurant that needed visitors to feel the warmth of the room and ask for a table: editorial type, warm food photography, and \"Reserve a Table\" waiting in the header and the first screen.",
-      "filters": "websites",
+      "hook": "A premium clinic that feels luxurious and trustworthy, so people feel safe booking.",
+      "pitch": "A premium clinic that needed to feel luxurious and trustworthy, so people feel safe booking: a soft palette and a scroll film that moves like a luxury advert.",
+      "filters": "websites experiences",
       "featured": {
         "home": true,
         "trails": true,
-        "filmCamp": null
+        "filmCamp": "lake"
       },
-      "campA11y": "a Mediterranean restaurant concept",
-      "live": null,
+      "campA11y": "a derma clinic concept",
+      "live": "https://workwithpratul-collab.github.io/Dermae/",
       "lighthouse": null,
       "media": {
-        "frame": "olive-ember",
-        "thumb": "olive-ember",
-        "camp": "recordings/hd/olive-ember.mp4",
-        "trailLaptop": "trails/olive-ember-laptop",
-        "phone": "phone/olive-ember"
+        "frame": "dermae",
+        "thumb": "dermae",
+        "camp": "recordings/hd/dermae.mp4",
+        "trailLaptop": "trails/dermae-laptop",
+        "phone": "phone/dermae"
       },
       "testimonial": null,
       "caseStudy": {
-        "heading": "OLIVE & EMBER",
-        "people": "Choosing where to have dinner is often a family decision made on a phone, half an hour before leaving. Will it feel special? Is there something for everyone? Can we get a table tonight?",
-        "goal": "Let the warmth of the room come through the screen, and turn that feeling into a booking.",
-        "builtHtml": "<p class=\"beat__text\">A warm, editorial site in ivory, olive and terracotta: big serif headlines, the food and the room in large photographs, a menu to linger over, a gallery, and a reservation form that checks itself as you type. \"Reserve a Table\" is waiting in the header and on the first screen.</p>",
+        "heading": "DERMAÉ",
+        "people": "Think of someone booking their first appointment for a skin worry they've lived with for years. They're a little nervous, and they've seen too many clinics promise miracles. Before anything else, they want to feel safe.",
+        "goal": "Feel like walking into a calm, careful clinic, and make asking for a consultation feel easy, not like a sales pitch.",
+        "builtHtml": "<p class=\"beat__text\">A short film you drive with your scroll: a drop of serum on skin, then a slow drift into a quiet treatment room, past the treatments, the doctor and the care journey. When it ends, the page turns plain and practical: treatments you can filter by what's bothering you, answers to 25 common questions, and booking in three short steps.</p>",
         "recordings": [
           {
-            "file": "recordings/cases/olive-ember",
-            "bar": "Olive & Ember · not live yet",
-            "label": "Screen recording of the Olive and Ember site: the hero, the story of the restaurant, the menu, the reservation form and the gallery.",
-            "caption": "From the first screen to the menu, the reservations and the gallery."
+            "file": "recordings/cases/dermae",
+            "bar": "workwithpratul-collab.github.io/Dermae",
+            "label": "Screen recording: scrolling through the DERMAÉ film, from the drop of serum into the treatment room and on to the treatments.",
+            "caption": "The opening film, recorded in a real browser."
           }
         ],
         "decisions": [
           {
-            "title": "Let the food set the mood.",
-            "text": "Large, warm photographs and an editorial layout make it feel like a magazine about the place, not a list of dishes."
+            "title": "Honest words, by rule.",
+            "text": "Health websites slide easily into promises. Every treatment says what it's designed to do, never \"guaranteed\" or \"permanent\", and every sample review, figure and before-and-after is labelled as a sample."
           },
           {
-            "title": "Keep the table one tap away.",
-            "text": "\"Reserve a Table\" sits in the header and on the first screen, so the moment someone feels hungry, the next step is right there."
+            "title": "A film you never have to sit through.",
+            "text": "One button on the first screen glides past the film to the treatments, and every section ends with a clear next step. Someone who already knows what they want shouldn't have to wait."
           },
           {
-            "title": "Restraint over decoration.",
-            "text": "Few colours, lots of space and gentle motion. A good restaurant doesn't shout, and neither does its website."
+            "title": "Start from the worry, not the medical term.",
+            "text": "Visitors pick what's bothering them and the matching treatments open. \"Book for this concern\" carries that choice straight into the booking form."
           }
         ],
-        "honest": "A restaurant I imagined, to show what a warm, booking-first site can do. It isn't live yet.",
-        "links": []
+        "honest": "DERMAÉ isn't a real clinic. I made it to show clinics what their website could be, so there are no patients or results to report.",
+        "links": [
+          {
+            "href": "https://workwithpratul-collab.github.io/Dermae/",
+            "label": "Visit the live site",
+            "srText": " (DERMAÉ, opens in a new tab)"
+          }
+        ]
       }
     }
   ]

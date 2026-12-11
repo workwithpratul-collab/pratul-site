@@ -200,6 +200,7 @@
 #olive-ember .beat--wide:has(+ .beat .decisions) { padding-bottom: 30px; }
 #olive-ember .beat--wide + .beat:has(.decisions) { padding-top: 30px; }
 
-/* Olive & Ember only: less space between its "Concept" line and "What ties them together" */
-#olive-ember { padding-bottom: 0; }
-#olive-ember .chapter__end { padding-bottom: 60px; }
+/* The last chapter: less space between its honest line and "What ties them together" (this was set for
+   Olive & Ember when it was the last chapter; it now follows whichever chapter comes last) */
+.cases .chapter:has(+ .cases-close) { padding-bottom: 0; }
+.cases .chapter:has(+ .cases-close) .chapter__end { padding-bottom: 60px; }
