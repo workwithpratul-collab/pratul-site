@@ -18,7 +18,7 @@ export function initCaseVisit() {
     a.className = 'btn btn--primary ph-visit';
     a.href = href;
     a.target = '_blank';
-    a.rel = 'noopener';
+    a.rel = 'noopener noreferrer';   // (the other site gets no hold on this page, and no referrer)
     a.innerHTML = `Visit site<span class="visually-hidden"> (${name}, opens in a new tab)</span><svg class="i" aria-hidden="true"><use href="#i-ne"/></svg>`;
     end.appendChild(a);
     // the chapter's own line button to the same address steps aside (phones only)

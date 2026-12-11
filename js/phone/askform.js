@@ -305,7 +305,7 @@ export function initAskForm() {
   start.className = 'ph-yes-wrap';
   start.innerHTML = `
     <button type="button" class="btn btn--primary ph-yes" aria-expanded="false" aria-controls="contact-form">Yes, let's talk<svg class="i" aria-hidden="true"><use href="#i-right"/></svg></button>
-    <p class="ph-yes__meta">Takes about a minute <span aria-hidden="true">·</span> <a href="${WHATSAPP_HREF}" target="_blank" rel="noopener">or message me on WhatsApp</a></p>`;
+    <p class="ph-yes__meta">Takes about a minute <span aria-hidden="true">·</span> <a href="${WHATSAPP_HREF}" target="_blank" rel="noopener noreferrer">or message me on WhatsApp</a></p>`;
   form.before(start);
   const yes = start.querySelector('.ph-yes');
   // (the same link as the thumb bar's WhatsApp, and the same behaviour while the number isn't set)

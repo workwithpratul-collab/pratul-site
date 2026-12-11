@@ -163,7 +163,7 @@ function lighthouseRow(l) {
 }
 function endLinks(p) {
   const links = p.caseStudy.links || [];
-  const a = (l) => `<a class="btn btn--line" href="${attr(l.href)}" target="_blank" rel="noopener">${esc(l.label)}<span class="visually-hidden">${esc(l.srText || ' (opens in a new tab)')}</span><svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>`;
+  const a = (l) => `<a class="btn btn--line" href="${attr(l.href)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}<span class="visually-hidden">${esc(l.srText || ' (opens in a new tab)')}</span><svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>`;
   if (!links.length) return '';
   if (links.length === 1) return `\n  ${a(links[0])}`;
   return `\n  <div class="chapter__links">\n${links.map((l) => `    ${a(l)}`).join('\n')}\n  </div>`;

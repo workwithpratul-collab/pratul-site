@@ -79,7 +79,7 @@ function initThumbBar({ home, contactHref }) {
   const wa = WHATSAPP_HREF;
   bar.innerHTML = `
     <a class="btn btn--primary ph-thumb__book" href="${contactHref}">Book a call<svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>
-    <a class="btn ph-thumb__chat" href="${wa}" rel="noopener" target="_blank">
+    <a class="btn ph-thumb__chat" href="${wa}" rel="noopener noreferrer" target="_blank">
       <svg class="ph-thumb__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18.5V7.5a2.5 2.5 0 0 1 2.5-2.5h9A2.5 2.5 0 0 1 19 7.5v6a2.5 2.5 0 0 1-2.5 2.5H9z"/><path d="M9 10h6M9 13h4"/></svg>WhatsApp</a>`;
   document.body.appendChild(bar);
 
