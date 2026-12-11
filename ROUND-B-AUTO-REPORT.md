@@ -1,8 +1,8 @@
 # Round B-AUTO: report
 
-Written 11 December 2026. Every item is done and committed, one commit per item. **Not pushed yet,
-and three checks are still to run** (see "Not finished" at the end): the computer ran low on memory and
-the system stopped the local test servers and the screenshot run partway through.
+Written 11 December 2026. **Finished and pushed.** Every item is done and committed, one commit per item.
+The three checks that low memory had interrupted (screenshots, the full check, Lighthouse) were run in a
+second session the same day, and all passed: see "Finishing" at the end.
 
 | Item | Commit | In one line |
 |---|---|---|
@@ -256,25 +256,61 @@ the form's address and every link in `index.html`, and the phone's WhatsApp butt
     about 2.3–2.9:1 at their worst points over the snow and sunset.
   - A darker shade behind the footer columns would fix both; that's a visible design change.
 - Read privacy.html once, and fill in content/contact.json when you have the details.
-- Update the CDN line in CLAUDE.md (now js/vendor/).
+- ~~Update the CDN line in CLAUDE.md~~ Done in the extras (see EXTRAS-REPORT.md).
 - At launch:
   - `node tools/set-site-url.mjs https://pratul.dev/`;
-  - un-comment `_redirects`;
+  - the www redirect: **not** by un-commenting `_redirects` (Cloudflare Pages can't redirect one domain to
+    another from that file). Use a Redirect Rule instead: LAUNCH-GUIDE.md, part B4;
   - in Cloudflare, build command `node tools/build-dist.mjs`, output `dist`;
   - switch on Web Analytics (already allowed in the CSP).
 
-## Not finished: stopped by low memory
-The system stopped every background program (the local servers and the screenshot run) because the
-computer was critically low on memory. I didn't restart them, so these are still to do:
-1. **After screenshots:** only 5 of about 60 were taken into references/round-b/after. The full set
-   (1440x900, 1920x1080, 390x844; home, case study, 404, privacy) still has to be taken and compared with
-   references/round-b/before. The intended differences are the footer's Privacy link and halo, and the
-   form's privacy line.
-2. **The full check of the final state** at all 7 sizes with the headers applied. It was run and passed
-   before G1; after G1 only a quick pass ran.
-3. **Lighthouse** (mobile and desktop) on home, case study and privacy, against the Round A baseline:
-   home 93/100/100/100 mobile and 84/97/100/100 desktop; case study 95/100/100/100 and 100/100/100/100.
-4. **Push.** I held it back: pushing to main updates the live GitHub Pages site, and the brief says to
-   fix any unintended difference first.
+## Finishing (second session, 11 December 2026)
+Everything below was run against the **dist/ build**, served locally the way Cloudflare Pages serves it
+(the `_headers` file applied, so the CSP is live). One browser at a time, each closed after its step; the
+test servers were stopped at the end.
 
-To resume: free some memory, then ask me to continue Round B. I'll run 1–3 and push.
+### 1. After screenshots: done
+- The full set is in `references/round-b/after` (desktop 1440x900 and 1920x1080, phone 390x844: home, case
+  study, 404, and now the privacy page too), compared pixel by pixel with `references/round-b/before`.
+- **Only the allowed differences:**
+  - the footer's Privacy link and halo (home, case study and 404 footers);
+  - the form's privacy line. The contact card grew by one line and keeps its bottom edge in place, so at
+    1440x900 the headline and card sit 37 px higher. That's the layout making room for the line, nothing else;
+  - the new privacy page (`*-privacy-full.png`).
+  - The phone case study page is 46 px taller: exactly the footer's new Privacy link (measured). Every pixel
+    above it is identical.
+- The other small differences (0.03 to 1.2%) are things that move by themselves: stars and grass in the film,
+  the camp screens' recordings, the turning tool cards. Nothing needed fixing.
+- 0 console errors and 0 failed requests during the shoot.
+
+### 2. Full check of the final state: passed
+All 7 sizes (1366x768, 1440x900, 1920x1080, 360x780, 390x844, 412x915, 430x932):
+- **0 CSP violations, 0 failed requests, 0 requests to other websites.** The only console lines are the 404
+  page's own intended "404 Not Found" (one per size, for an address that doesn't exist).
+- **Film:** all three camps play their recordings (Olive & Ember, the plant nursery, BODYFID), one label per
+  camp; the film runs to the summit; the form opens with its privacy line.
+- **Case study:** all 5 chapters, every recording ready; the 4 old addresses forward to their chapters.
+- **Phones:** all 5 Trails play through and the viewer closes by itself; the form's steps reach the summary
+  with the privacy line; the menu opens on the privacy page; Visit buttons on the 4 live projects.
+- Privacy and 404 pages open at every size.
+
+### 3. Lighthouse: no drops beyond run-to-run noise, several gains
+Same settings as Round A (Lighthouse's desktop preset at 1350x940, and its default mobile preset), on dist/
+with gzip like Cloudflare. Home ran 5 times per form factor (it swings), the other pages 3 times: medians.
+
+| Page | Round A (after) | Round B |
+|---|---|---|
+| Home, mobile | 93 / 100 / 100 / 100 | **96** / 100 / 100 / 100 (all 5 runs 96) |
+| Home, desktop | 84 / 97 / 100 / 100 | 81 / **100** / 100 / 100 (runs: 71, 83, 81, 85, 72) |
+| Case study, mobile | 95 / 100 / 100 / 100 | **100** / 100 / 100 / 100 |
+| Case study, desktop | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| Privacy, mobile | (new page) | 100 / 100 / 100 / 100 |
+| Privacy, desktop | (new page) | 100 / 100 / 100 / 100 |
+
+(Performance / Accessibility / Best Practices / SEO.) Home on desktop moves between about 71 and 85 from one
+run to the next. It depends on when the film's build lands and whether the loading screen's painting counts
+as the largest paint. Round A's 84 was a single run inside that range. The speed work on it is in
+EXTRAS-REPORT.md.
+
+### 4. Pushed
+Pushed to origin/main once the checks above had passed. This also updates the GitHub Pages copy.
