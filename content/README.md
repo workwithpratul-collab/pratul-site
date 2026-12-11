@@ -1,0 +1,54 @@
+# Content
+
+- `site-copy.md`: the site's words (headlines, story, services).
+- `projects.json`: **the one list of projects for the whole site.** The desktop Work section, the phone
+  Trails, the case study page and the film's three camps are all made from it.
+
+## How the projects list works
+
+Each project in `projects.json` has:
+
+| Field | What it's for |
+|---|---|
+| `id` | Its short name in addresses: the case study chapter is `case-studies/#id`. |
+| `order` | Where it comes, everywhere (1 first). |
+| `hidden` | `true` keeps it off the site completely (it waits in the list until it's ready). |
+| `name` | Its name, as shown everywhere. |
+| `tag.trail` | Its honest label in the film camps and the phone Trails (e.g. "Client project"). |
+| `tag.work` | Its honest label in the Work section and on the case study page. |
+| `kind.work` / `kind.case` / `kind.camp` | The short line before the label (e.g. "Gym"). Empty = no line. |
+| `hook` | One line about it (the phone Work cards and the Trails). `trailHook` overrides it for the Trails. |
+| `pitch` | The longer line beside it in the desktop Work section. |
+| `filters` | Which phone Work filter chips show it: `websites`, `stores`, `experiences`. |
+| `featured.home` / `featured.trails` | Shown in the Work section / in the phone Trails. |
+| `featured.filmCamp` | `lake`, `hut` or `sign`: the film camp that plays it (or `null`). Each camp needs exactly one project. |
+| `campA11y` | What screen readers hear after its name at a film camp, e.g. "a client project". |
+| `live` | Its live address, or `null` if it isn't live (then no "Visit site" button anywhere). |
+| `lighthouse` | Real Lighthouse scores, or `null`. Never put in example numbers. |
+| `media` | Its pictures and recordings (see below). |
+| `testimonial` | A real client's words, or `null`. Never invent one. |
+| `caseStudy` | The chapter on the case study page: the people, what the site had to do, what I built, recordings, three key decisions, the honest line and its links. |
+
+## How to add a project
+
+1. **Add one entry** to `content/projects.json` (copy an existing one and change it). Give it the next
+   `order`, and set `"hidden": false` when it's ready to show.
+2. **Add its files** (same sizes and formats as the others, so they look and load the same):
+   - `assets/work/frames/ID-720.webp` and `ID-1200.webp`: its first screen at 1440 x 900, scaled to 720 x 450 and 1200 x 750.
+   - `assets/mobile/trail-ID.webp`: a 160 x 160 square for its Trails bubble.
+   - `recordings/cases/ID.mp4`, `ID.webm`, `ID-poster.webp`: the case study recording (1280 x 800, about 14 s).
+   - `recordings/trails/ID-laptop.mp4`, `.webm`, `-poster.webp`: the same recording at 960 x 600, for phones.
+   - `recordings/phone/ID.mp4`, `.webm`, `-poster.webp`: a phone recording at 390 x 844, about 13 s.
+     (Not phone-friendly? Leave `media.phone` as `null`: its Trail shows the laptop with "Best viewed on a laptop".)
+   - Only if it plays at a film camp: `recordings/hd/ID.mp4` (1600 x 770, about 27 s).
+   Write the file names (without the endings) into its `media` fields, as the other projects do.
+3. **Run one command** from the project folder:
+
+   ```
+   node tools/build-projects.mjs
+   ```
+
+   It rewrites the project parts of `index.html`, `case-studies/index.html` and `js/world/journey.js`
+   (only between their `projects:` marker comments) and tells you if any file is missing.
+
+To show a hidden project later (like the Shopify store): set `"hidden": false`, add its files, run the command.

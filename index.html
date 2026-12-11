@@ -295,27 +295,29 @@
 
         <!-- The project landmarks: a link laid over each screen (positioned by js/ui/camp-ui.js), its
              name, and "View project", which appears on hover or keyboard focus. -->
+        <!-- projects:camps (made by tools/build-projects.mjs from content/projects.json: don't edit by hand) -->
         <div class="camp-ui" data-camp="dermae">
-          <a class="camp-ui__hit" href="case-studies/dermae.html" hidden><span class="visually-hidden">DERMAÉ, a derma clinic concept: view project</span></a>
+          <a class="camp-ui__hit" href="case-studies/#dermae" hidden><span class="visually-hidden">DERMAÉ, a derma clinic concept: view project</span></a>
           <div class="camp-ui__caption" aria-hidden="true">
             <p class="project-label"><span class="project-label__name">DERMAÉ</span><span class="project-label__type">Derma clinic <span class="honest">Concept</span></span></p>
             <span class="camp-ui__cta">View project<svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></span>
           </div>
         </div>
         <div class="camp-ui" data-camp="kings-garden">
-          <a class="camp-ui__hit" href="case-studies/kings-garden.html" hidden><span class="visually-hidden">Plant nursery, a client project: view project</span></a>
+          <a class="camp-ui__hit" href="case-studies/#plant-nursery" hidden><span class="visually-hidden">Plant nursery, a client project: view project</span></a>
           <div class="camp-ui__caption" aria-hidden="true">
             <p class="project-label"><span class="project-label__name">Plant nursery</span><span class="project-label__type"><span class="honest">Client project</span></span></p>
             <span class="camp-ui__cta">View project<svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></span>
           </div>
         </div>
         <div class="camp-ui" data-camp="trinetra">
-          <a class="camp-ui__hit" href="case-studies/trinetra.html" hidden><span class="visually-hidden">Advertising &amp; branding agency, a concept: view project</span></a>
+          <a class="camp-ui__hit" href="case-studies/#agency" hidden><span class="visually-hidden">Advertising &amp; branding agency, a concept: view project</span></a>
           <div class="camp-ui__caption" aria-hidden="true">
             <p class="project-label"><span class="project-label__name">Advertising &amp; branding agency</span><span class="project-label__type"><span class="honest">Concept</span></span></p>
             <span class="camp-ui__cta">View project<svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></span>
           </div>
         </div>
+        <!-- /projects:camps -->
 
         <!-- The gear check: a round target over each item on the mat (positioned by js/ui/gear-ui.js). Not links:
              pointing at one (or Tab to it) shows its label; clicking does nothing, so the film carries on. -->
@@ -646,6 +648,7 @@
           <button class="wchip" type="button" data-filter="experiences" aria-pressed="false">Experiences</button>
         </div>
         <ul class="wcards__list" role="list">
+          <!-- projects:work-cards (made by tools/build-projects.mjs from content/projects.json: don't edit by hand) -->
           <li class="wcard" data-tags="websites experiences">
             <a class="wcard__link" href="case-studies/#dermae">
               <span class="wcard__media"><img src="assets/work/frames/dermae-720.webp" width="720" height="450" loading="lazy" decoding="async" alt=""><span class="wcard__go" aria-hidden="true"><svg class="i"><use href="#i-ne"/></svg></span></span>
@@ -686,12 +689,14 @@
               </span>
             </a>
           </li>
+          <!-- /projects:work-cards -->
         </ul>
       </div>
       <div class="ridge f-only" data-ridge>
         <!-- Where the 3D ridge is drawn (the shared canvas draws into this box). -->
         <div class="ridge__stage" aria-hidden="true"></div>
         <div class="ridge__track" data-track tabindex="0" role="region" aria-roledescription="carousel" aria-label="Projects. Use the arrow keys or the buttons to move between them.">
+          <!-- projects:work-slides (made by tools/build-projects.mjs from content/projects.json: don't edit by hand) -->
           <article class="slide" data-slug="dermae" aria-label="Project 1 of 4: DERMAÉ">
             <a class="frame" href="case-studies/#dermae" tabindex="-1" aria-hidden="true">
               <span class="frame__bar"><i></i><i></i><i></i></span>
@@ -716,7 +721,7 @@
               <a class="btn-link" href="case-studies/#plant-nursery">View case study<span class="visually-hidden">: Plant nursery</span><svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>
             </div>
           </article>
-          <article class="slide" data-slug="trinetra" aria-label="Project 3 of 4: Advertising and branding agency">
+          <article class="slide" data-slug="trinetra" aria-label="Project 3 of 4: Advertising &amp; branding agency">
             <a class="frame" href="case-studies/#agency" tabindex="-1" aria-hidden="true">
               <span class="frame__bar"><i></i><i></i><i></i></span>
               <img class="frame__shot" src="assets/work/frames/trinetra-720.webp" srcset="assets/work/frames/trinetra-720.webp 720w, assets/work/frames/trinetra-1200.webp 1200w" sizes="(min-width: 900px) 640px, 84vw" width="1200" height="750" loading="lazy" decoding="async" alt="">
@@ -740,10 +745,13 @@
               <a class="btn-link" href="case-studies/#olive-ember">View case study<span class="visually-hidden">: Olive &amp; Ember</span><svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>
             </div>
           </article>
+          <!-- /projects:work-slides -->
         </div>
         <div class="ridge__controls">
           <button class="round-btn" type="button" data-prev aria-label="Previous project"><svg class="i" aria-hidden="true"><use href="#i-left"/></svg></button>
+          <!-- projects:work-count (made by tools/build-projects.mjs from content/projects.json: don't edit by hand) -->
           <p class="ridge__count measure" aria-live="polite"><span data-current>01</span> / 04</p>
+          <!-- /projects:work-count -->
           <button class="round-btn" type="button" data-next aria-label="Next project"><svg class="i" aria-hidden="true"><use href="#i-right"/></svg></button>
         </div>
       </div>
@@ -1136,6 +1144,11 @@
       <source src="recordings/showreel.mp4" type="video/mp4">
     </video>
   </dialog>
+
+  <!-- The projects, as data for the phone Trails (js/phone/trails.js). -->
+  <!-- projects:data (made by tools/build-projects.mjs from content/projects.json: don't edit by hand) -->
+  <script type="application/json" id="projects-data">{"trails":[{"id":"dermae","name":"DERMAÉ","tag":"Concept","hook":"A premium clinic that feels luxurious and trustworthy, so people feel safe booking.","thumb":"dermae","laptop":"trails/dermae-laptop","phone":"phone/dermae","quote":null},{"id":"plant-nursery","name":"Plant nursery","tag":"Client project","hook":"An online nursery with a cinematic film and 360° plants you can turn.","thumb":"plant-nursery","laptop":"trails/plant-nursery-laptop","phone":null,"quote":{"text":"Fantastic! Absolutely fantastic… I was stunned the moment I saw my website it was pure art 🤌🏽","by":"— Akash, owner of a plant nursery"}},{"id":"agency","name":"Advertising & branding agency","tag":"Pitch demo","hook":"The full agency site, bold with a touch of luxury.","thumb":"agency-site","laptop":"trails/agency-site-laptop","phone":"phone/agency-site","quote":null},{"id":"olive-ember","name":"Olive & Ember","tag":"Concept","hook":"A warm, editorial restaurant site with a menu to linger over and a table request form.","thumb":"olive-ember","laptop":"trails/olive-ember-laptop","phone":"phone/olive-ember","quote":null}]}</script>
+  <!-- /projects:data -->
 
   <script type="module" src="js/main.js"></script>
 </body>

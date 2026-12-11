@@ -87,10 +87,12 @@
       <!-- The four chapters: each row jumps to its story. -->
       <nav class="cases-index" aria-label="The four projects" data-fade>
         <ol role="list">
+          <!-- projects:case-index (made by tools/build-projects.mjs from content/projects.json: don't edit by hand) -->
           <li><a href="#dermae"><span class="cases-index__num" aria-hidden="true">01</span><span class="cases-index__name">DERMAÉ</span><span class="cases-index__kind">Dermatology clinic</span><span class="honest">Concept</span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></a></li>
           <li><a href="#plant-nursery"><span class="cases-index__num" aria-hidden="true">02</span><span class="cases-index__name">Plant nursery</span><span class="cases-index__kind">Online shop</span><span class="honest">Client project</span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></a></li>
           <li><a href="#agency"><span class="cases-index__num" aria-hidden="true">03</span><span class="cases-index__name">Advertising &amp; branding agency</span><span class="cases-index__kind">Two sites</span><span class="honest">Pitch demo</span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></a></li>
           <li><a href="#olive-ember"><span class="cases-index__num" aria-hidden="true">04</span><span class="cases-index__name">Olive &amp; Ember</span><span class="cases-index__kind">Mediterranean restaurant</span><span class="honest">Concept</span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></a></li>
+          <!-- /projects:case-index -->
         </ol>
       </nav>
     </header>
@@ -99,6 +101,7 @@
          had to do, what I built (with a recording), the key decisions, and the honest label (and a live
          link where there is one). Recordings: recordings/cases/, made with a real browser at 1440 x 900. -->
 
+    <!-- projects:chapters (made by tools/build-projects.mjs from content/projects.json: don't edit by hand) -->
     <!-- ========== 01 DERMAÉ ========== -->
     <section class="chapter" id="dermae" aria-labelledby="dermae-title">
       <header class="chapter__open" data-fade>
@@ -372,6 +375,7 @@
         <p class="chapter__honest"><span class="honest">Concept</span> A restaurant I imagined, to show what a warm, booking-first site can do. It isn't live yet.</p>
       </footer>
     </section>
+    <!-- /projects:chapters -->
 
     <!-- ========== CLOSING ========== -->
     <section class="cases-close" aria-label="What ties them together">
@@ -425,6 +429,11 @@
       </nav>
     </div>
   </footer>
+
+  <!-- The projects' live links, as data for the phone "Visit site" buttons (js/phone/casevisit.js). -->
+  <!-- projects:data (made by tools/build-projects.mjs from content/projects.json: don't edit by hand) -->
+  <script type="application/json" id="projects-data">{"live":{"dermae":"https://workwithpratul-collab.github.io/Dermae/","plant-nursery":null,"agency":"https://workwithpratul-collab.github.io/Trinetra-Demo/","olive-ember":null}}</script>
+  <!-- /projects:data -->
 
   <script type="module" src="../js/cases.js"></script>
 </body>

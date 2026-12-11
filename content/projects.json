@@ -1,0 +1,291 @@
+{
+  "_about": "The one list of projects for the whole site. Edit this, then run: node tools/build-projects.mjs (see content/README.md). Text fields are plain text; fields ending in Html may hold simple HTML (<strong>, <em>).",
+  "projects": [
+    {
+      "id": "dermae",
+      "order": 1,
+      "hidden": false,
+      "name": "DERMAÉ",
+      "tag": {
+        "trail": "Concept",
+        "work": "Concept"
+      },
+      "kind": {
+        "work": "Dermatology clinic",
+        "case": "Dermatology clinic",
+        "camp": "Derma clinic"
+      },
+      "hook": "A premium clinic that feels luxurious and trustworthy, so people feel safe booking.",
+      "pitch": "A premium clinic that needed to feel luxurious and trustworthy, so people feel safe booking: a soft palette and a scroll film that moves like a luxury advert.",
+      "filters": "websites experiences",
+      "featured": {
+        "home": true,
+        "trails": true,
+        "filmCamp": "lake"
+      },
+      "campA11y": "a derma clinic concept",
+      "live": "https://workwithpratul-collab.github.io/Dermae/",
+      "lighthouse": null,
+      "media": {
+        "frame": "dermae",
+        "thumb": "dermae",
+        "camp": "recordings/hd/dermae.mp4",
+        "trailLaptop": "trails/dermae-laptop",
+        "phone": "phone/dermae"
+      },
+      "testimonial": null,
+      "caseStudy": {
+        "heading": "DERMAÉ",
+        "people": "Think of someone booking their first appointment for a skin worry they've lived with for years. They're a little nervous, and they've seen too many clinics promise miracles. Before anything else, they want to feel safe.",
+        "goal": "Feel like walking into a calm, careful clinic, and make asking for a consultation feel easy, not like a sales pitch.",
+        "builtHtml": "<p class=\"beat__text\">A short film you drive with your scroll: a drop of serum on skin, then a slow drift into a quiet treatment room, past the treatments, the doctor and the care journey. When it ends, the page turns plain and practical: treatments you can filter by what's bothering you, answers to 25 common questions, and booking in three short steps.</p>",
+        "recordings": [
+          {
+            "file": "recordings/cases/dermae",
+            "bar": "workwithpratul-collab.github.io/Dermae",
+            "label": "Screen recording: scrolling through the DERMAÉ film, from the drop of serum into the treatment room and on to the treatments.",
+            "caption": "The opening film, recorded in a real browser."
+          }
+        ],
+        "decisions": [
+          {
+            "title": "Honest words, by rule.",
+            "text": "Health websites slide easily into promises. Every treatment says what it's designed to do, never \"guaranteed\" or \"permanent\", and every sample review, figure and before-and-after is labelled as a sample."
+          },
+          {
+            "title": "A film you never have to sit through.",
+            "text": "One button on the first screen glides past the film to the treatments, and every section ends with a clear next step. Someone who already knows what they want shouldn't have to wait."
+          },
+          {
+            "title": "Start from the worry, not the medical term.",
+            "text": "Visitors pick what's bothering them and the matching treatments open. \"Book for this concern\" carries that choice straight into the booking form."
+          }
+        ],
+        "honest": "DERMAÉ isn't a real clinic. I made it to show clinics what their website could be, so there are no patients or results to report.",
+        "links": [
+          {
+            "href": "https://workwithpratul-collab.github.io/Dermae/",
+            "label": "Visit the live site",
+            "srText": " (DERMAÉ, opens in a new tab)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "plant-nursery",
+      "order": 2,
+      "hidden": false,
+      "name": "Plant nursery",
+      "tag": {
+        "trail": "Client project",
+        "work": "Client project"
+      },
+      "kind": {
+        "work": "",
+        "case": "Online shop",
+        "camp": ""
+      },
+      "hook": "An online nursery with a cinematic film and 360° plants you can turn.",
+      "pitch": "A nursery that needed buyers to trust ordering plants online: a cinematic film of how plants are grown and delivered, and 360° plants you can turn.",
+      "filters": "websites stores experiences",
+      "featured": {
+        "home": true,
+        "trails": true,
+        "filmCamp": "hut"
+      },
+      "campA11y": "a client project",
+      "live": null,
+      "lighthouse": null,
+      "media": {
+        "frame": "kings-garden",
+        "thumb": "plant-nursery",
+        "camp": "recordings/hd/kings-garden.mp4",
+        "trailLaptop": "trails/plant-nursery-laptop",
+        "phone": null
+      },
+      "testimonial": {
+        "text": "Fantastic! Absolutely fantastic… I was stunned the moment I saw my website it was pure art 🤌🏽",
+        "byCase": "Akash, owner of the nursery",
+        "byTrail": "— Akash, owner of a plant nursery"
+      },
+      "caseStudy": {
+        "heading": "PLANT NURSERY",
+        "people": "Buying a plant online takes a little faith. The buyer is picturing a box arriving with snapped stems and yellow leaves, and wondering whether the plant in the photo will look anything like the one at their door.",
+        "goal": "Show the care before the sale, so ordering a plant feels as safe as walking through the glasshouse. And then make buying easy, the way the nursery's customers already like to buy.",
+        "builtHtml": "<p class=\"beat__text\">This one shows I can build <strong>3D, interactive e-commerce</strong>, not just a pretty page:</p>\n          <ul class=\"built-list\" role=\"list\">\n            <li><strong>A cinematic film</strong> of the nursery's work, played by scrolling: the greenhouse at golden hour, a monstera misted and wrapped by hand, the delivery van, and a room filling with plants.</li>\n            <li><strong>360° plants you can turn</strong>, every plant and pot, by dragging, swiping or using the keys.</li>\n            <li><strong>Product pages</strong> with care guides, details and \"Choose a pot\" with a live total.</li>\n            <li><strong>Styling projects</strong> for homes, cafés and offices, with before and after sliders.</li>\n            <li><strong>Ordering online or on WhatsApp</strong>: a cart that goes through a checkout, or straight to the nursery as a message.</li>\n          </ul>",
+        "recordings": [
+          {
+            "file": "recordings/cases/plant-nursery",
+            "bar": "Plant nursery · not live yet",
+            "label": "Screen recording of the plant nursery site: the scroll film of the greenhouse and the plant being wrapped, the gold crest flying into the menu, a before and after slider in a styled café, and a monstera turned round in 360 degrees.",
+            "caption": "The film, the crest flying into the menu, a before and after, and a plant turned in 360°."
+          }
+        ],
+        "decisions": [
+          {
+            "title": "Show the care, not just the catalogue.",
+            "text": "The film follows a day of real work, so buyers see how their plant is looked after before it ever reaches them. The nursery's name only appears at the end, when its gold crest glides into the menu."
+          },
+          {
+            "title": "Let people turn the plant round.",
+            "text": "A photo hides the back of a plant. In 360° you can drag it round, like standing at the bench, and see exactly what you're getting."
+          },
+          {
+            "title": "Order the way people already do.",
+            "text": "Plenty of customers would rather send a message than fill in a form, so every cart can go to the nursery on WhatsApp as well as through a regular checkout."
+          }
+        ],
+        "honest": "Built for Akash's nursery. It isn't live yet, so there's no link to share. Until it launches, the prices, photos and reviews on it are placeholders.",
+        "links": []
+      }
+    },
+    {
+      "id": "agency",
+      "order": 3,
+      "hidden": false,
+      "name": "Advertising & branding agency",
+      "tag": {
+        "trail": "Pitch demo",
+        "work": "Pitch demo",
+        "camp": "Concept"
+      },
+      "kind": {
+        "work": "",
+        "case": "Two sites",
+        "camp": ""
+      },
+      "hook": "A scroll film that walks through a real job, from idea to finished hoarding.",
+      "trailHook": "The full agency site, bold with a touch of luxury.",
+      "pitch": "An agency that needed to show how a job goes from idea to finished hoarding: a scroll film that walks through a real client project, step by step.",
+      "filters": "websites experiences",
+      "featured": {
+        "home": true,
+        "trails": true,
+        "filmCamp": "sign"
+      },
+      "campA11y": "a concept",
+      "live": "https://workwithpratul-collab.github.io/Trinetra-Demo/",
+      "lighthouse": null,
+      "media": {
+        "frame": "trinetra",
+        "thumb": "agency-site",
+        "camp": "recordings/hd/trinetra.mp4",
+        "trailLaptop": "trails/agency-site-laptop",
+        "phone": "phone/agency-site"
+      },
+      "testimonial": null,
+      "caseStudy": {
+        "heading": "ADVERTISING & BRANDING AGENCY",
+        "people": "When a business hires an agency, it's handing over its name. Before signing, the owner wants to see how a job really gets done: who prints it, how it's checked, and whether it will look right on a street corner.",
+        "goal": "Show the work itself, not just talk about it, and make the first conversation easy for clients who aren't sure how to describe what they need.",
+        "builtHtml": "<p class=\"beat__text\">I pitched Trinetra Creations, a printing and branding agency in Raipur, two ways to tell their story. The first is one page with a film you drive with your scroll: a blank sheet is printed, carried out, installed and lit up as a giant hoarding over the city.</p>",
+        "recordings": [
+          {
+            "file": "recordings/cases/agency-film",
+            "bar": "workwithpratul-collab.github.io/trinetra-v2",
+            "label": "Screen recording of the agency's one-page site: scrolling drives a film of a hoarding being printed, carried out, installed and lit up over the city.",
+            "caption": "Site one: the life of a hoarding, from printer to skyline."
+          },
+          {
+            "beforeHtml": "<p class=\"beat__text\">The second is a full agency site: eight pages with case studies, services, a free consultation, a journal, and an order builder that turns \"I need a banner\" into a clear brief, step by step.</p>",
+            "file": "recordings/cases/agency-site",
+            "bar": "workwithpratul-collab.github.io/Trinetra-Demo",
+            "label": "Screen recording of the agency's multi-page site: scrolling down the home page past its services, featured work and call to action.",
+            "caption": "Site two: the full agency site, bold with a touch of luxury."
+          }
+        ],
+        "decisions": [
+          {
+            "title": "Follow one job from start to finish.",
+            "text": "Instead of a gallery of finished signs, the film follows a single hoarding from the printer to the street, so a client can see the care in every step."
+          },
+          {
+            "title": "Make the first step small.",
+            "text": "Many clients don't know the words for what they need. The free consultation and the order builder ask simple questions, then put the answers together into a brief."
+          },
+          {
+            "title": "Made for a phone held upright.",
+            "text": "The film has its own set of frames drawn for tall phone screens, so it fills the screen instead of shrinking into a letterbox."
+          }
+        ],
+        "honest": "Both sites were made to pitch the agency. The projects, clients and numbers on them are samples.",
+        "links": [
+          {
+            "href": "https://workwithpratul-collab.github.io/trinetra-v2/",
+            "label": "The hoarding film",
+            "srText": " (opens in a new tab)"
+          },
+          {
+            "href": "https://workwithpratul-collab.github.io/Trinetra-Demo/",
+            "label": "The agency site",
+            "srText": " (opens in a new tab)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "olive-ember",
+      "order": 4,
+      "hidden": false,
+      "name": "Olive & Ember",
+      "tag": {
+        "trail": "Concept",
+        "work": "Concept"
+      },
+      "kind": {
+        "work": "Mediterranean restaurant",
+        "case": "Mediterranean restaurant",
+        "camp": "Mediterranean restaurant"
+      },
+      "hook": "A warm, editorial restaurant site with a menu to linger over and a table request form.",
+      "pitch": "A restaurant that needed visitors to feel the warmth of the room and ask for a table: editorial type, warm food photography, and \"Reserve a Table\" waiting in the header and the first screen.",
+      "filters": "websites",
+      "featured": {
+        "home": true,
+        "trails": true,
+        "filmCamp": null
+      },
+      "campA11y": "a Mediterranean restaurant concept",
+      "live": null,
+      "lighthouse": null,
+      "media": {
+        "frame": "olive-ember",
+        "thumb": "olive-ember",
+        "camp": "recordings/hd/olive-ember.mp4",
+        "trailLaptop": "trails/olive-ember-laptop",
+        "phone": "phone/olive-ember"
+      },
+      "testimonial": null,
+      "caseStudy": {
+        "heading": "OLIVE & EMBER",
+        "people": "Choosing where to have dinner is often a family decision made on a phone, half an hour before leaving. Will it feel special? Is there something for everyone? Can we get a table tonight?",
+        "goal": "Let the warmth of the room come through the screen, and turn that feeling into a booking.",
+        "builtHtml": "<p class=\"beat__text\">A warm, editorial site in ivory, olive and terracotta: big serif headlines, the food and the room in large photographs, a menu to linger over, a gallery, and a reservation form that checks itself as you type. \"Reserve a Table\" is waiting in the header and on the first screen.</p>",
+        "recordings": [
+          {
+            "file": "recordings/cases/olive-ember",
+            "bar": "Olive & Ember · not live yet",
+            "label": "Screen recording of the Olive and Ember site: the hero, the story of the restaurant, the menu, the reservation form and the gallery.",
+            "caption": "From the first screen to the menu, the reservations and the gallery."
+          }
+        ],
+        "decisions": [
+          {
+            "title": "Let the food set the mood.",
+            "text": "Large, warm photographs and an editorial layout make it feel like a magazine about the place, not a list of dishes."
+          },
+          {
+            "title": "Keep the table one tap away.",
+            "text": "\"Reserve a Table\" sits in the header and on the first screen, so the moment someone feels hungry, the next step is right there."
+          },
+          {
+            "title": "Restraint over decoration.",
+            "text": "Few colours, lots of space and gentle motion. A good restaurant doesn't shout, and neither does its website."
+          }
+        ],
+        "honest": "A restaurant I imagined, to show what a warm, booking-first site can do. It isn't live yet.",
+        "links": []
+      }
+    }
+  ]
+}

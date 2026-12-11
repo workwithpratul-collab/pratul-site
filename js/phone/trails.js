@@ -1,6 +1,6 @@
 // trails.js (phones only): the Work section as "Trails".
 //
-// A row of four round bubbles (each a small picture of the project inside a thin ring, amber fading
+// A row of round bubbles, one per project (each a small picture of the project inside a thin ring, amber fading
 // into lavender). Tapping one opens the Trail viewer, full screen: the project playing on a laptop and,
 // where the site is made for phones, on a phone too, with one short line about it and its case study.
 // Trails play one after another, like walking from camp to camp.
@@ -14,7 +14,7 @@
 // buffers the line simply waits; the next Trail comes when the leading video has played to its end.
 //
 // Starting at once: every Trail has its own pair of players, made once and kept (never re-loaded). When
-// Work comes near, all four posters (each video's first frame) load, and the first Trail's videos start
+// Work comes near, all the posters (each video's first frame) load, and the first Trail's videos start
 // to download; while a Trail plays, the next and the previous ones download in the background. Tapping
 // across then only moves an already-loaded player onto the screen. (Data saver: the posters only, and the
 // videos wait for a tap.) The files are light versions made for phones: recordings/trails/ (the laptop)
@@ -24,8 +24,8 @@
 // the phone in front of its lower right corner), so the whole
 // website frame always shows (never cropped) and nothing is cut off at the screen's edges.
 //
-// The words come from the page itself (the Work cards and the case studies), so nothing new is
-// invented here. A Trail that has been watched gets a soft grey ring (remembered on this phone).
+// The words come from the site's one list of projects (content/projects.json, written into the page as
+// data), so nothing new is invented here. A Trail that has been watched gets a soft grey ring (remembered on this phone).
 
 import { reduceMotion, slowData, buzz, store, loadLaterCss, afterFirstView } from './env.js';
 
@@ -381,42 +381,27 @@ export function initTrails({ root = '' } = {}) {
   }
 }
 
-// ---------- The four Trails, from the page's own words ----------
-// Order: DERMAÉ, Olive & Ember, the agency, the plant nursery. The name, tag and hook line come from
-// the Work cards (index.html .wcard); the agency's hook is its site's caption on the case study page,
-// because its Trail shows that site (not the hoarding film the Work card describes).
+// ---------- The Trails, from the site's one list of projects ----------
+// content/projects.json is the list; tools/build-projects.mjs writes the part the Trails need into the page
+// as a small JSON block (#projects-data): the order, each project's name, its Trails tag, its hook line,
+// its pictures and recordings, and the client's words where there are some. A project with no phone
+// recording shows its laptop alone, with "Best viewed on a laptop".
 function readTrails(root) {
   const rec = (name) => ({ webm: `${root}recordings/${name}.webm`, mp4: `${root}recordings/${name}.mp4`, poster: `${root}recordings/${name}-poster.webp` });
-  // (the laptop recordings, in light versions made for a phone's screen: 960 x 600, the same length and look
-  //  as recordings/cases/, which the desktop case study page keeps using)
-  const lap = (name) => rec(`trails/${name}-laptop`);
-  const card = (slug) => document.querySelector(`.wcard__link[href$="#${slug}"]`)?.closest('.wcard');
-  const text = (el, s) => el?.querySelector(s)?.textContent.trim() || '';
-  const quoteEl = document.querySelector('[data-quote] p');
-  const list = [
-    { id: 'dermae', slug: 'dermae', thumb: 'dermae', phone: rec('phone/dermae'), laptop: lap('dermae') },
-    { id: 'olive-ember', slug: 'olive-ember', thumb: 'olive-ember', phone: rec('phone/olive-ember'), laptop: lap('olive-ember') },
-    { id: 'agency', slug: 'agency', thumb: 'agency-site', phone: rec('phone/agency-site'), laptop: lap('agency-site'),
-      hook: 'The full agency site, bold with a touch of luxury.' },
-    { id: 'plant-nursery', slug: 'plant-nursery', thumb: 'plant-nursery', laptop: lap('plant-nursery'),
-      quote: { text: quoteEl?.textContent.trim() || 'Fantastic! Absolutely fantastic… I was stunned the moment I saw my website it was pure art 🤌🏽', by: '— Akash, owner of a plant nursery' } },
-  ];
-  return list.map((t) => {
-    const c = card(t.slug);
-    if (!c) return null;
-    return {
-      ...t,
-      name: text(c, '.wcard__name'),
-      tag: text(c, '.wcard__kind .honest'),
-      hook: t.hook || text(c, '.wcard__text'),
-      caseHref: `${root}case-studies/#${t.slug}`,
-      // (a small square picture for the bubble and the viewer's top: assets/mobile/trail-*.webp)
-      thumb: `${root}assets/mobile/trail-${t.thumb}.webp`,
-    };
-  }).filter(Boolean);
+  let list = [];
+  try { list = JSON.parse(document.getElementById('projects-data')?.textContent || '{}').trails || []; } catch { list = []; }
+  return list.filter((t) => t.laptop).map((t) => ({
+    ...t,
+    // (the laptop recordings, in light versions made for a phone's screen: 960 x 600, the same length and
+    //  look as recordings/cases/, which the desktop case study page keeps using)
+    laptop: rec(t.laptop),
+    phone: t.phone ? rec(t.phone) : null,
+    caseHref: `${root}case-studies/#${t.id}`,
+    // (a small square picture for the bubble and the viewer's top: assets/mobile/trail-*.webp)
+    thumb: `${root}assets/mobile/trail-${t.thumb}.webp`,
+  }));
 }
 
-// The ring: a simple circle, amber fading into lavender.
 function ringSvg(i) {
   const id = `ph-ring-${i}`;
   return `<svg class="ph-bubble__svg" viewBox="0 0 100 100" aria-hidden="true">

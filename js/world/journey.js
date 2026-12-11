@@ -10,6 +10,16 @@
 // =====================================================================
 // 1. PLACES
 // =====================================================================
+// The recording on each camp's screen (1600 x 770, about 27 s, looping). Which project plays where is set in
+// content/projects.json (featured.filmCamp); tools/build-projects.mjs writes this list. Don't edit it by hand.
+const CAMP_VIDEOS = {
+// projects:camp-videos (made by tools/build-projects.mjs from content/projects.json)
+  'dermae': 'recordings/hd/dermae.mp4',   // the lake: DERMAÉ
+  'kings-garden': 'recordings/hd/kings-garden.mp4',   // the hut: Plant nursery
+  'trinetra': 'recordings/hd/trinetra.mp4',   // the sign: Advertising & branding agency
+// /projects:camp-videos
+};
+
 // The three project landmarks along the trail. Each plays its project's video on a surface of
 // its own: a lake's still water, a stone hut's glowing window, a trail signboard. For each:
 //   kind     'lake', 'hut' or 'sign' (built by landmarks.js)
@@ -38,7 +48,7 @@ export const CAMPS = [
     viewHeight: 7.5,           // (for the lake: above the water)
     look: [4.59, -147.61],
     lookHeight: 0.33,
-    video: 'recordings/hd/dermae.mp4',
+    video: CAMP_VIDEOS['dermae'],
     label: 'label-dermae',
   },
   {
@@ -53,7 +63,7 @@ export const CAMPS = [
     look: [36.56, -178.82],
     lookHeight: 1.11,
     blendIn: 0.022,   // the trail passes right by this camera spot: take over only at the very end
-    video: 'recordings/hd/kings-garden.mp4',
+    video: CAMP_VIDEOS['kings-garden'],
     label: 'label-kings-garden',
   },
   {
@@ -67,7 +77,7 @@ export const CAMPS = [
     viewHeight: 3.6,
     look: [102.72, -162.69],
     lookHeight: 1.3,
-    video: 'recordings/hd/trinetra.mp4',
+    video: CAMP_VIDEOS['trinetra'],
     label: 'label-trinetra',
   },
 ];
