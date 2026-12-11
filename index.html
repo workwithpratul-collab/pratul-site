@@ -171,9 +171,14 @@
       overflow: hidden;
       -webkit-mask-image: linear-gradient(#000 calc(100% - var(--h) * var(--edge)), transparent);
       mask-image: linear-gradient(#000 calc(100% - var(--h) * var(--edge)), transparent);
-      transform: translate3d(0, calc((var(--e) - 1) * var(--h)), 0);
+      /* (The extra 1px, shrinking to 0 by 100%: at 0% the window's last, fully see-through row of mask
+         already overlaps the top of the screen, so the snowy painting is painted as soon as its picture
+         arrives. Without it, Chrome could first see the painting partway through its slide, count it as
+         a "new" largest paint about 2 s in, and Lighthouse's LCP swung to 2.2 s. The painting inside
+         moves back by the same amount, so it stays exactly where it was: nothing on screen changes.) */
+      transform: translate3d(0, calc((var(--e) - 1) * var(--h) + (1 - var(--p)) * 1px), 0);
     }
-    .loader__reveal > .loader__snow { transform: translate3d(0, calc((1 - var(--e)) * var(--h)), 0); }
+    .loader__reveal > .loader__snow { transform: translate3d(0, calc((1 - var(--e)) * var(--h) - (1 - var(--p)) * 1px), 0); }
     .loader__reveal, .loader__reveal > .loader__snow, .loader__bar > span { transition: transform 1.2s var(--ease-out); will-change: transform; }
     /* Falling snow: three layers of tiny dots that loop downwards; the nearer layers fade in as
        the film loads, so the snowfall thickens. */
