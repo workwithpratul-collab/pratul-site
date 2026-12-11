@@ -61,7 +61,7 @@
       // (site.js → GSAP → gsap-core, film.js → three → three.core, and the trekker's two files only
       // once the world was half built). The code at normal priority (it is small and the film waits for it);
       // the two big character files at low priority, so the poster, fonts and styles still arrive first.
-      var CDN = 'https://cdn.jsdelivr.net/npm/';
+      var CDN = 'js/vendor/';   // (the libraries, kept on this site: the same paths as on the jsDelivr CDN)
       var modules = [
         // The page's animation library and smooth scrolling (site.js waits for them before anything moves).
         'js/loader.js', 'js/core.js', CDN + 'gsap@3.15.1/index.js', CDN + 'gsap@3.15.1/gsap-core.js', CDN + 'gsap@3.15.1/CSSPlugin.js',

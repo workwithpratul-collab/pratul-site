@@ -6,6 +6,8 @@
   <!--
     The import map tells the browser where to find each library when our code says
     `import ... from 'three'`. Every version is pinned, so the site never changes by surprise.
+    The libraries live on this site (js/vendor/: exact copies of the pinned versions, in the same
+    folders as on the jsDelivr CDN they came from), so the page loads nothing from anyone else.
     Nothing here is downloaded until a script actually imports it.
     It must come FIRST, before device.js: device.js asks the browser to preload the film's code, and
     with a warm cache that code arrives at once and imports "gsap" and "three". If the browser hasn't
@@ -15,13 +17,13 @@
   <script type="importmap">
   {
     "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
-      "@pixiv/three-vrm": "https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.5.5/lib/three-vrm.module.min.js",
-      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/index.js",
-      "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/ScrollTrigger.js",
-      "gsap/SplitText": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/SplitText.js",
-      "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.mjs"
+      "three": "./js/vendor/three@0.187.0/build/three.module.min.js",
+      "three/addons/": "./js/vendor/three@0.187.0/examples/jsm/",
+      "@pixiv/three-vrm": "./js/vendor/@pixiv/three-vrm@3.5.5/lib/three-vrm.module.min.js",
+      "gsap": "./js/vendor/gsap@3.15.1/index.js",
+      "gsap/ScrollTrigger": "./js/vendor/gsap@3.15.1/ScrollTrigger.js",
+      "gsap/SplitText": "./js/vendor/gsap@3.15.1/SplitText.js",
+      "lenis": "./js/vendor/lenis@1.3.27/dist/lenis.mjs"
     }
   }
   </script>
