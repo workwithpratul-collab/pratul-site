@@ -50,7 +50,7 @@ export function initTrails({ root = '' } = {}) {
   row.innerHTML = `<ul class="ph-trails__list" role="list">${trails.map((t, i) => `
     <li><button class="ph-bubble" type="button" data-i="${i}" aria-label="${esc(t.name)}: ${esc(t.tag)}. Watch its trail.">
       <span class="ph-bubble__ring" aria-hidden="true">${ringSvg(i)}<img src="${t.thumb}" alt="" width="120" height="120" loading="lazy" decoding="async"></span>
-      <span class="ph-bubble__name">${esc(t.name)}</span>
+      <span class="ph-bubble__name">${keepWhole(esc(t.name))}</span>
     </button></li>`).join('')}</ul>`;
   work.querySelector('.work__head').after(row);
   const bubbles = [...row.querySelectorAll('.ph-bubble')];
@@ -401,6 +401,9 @@ function readTrails(root) {
     thumb: `${root}assets/mobile/trail-${t.thumb}.webp`,
   }));
 }
+
+// A hyphenated word ("E-commerce") stays whole under its bubble, never broken at the hyphen.
+const keepWhole = (s) => s.replace(/(\S+-\S+)/g, '<span class="ph-nowrap">$1</span>');
 
 function ringSvg(i) {
   const id = `ph-ring-${i}`;

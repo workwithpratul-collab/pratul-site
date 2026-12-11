@@ -328,7 +328,9 @@ html.mobile-site .wcards { display: none; }
 html.mobile-site .ph-trails { margin-top: var(--s-6); }
 html.mobile-site .ph-trails__list {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* (one column per project, however many there are, all in one row) */
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: 8px;
   margin: 0;
   padding: 0;
@@ -367,6 +369,10 @@ html.mobile-site .ph-ring-b { stop-color: var(--lavender); }
 html.mobile-site .ph-bubble.is-watched :is(.ph-ring-a, .ph-ring-b) { stop-color: var(--lavender-quiet); }
 html.mobile-site .ph-bubble.is-watched .ph-bubble__svg { opacity: 0.55; }
 html.mobile-site .ph-bubble__name { font-size: 12px; line-height: 1.3; color: var(--lavender); text-wrap: balance; }
+/* (five bubbles on a 360 px screen: a name may use a few px of the gap beside it, and a hyphenated word stays whole) */
+html.mobile-site .ph-bubble { grid-template-columns: minmax(0, 1fr); }
+html.mobile-site .ph-bubble__name { margin-inline: -6px; }
+html.mobile-site .ph-nowrap { white-space: nowrap; }
 html.mobile-site .ph-bubble:active .ph-bubble__ring { transform: scale(0.94); }
 html.mobile-site .ph-bubble:focus-visible { outline: none; }
 html.mobile-site .ph-bubble:focus-visible .ph-bubble__ring { outline: 2px solid var(--cream); outline-offset: 3px; border-radius: 50%; }

@@ -14,15 +14,15 @@
       setTimeout(function () { if (!window.__casesReady) document.documentElement.classList.remove('cases-fade'); }, 3000);
     }
   </script>
-  <title>Case studies · Four websites and the people they're for · Pratul</title>
-  <meta name="description" content="The stories behind four websites by Pratul: a dermatology clinic, a plant nursery, an advertising agency and a restaurant. Who each one was for, what it had to do, and the choices behind it.">
+  <title>Case studies · Five websites and the people they're for · Pratul</title>
+  <meta name="description" content="The stories behind five websites by Pratul: a plant nursery, a restaurant, a gym, an advertising agency and a dermatology clinic. Who each one was for, what it had to do, and the choices behind it.">
   <meta name="theme-color" content="#17142b">
   <!-- (the address is one setting: site-url.txt; tools/set-site-url.mjs changes it everywhere) -->
   <link rel="canonical" href="https://workwithpratul-collab.github.io/pratul-site/case-studies/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Pratul">
   <meta property="og:title" content="Case studies · Pratul">
-  <meta property="og:description" content="Four websites and the people they're for: a skin clinic, a plant nursery, an advertising agency and a restaurant. What each had to do, and how it was built.">
+  <meta property="og:description" content="Five websites and the people they're for: a plant nursery, a restaurant, a gym, an advertising agency and a skin clinic. What each had to do, and how it was built.">
   <meta property="og:url" content="https://workwithpratul-collab.github.io/pratul-site/case-studies/">
   <meta property="og:image" content="https://workwithpratul-collab.github.io/pratul-site/assets/share-summit.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -31,7 +31,7 @@
   <meta property="og:image:alt" content="The summit at sunrise above a sea of clouds, under the words &quot;I build websites that move business forward.&quot;">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Case studies · Pratul">
-  <meta name="twitter:description" content="Four websites and the people they're for: a skin clinic, a plant nursery, an advertising agency and a restaurant.">
+  <meta name="twitter:description" content="Five websites and the people they're for: a plant nursery, a restaurant, a gym, an advertising agency and a skin clinic.">
   <meta name="twitter:image" content="https://workwithpratul-collab.github.io/pratul-site/assets/share-summit.jpg">
   <!-- The tab icon and home-screen icons: Pratul's P logo (assets/brand/favicon-p-*). The .ico holds
        16, 32 and 48 px for older browsers; the manifest gives Android its 192 and 512 px icons. -->
@@ -77,21 +77,22 @@
 
   <main id="content" class="cases">
 
-    <!-- ========== OPENING: a short human intro, and the four chapters ========== -->
+    <!-- ========== OPENING: a short human intro, and the chapters ========== -->
     <header class="cases-open">
       <div class="cases-open__words">
         <p class="cases-kicker" data-fade>Case studies</p>
         <h1 class="cases-open__title" data-fade>The stories behind <em>the work.</em></h1>
-        <p class="cases-open__lead" data-fade>Every site here began with a person on the other side of the screen: someone booking a skin appointment, ordering a plant, choosing an agency, or picking a place for dinner. This is what each site had to do for them, and the choices that got it there.</p>
+        <p class="cases-open__lead" data-fade>Every site here began with a person on the other side of the screen: someone booking a skin appointment, ordering a plant, walking into a gym for the first time, choosing an agency, or picking a place for dinner. This is what each site had to do for them, and the choices that got it there.</p>
       </div>
-      <!-- The four chapters: each row jumps to its story. -->
-      <nav class="cases-index" aria-label="The four projects" data-fade>
+      <!-- The chapters: each row jumps to its story. -->
+      <nav class="cases-index" aria-label="The five projects" data-fade>
         <ol role="list">
           <!-- projects:case-index (made by tools/build-projects.mjs from content/projects.json: don't edit by hand) -->
           <li><a href="#plant-nursery"><span class="cases-index__num" aria-hidden="true">01</span><span class="cases-index__name">E-commerce plant nursery</span><span class="cases-index__kind">Online shop</span><span class="honest">One of a kind</span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></a></li>
           <li><a href="#olive-ember"><span class="cases-index__num" aria-hidden="true">02</span><span class="cases-index__name">Olive &amp; Ember</span><span class="cases-index__kind">Mediterranean restaurant</span><span class="honest">Concept</span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></a></li>
-          <li><a href="#agency"><span class="cases-index__num" aria-hidden="true">03</span><span class="cases-index__name">Advertising &amp; branding agency</span><span class="cases-index__kind">Two sites</span><span class="honest">Pitch demo</span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></a></li>
-          <li><a href="#dermae"><span class="cases-index__num" aria-hidden="true">04</span><span class="cases-index__name">DERMAÉ</span><span class="cases-index__kind">Dermatology clinic</span><span class="honest">Concept</span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></a></li>
+          <li><a href="#bodyfid"><span class="cases-index__num" aria-hidden="true">03</span><span class="cases-index__name">BODYFID</span><span class="cases-index__kind">Gym</span><span class="honest">Client project</span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></a></li>
+          <li><a href="#agency"><span class="cases-index__num" aria-hidden="true">04</span><span class="cases-index__name">Advertising &amp; branding agency</span><span class="cases-index__kind">Two sites</span><span class="honest">Pitch demo</span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></a></li>
+          <li><a href="#dermae"><span class="cases-index__num" aria-hidden="true">05</span><span class="cases-index__name">DERMAÉ</span><span class="cases-index__kind">Dermatology clinic</span><span class="honest">Concept</span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></a></li>
           <!-- /projects:case-index -->
         </ol>
       </nav>
@@ -236,10 +237,71 @@
       </footer>
     </section>
 
-    <!-- ========== 03 ADVERTISING & BRANDING AGENCY ========== -->
+    <!-- ========== 03 BODYFID ========== -->
+    <section class="chapter" id="bodyfid" aria-labelledby="bodyfid-title">
+      <header class="chapter__open" data-fade>
+        <p class="chapter__kicker"><span class="chapter__num">03</span>Gym</p>
+        <h2 class="chapter__title" id="bodyfid-title">BODYFID</h2>
+        <p class="chapter__tag"><span class="honest">Client project</span></p>
+      </header>
+
+      <div class="beat" data-fade>
+        <p class="beat__label">The people</p>
+        <p class="beat__big">Think of someone who has never trained in a gym. They're wondering whether they'll know what to do, whether anyone will watch them, and whether the hours will fit round work or college.</p>
+      </div>
+
+      <div class="beat" data-fade>
+        <p class="beat__label">What the site had to do</p>
+        <p class="beat__big">Make walking in for the first time feel easy, and turn a visit to the site into a free demo, a call or a WhatsApp message.</p>
+      </div>
+
+      <div class="beat beat--wide">
+        <div class="beat__words" data-fade>
+          <p class="beat__label">What I built</p>
+          <p class="beat__text">A bold, dark site for BODYFID Fitness Center, a gym in Raipur: big condensed headlines, photos and reels from the gym itself, and a strong red running through the pages. The home page walks through the floor, the cardio zone, the steam bath, the lockers and parking, four programs, your first visit in three steps, the trainers, the yearly plan and Google reviews. Further pages cover the programs, the trainers, membership and joining, plus an About page, and "Find your plan" asks a few quick questions, then sends the answers to the gym on WhatsApp.</p>
+        </div>
+        <figure class="recording" data-fade>
+          <div class="browser">
+            <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">workwithpratul-collab.github.io/bodyfid-site</span></div>
+            <div class="browser__screen">
+              <video class="recording__video" muted loop playsinline preload="none" width="1280" height="800" data-poster="../recordings/cases/bodyfid-poster.webp" aria-label="Screen recording of the BODYFID site: the first screen, the four programs, the first visit in three steps, the yearly plan and the Google reviews.">
+                <source data-src="../recordings/cases/bodyfid.webm" type="video/webm">
+                <source data-src="../recordings/cases/bodyfid.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+          <figcaption>From the first screen to the programs, the first visit, the yearly plan and the reviews.</figcaption>
+        </figure>
+      </div>
+
+      <div class="beat" data-fade>
+        <p class="beat__label">Key decisions</p>
+        <ol class="decisions" role="list">
+          <li>
+            <h3>Talk to the first timer.</h3>
+            <p>"Never been to a gym? Good." The home page shows what the first visit looks like in three short steps, from walking in to leaving with a plan, so the first day feels planned, not daunting.</p>
+          </li>
+          <li>
+            <h3>Show the gym itself.</h3>
+            <p>The floor, the cardio zone, the steam bath and the lockers each get their own photo, and members' reels show sessions in the gym, so people know what they're walking into.</p>
+          </li>
+          <li>
+            <h3>The next step is always in reach.</h3>
+            <p>"Book a free demo" sits in the header. On phones, a bar with Join and WhatsApp stays at the foot of the screen.</p>
+          </li>
+        </ol>
+      </div>
+
+      <footer class="chapter__end" data-fade>
+        <p class="chapter__honest"><span class="honest">Client project</span> Built for BODYFID Fitness Center, a gym in Raipur.</p>
+        <a class="btn btn--line" href="https://workwithpratul-collab.github.io/bodyfid-site/" target="_blank" rel="noopener">Visit site<span class="visually-hidden"> (BODYFID, opens in a new tab)</span><svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>
+      </footer>
+    </section>
+
+    <!-- ========== 04 ADVERTISING & BRANDING AGENCY ========== -->
     <section class="chapter" id="agency" aria-labelledby="agency-title">
       <header class="chapter__open" data-fade>
-        <p class="chapter__kicker"><span class="chapter__num">03</span>Two sites</p>
+        <p class="chapter__kicker"><span class="chapter__num">04</span>Two sites</p>
         <h2 class="chapter__title" id="agency-title">Advertising &amp; branding agency</h2>
         <p class="chapter__tag"><span class="honest">Pitch demo</span></p>
       </header>
@@ -315,10 +377,10 @@
       </footer>
     </section>
 
-    <!-- ========== 04 DERMAÉ ========== -->
+    <!-- ========== 05 DERMAÉ ========== -->
     <section class="chapter" id="dermae" aria-labelledby="dermae-title">
       <header class="chapter__open" data-fade>
-        <p class="chapter__kicker"><span class="chapter__num">04</span>Dermatology clinic</p>
+        <p class="chapter__kicker"><span class="chapter__num">05</span>Dermatology clinic</p>
         <h2 class="chapter__title" id="dermae-title">DERMAÉ</h2>
         <p class="chapter__tag"><span class="honest">Concept</span></p>
       </header>
@@ -381,7 +443,7 @@
     <section class="cases-close" aria-label="What ties them together">
       <div class="cases-close__words" data-fade>
         <p class="beat__label">What ties them together</p>
-        <p class="beat__big">Four very different businesses, one way of working. Each started with a person on the other side of the screen and one feeling the site had to give them: safety, trust, proof, warmth. The design, the motion and the code are all there to serve that feeling.</p>
+        <p class="beat__big">Five very different businesses, one way of working. Each started with a person on the other side of the screen and one feeling the site had to give them: safety, trust, welcome, proof, warmth. The design, the motion and the code are all there to serve that feeling.</p>
       </div>
     </section>
   </main>
@@ -432,7 +494,7 @@
 
   <!-- The projects' live links, as data for the phone "Visit site" buttons (js/phone/casevisit.js). -->
   <!-- projects:data (made by tools/build-projects.mjs from content/projects.json: don't edit by hand) -->
-  <script type="application/json" id="projects-data">{"live":{"plant-nursery":null,"olive-ember":null,"agency":"https://workwithpratul-collab.github.io/Trinetra-Demo/","dermae":"https://workwithpratul-collab.github.io/Dermae/"}}</script>
+  <script type="application/json" id="projects-data">{"live":{"plant-nursery":null,"olive-ember":null,"bodyfid":"https://workwithpratul-collab.github.io/bodyfid-site/","agency":"https://workwithpratul-collab.github.io/Trinetra-Demo/","dermae":"https://workwithpratul-collab.github.io/Dermae/"}}</script>
   <!-- /projects:data -->
 
   <script type="module" src="../js/cases.js"></script>

@@ -134,8 +134,78 @@
       }
     },
     {
-      "id": "agency",
+      "id": "bodyfid",
       "order": 3,
+      "hidden": false,
+      "name": "BODYFID",
+      "tag": {
+        "trail": "Client project",
+        "work": "Client project"
+      },
+      "kind": {
+        "work": "Gym",
+        "case": "Gym",
+        "camp": "Gym"
+      },
+      "hook": "A bold gym site for first timers and regulars, with a free demo one tap away.",
+      "pitch": "A gym in Raipur that needed first timers to feel welcome walking in: bold type, the gym's own photos and reels, and \"Book a free demo\" waiting in the header.",
+      "filters": "websites",
+      "featured": {
+        "home": true,
+        "trails": true,
+        "filmCamp": null
+      },
+      "campA11y": "a client project for a gym",
+      "live": "https://workwithpratul-collab.github.io/bodyfid-site/",
+      "lighthouse": null,
+      "media": {
+        "frame": "bodyfid",
+        "thumb": "bodyfid",
+        "camp": "recordings/hd/bodyfid.mp4",
+        "trailLaptop": "trails/bodyfid-laptop",
+        "phone": "phone/bodyfid"
+      },
+      "testimonial": null,
+      "caseStudy": {
+        "heading": "BODYFID",
+        "people": "Think of someone who has never trained in a gym. They're wondering whether they'll know what to do, whether anyone will watch them, and whether the hours will fit round work or college.",
+        "goal": "Make walking in for the first time feel easy, and turn a visit to the site into a free demo, a call or a WhatsApp message.",
+        "builtHtml": "<p class=\"beat__text\">A bold, dark site for BODYFID Fitness Center, a gym in Raipur: big condensed headlines, photos and reels from the gym itself, and a strong red running through the pages. The home page walks through the floor, the cardio zone, the steam bath, the lockers and parking, four programs, your first visit in three steps, the trainers, the yearly plan and Google reviews. Further pages cover the programs, the trainers, membership and joining, plus an About page, and \"Find your plan\" asks a few quick questions, then sends the answers to the gym on WhatsApp.</p>",
+        "recordings": [
+          {
+            "file": "recordings/cases/bodyfid",
+            "bar": "workwithpratul-collab.github.io/bodyfid-site",
+            "label": "Screen recording of the BODYFID site: the first screen, the four programs, the first visit in three steps, the yearly plan and the Google reviews.",
+            "caption": "From the first screen to the programs, the first visit, the yearly plan and the reviews."
+          }
+        ],
+        "decisions": [
+          {
+            "title": "Talk to the first timer.",
+            "text": "\"Never been to a gym? Good.\" The home page shows what the first visit looks like in three short steps, from walking in to leaving with a plan, so the first day feels planned, not daunting."
+          },
+          {
+            "title": "Show the gym itself.",
+            "text": "The floor, the cardio zone, the steam bath and the lockers each get their own photo, and members' reels show sessions in the gym, so people know what they're walking into."
+          },
+          {
+            "title": "The next step is always in reach.",
+            "text": "\"Book a free demo\" sits in the header. On phones, a bar with Join and WhatsApp stays at the foot of the screen."
+          }
+        ],
+        "honest": "Built for BODYFID Fitness Center, a gym in Raipur.",
+        "links": [
+          {
+            "href": "https://workwithpratul-collab.github.io/bodyfid-site/",
+            "label": "Visit site",
+            "srText": " (BODYFID, opens in a new tab)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "agency",
+      "order": 4,
       "hidden": false,
       "name": "Advertising & branding agency",
       "tag": {
@@ -218,7 +288,7 @@
     },
     {
       "id": "dermae",
-      "order": 4,
+      "order": 5,
       "hidden": false,
       "name": "DERMAÉ",
       "tag": {
