@@ -65,13 +65,13 @@ node tools/set-contact.mjs
 | Field | What to write | Example |
 |---|---|---|
 | `formspreeEndpoint` | your Formspree form's ID, or its whole address | `xyzabcd` or `https://formspree.io/f/xyzabcd` |
-| `email` | your email address | `hello@pratul.dev` |
+| `email` | your email address | `talk@pratul.dev` |
 | `whatsappNumber` | digits only, with the country code | `919876543210` |
 | `bookingLink` | your booking page | `https://cal.com/...` |
 | `linkedinUrl`, `instagramUrl` | your profiles' full addresses | `https://www.linkedin.com/in/...` |
 
-It writes each one into every place the site needs it (the links and the contact form in `index.html`,
-and the phone's WhatsApp button in `js/phone/nav.js`). Anything left empty stays a placeholder: its links
+It writes each one into every place the site needs it (the links on every page, the contact form in
+`index.html`, and the phone's WhatsApp button in `js/phone/nav.js`). Anything left empty stays a placeholder: its links
 open the contact form with a short note, and the form says plainly that it isn't switched on yet. You can
 run it again whenever something changes.
 

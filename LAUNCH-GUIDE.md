@@ -15,7 +15,7 @@ Before you start:
 ## A. Buy the domains (Cloudflare Registrar)
 
 You'll buy two domains:
-- **pratul.dev**: your website and your real email (hello@pratul.dev).
+- **pratul.dev**: your website and your real email (talk@pratul.dev).
 - **a .com for outreach** (for example a name like `pratul-studio.com`; pick your own): only for cold emails
   to people who haven't contacted you. Part E explains why.
 
@@ -190,12 +190,12 @@ A domain can deliver its mail to only one place. Pick **one**:
 
 | | Option 1: Cloudflare Email Routing | Option 2: Zoho Mail (free plan) |
 |---|---|---|
-| What you get | Mail to hello@pratul.dev arrives in your Gmail | A real mailbox for hello@pratul.dev (Zoho's website and app) |
-| Sending as hello@pratul.dev | Possible from Gmail, but fiddly, and often lands in spam | Yes, properly signed |
+| What you get | Mail to talk@pratul.dev arrives in your Gmail | A real mailbox for talk@pratul.dev (Zoho's website and app) |
+| Sending as talk@pratul.dev | Possible from Gmail, but fiddly, and often lands in spam | Yes, properly signed |
 | Cost | Free | Free plan (check it's offered when you sign up; Zoho changes plans by region) |
-| Best if | You mostly receive, and reply from Gmail is fine | You want clients to see replies from hello@pratul.dev |
+| Best if | You mostly receive, and reply from Gmail is fine | You want clients to see replies from talk@pratul.dev |
 
-**My suggestion:** Option 2 (Zoho). Replies from hello@pratul.dev look professional and pass the
+**My suggestion:** Option 2 (Zoho). Replies from talk@pratul.dev look professional and pass the
 spam checks (SPF, DKIM and DMARC, explained below). If you want the quickest start, Option 1 takes five
 minutes, and you can switch later (remove its records first).
 
@@ -206,19 +206,19 @@ What the record types mean, in plain words:
 - **DMARC** (a TXT record at `_dmarc`): what receivers should do when SPF/DKIM fail, and where to send reports.
 - A domain may have **only one SPF record**. If you ever need two services, merge them into one line.
 
-### E1. Option 1: Cloudflare Email Routing (hello@pratul.dev → Gmail)
+### E1. Option 1: Cloudflare Email Routing (talk@pratul.dev → Gmail)
 1. Cloudflare → **pratul.dev** → **Email → Email Routing** → **Get started**.
-2. Create the address: custom address `hello`, action **Send to an email**, destination your Gmail.
+2. Create the address: custom address `talk`, action **Send to an email**, destination your Gmail.
 3. Cloudflare emails your Gmail a confirmation link. Click it.
 4. Cloudflare offers **Add records and enable**. Click it. It adds, by itself:
    - 3 **MX** records: `route1.mx.cloudflare.net`, `route2.mx.cloudflare.net`, `route3.mx.cloudflare.net`
    - an **SPF** TXT record on `pratul.dev`: `v=spf1 include:_spf.mx.cloudflare.net ~all`
    - a **DKIM** TXT record (named like `cf2024-1._domainkey`)
 5. Add DMARC yourself: **DNS → Records → Add record**: Type `TXT`, Name `_dmarc`, Content
-   `v=DMARC1; p=none; rua=mailto:hello@pratul.dev` → **Save**.
-6. Test: from another email account, write to hello@pratul.dev. It should arrive in Gmail.
+   `v=DMARC1; p=none; rua=mailto:talk@pratul.dev` → **Save**.
+6. Test: from another email account, write to talk@pratul.dev. It should arrive in Gmail.
 
-Replying *as* hello@pratul.dev from Gmail is possible (Gmail **Settings → Accounts → Send mail as**, using
+Replying *as* talk@pratul.dev from Gmail is possible (Gmail **Settings → Accounts → Send mail as**, using
 `smtp.gmail.com`, port 587, your Gmail address and a Google **App password**), but those emails are signed by
 Gmail, not pratul.dev, so strict receivers may file them as spam. That's the main reason I suggest Zoho.
 
@@ -233,7 +233,7 @@ Do these **in this order**: each step needs the one before.
    Save. Back in Zoho, click **Verify**.
    (Zoho may offer to add records for you through Cloudflare. That's fine too: check afterwards that
    they match the list below.)
-3. **Create the mailbox** `hello@pratul.dev` (the free plan allows a few users).
+3. **Create the mailbox** `talk@pratul.dev` (the free plan allows a few users).
 4. **MX records** (mail starts arriving at Zoho). Add three records, Type `MX`, Name `@`:
    | Mail server | Priority |
    |---|---|
@@ -245,16 +245,16 @@ Do these **in this order**: each step needs the one before.
 6. **DKIM**: in Zoho's admin console → **Domains → pratul.dev → Email configuration → DKIM** → **Add**,
    selector `zmail` → Zoho shows a long TXT value. In Cloudflare: Type `TXT`, Name `zmail._domainkey`, Content:
    Zoho's value → Save. In Zoho click **Verify**, then make sure DKIM is switched **on**.
-7. **Wait an hour, then test**: send from hello@pratul.dev to your Gmail. In Gmail open the message →
+7. **Wait an hour, then test**: send from talk@pratul.dev to your Gmail. In Gmail open the message →
    **⋮ → Show original**. You want `SPF: PASS` and `DKIM: PASS`.
 8. **DMARC** (last, once SPF and DKIM pass): Type `TXT`, Name `_dmarc`, Content
-   `v=DMARC1; p=none; rua=mailto:hello@pratul.dev`.
+   `v=DMARC1; p=none; rua=mailto:talk@pratul.dev`.
 9. After 2–4 weeks with no surprises in the reports, make it stricter: edit the same record to
-   `v=DMARC1; p=quarantine; rua=mailto:hello@pratul.dev`.
+   `v=DMARC1; p=quarantine; rua=mailto:talk@pratul.dev`.
 10. Get Zoho Mail on your phone (Zoho Mail app). The free plan doesn't include IMAP, so the Gmail app can't
     fetch it; that's what the paid Mail Lite plan adds.
 
-Then put `hello@pratul.dev` into `content/contact.json` (Part I).
+Then put `talk@pratul.dev` into `content/contact.json` (Part I).
 
 ### E3. The outreach domain (.com) on Zoho Mail Lite
 Cold outreach means emails to people who haven't asked to hear from you. **Never send it from pratul.dev:**
@@ -280,7 +280,7 @@ Setup:
 5. Keep it honest: write to real business addresses, say who you are, and offer an easy way to say "no
    thanks" (and honour it). Rules differ by country (for example GDPR in Europe, CAN-SPAM in the US).
 6. Put your **pratul.dev** address and site in the signature. Replies that turn into real projects can
-   move to hello@pratul.dev.
+   move to talk@pratul.dev.
 
 ---
 
@@ -371,7 +371,7 @@ the failed one to read its log: `build-dist.mjs` explains in plain words what's 
    ```json
    {
      "formspreeEndpoint": "xyzabcd",
-     "email": "hello@pratul.dev",
+     "email": "talk@pratul.dev",
      "whatsappNumber": "919876543210",
      "bookingLink": "https://cal.com/...",
      "linkedinUrl": "https://www.linkedin.com/in/...",
@@ -379,7 +379,7 @@ the failed one to read its log: `build-dist.mjs` explains in plain words what's 
    }
    ```
    (Example values; use yours. The WhatsApp number is digits only, with the country code: `91` + the
-   number. Formspree: create a free form at formspree.io, with hello@pratul.dev as the destination, and
+   number. Formspree: create a free form at formspree.io, with talk@pratul.dev as the destination, and
    copy its ID, the letters after `/f/`.)
 2. In the terminal:
    ```
@@ -406,7 +406,7 @@ the failed one to read its log: `build-dist.mjs` explains in plain words what's 
 - [ ] B: Pages builds from main; pratul.dev Active with HTTPS; www redirects
 - [ ] C: `node tools/set-site-url.mjs https://pratul.dev/`, pushed
 - [ ] D: the old GitHub Pages address forwards
-- [ ] E: hello@pratul.dev receives (and sends, with Zoho); SPF, DKIM, DMARC pass
+- [ ] E: talk@pratul.dev receives (and sends, with Zoho); SPF, DKIM, DMARC pass
 - [ ] F: transfer lock, DNSSEC, 2FA everywhere, recovery codes saved
 - [ ] G: Web Analytics on, uptime monitor on, Search Console + Bing verified, sitemap submitted
 - [ ] I: contact.json filled, `node tools/set-contact.mjs`, pushed, test message received

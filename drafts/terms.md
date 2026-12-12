@@ -65,4 +65,4 @@ These terms are governed by the laws of India. Any dispute about them will be ha
 
 ## 9. Contact
 
-Questions about these terms? Write to me at **hello@pratul.dev**.
+Questions about these terms? Write to me at **talk@pratul.dev**.

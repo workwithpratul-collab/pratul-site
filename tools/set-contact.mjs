@@ -2,14 +2,15 @@
 //
 // Fill in content/contact.json, then run (VS Code's terminal, in the project folder):
 //   node tools/set-contact.mjs
-// It writes each detail everywhere the site needs it (index.html's links and contact form, and the
-// phone's WhatsApp button in js/phone/nav.js). A detail left empty ("") is left alone: its links stay
+// It writes each detail everywhere the site needs it (every page's marked links, the email in the privacy
+// and terms text and in index.html's data for Google, the contact form, and the phone's WhatsApp button
+// in js/phone/nav.js). A detail left empty ("") is left alone: its links stay
 // placeholders, which send visitors to the contact form instead (js/pages/pages.js). You can run it again
 // whenever a detail changes. (A helper you run by hand, like set-site-url.mjs: the site stays plain HTML.)
 //
 //   formspreeEndpoint  your Formspree form: its ID (e.g. "xyzabcd") or its whole address
 //                      (https://formspree.io/f/xyzabcd)
-//   email              e.g. hello@pratul.dev
+//   email              e.g. talk@pratul.dev
 //   whatsappNumber     digits only, with the country code, e.g. 919876543210
 //   bookingLink        your booking page, e.g. https://cal.com/...
 //   linkedinUrl, instagramUrl   your profiles' full addresses
@@ -38,16 +39,22 @@ for (const [key, href] of Object.entries(links)) {
   if (href && !/^(https:\/\/|mailto:)/.test(href)) { console.error(`${key}: "${href}" should start with https:// (or be an email address)`); process.exit(1); }
 }
 
-// index.html: every link marked data-placeholder="KEY" gets its address (the mark stays, so this can run
-// again; once a link has a real address, the page treats it as a normal link).
-let html = read('index.html');
+// Every page: each link marked data-placeholder="KEY" gets its address (the mark stays, so this can run
+// again; once a link has a real address, the page treats it as a normal link). A link whose words ARE an
+// email address (in the privacy policy, for example) gets the new address as its words too.
+const PAGES = ['index.html', 'case-studies/index.html', 'privacy.html', 'terms.html'];
 let count = 0;
-html = html.replace(/<a\b[^>]*\bdata-placeholder="([A-Z_]+)"[^>]*>/g, (tag, key) => {
+const fillLinks = (page) => page.replace(/(<a\b[^>]*\bdata-placeholder="([A-Z_]+)"[^>]*>)([^<]*)/g, (all, tag, key, words) => {
   const href = links[key];
-  if (!href) return tag;
+  if (!href) return all;
   count++;
-  return tag.replace(/\bhref="[^"]*"/, `href="${attr(href)}"`);
+  const isAddress = key === 'YOUR_EMAIL' && /^[^\s@]+@[^\s@]+$/.test(words);
+  return tag.replace(/\bhref="[^"]*"/, `href="${attr(href)}"`) + (isAddress ? email : words);
 });
+for (const f of PAGES.slice(1)) if (fs.existsSync(path.join(root, f))) write(f, fillLinks(read(f)));
+let html = fillLinks(read('index.html'));
+// The email in index.html's structured data (what Google reads about the business).
+if (email) html = html.replace(/("email": ")[^"]*(")/, (all, a, b) => { count++; return a + email + b; });
 // The contact form's address (Formspree).
 const fs_ = clean(c.formspreeEndpoint);
 if (fs_) {
