@@ -1,6 +1,6 @@
 // trails.js (phones only): the Work section as "Trails".
 //
-// A row of round bubbles, one per project (each a small picture of the project inside a thin ring, amber fading
+// A row of round bubbles to swipe, one per project (each a small picture of the project inside a thin ring, amber fading
 // into lavender). Tapping one opens the Trail viewer, full screen: the project playing on a laptop and,
 // where the site is made for phones, on a phone too, with one short line about it and its case study.
 // Trails play one after another, like walking from camp to camp.

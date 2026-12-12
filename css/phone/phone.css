@@ -401,6 +401,30 @@ html.mobile-site .ph-bubble:active .ph-bubble__ring { transform: scale(0.94); }
 html.mobile-site .ph-bubble:focus-visible { outline: none; }
 html.mobile-site .ph-bubble:focus-visible .ph-bubble__ring { outline: 2px solid var(--cream); outline-offset: 3px; border-radius: 50%; }
 
+/* On a phone held upright the row swipes sideways: the rings are about a sixth bigger, three and a half show
+   at once (the half one says there's more), and they settle neatly at the page's gutter. The browser's own
+   scrolling; the row reaches both screen edges, and its side padding keeps the first ring on the gutter and
+   the last one off the edge. (Wider screens have room for all of them in one row, as above.) */
+@media (max-width: 600px) {
+  html.mobile-site .ph-trails__list {
+    grid-auto-columns: 19.5vw;   /* (a ring: 76 px on a 390 px phone; a ring and its gap are 28.2vw) */
+    gap: 8.7vw;
+    margin: -8px calc(-1 * var(--page-gutter));
+    padding: 8px var(--page-gutter);   /* (the 8 px: room for the focus outline, which the row would clip) */
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--page-gutter);
+    scrollbar-width: none;
+  }
+  html.mobile-site .ph-trails__list::-webkit-scrollbar { display: none; }
+  html.mobile-site .ph-trails__list > li { scroll-snap-align: start; }
+  html.mobile-site .ph-bubble__ring { width: 100%; }
+  /* (a name may be a little wider than its ring, into the gaps beside it) */
+  html.mobile-site .ph-bubble__name { margin-inline: -3.4vw; font-size: 14px; }
+}
+
 /* (the Trail viewer's styles: css/phone/phone-later.css) */
 
 /* =====================================================================
