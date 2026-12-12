@@ -1557,6 +1557,27 @@ html:not(.mobile-site) .footer__cols { align-items: start; }
      it keeps the small labels and links readable, AA, and over the dark mountain it can't be seen) */
   text-shadow: var(--footer-halo);
 }
+/* (Desktop: the three labels are the smallest, quietest words, over the snow and the sunset. So they wear a
+   denser halo that follows their letters (4.5:1), and "Say hello", on the sunset's brightest part, also has a
+   small feathered patch of night right behind it. A few px past the letters it has melted away: the picture
+   and its fades are untouched.) */
+html:not(.mobile-site) .footer__label { text-shadow: var(--footer-label-halo); }
+html:not(.mobile-site) .footer__col:last-child .footer__label {
+  position: relative;
+  width: fit-content;
+  isolation: isolate;   /* (keeps the patch behind the letters, in front of the picture) */
+}
+html:not(.mobile-site) .footer__col:last-child .footer__label::before {
+  content: "";
+  position: absolute;
+  inset: -3px -6px -3px -8px;
+  z-index: -1;
+  border-radius: 50%;
+  background: var(--night);
+  opacity: 0.8;
+  filter: blur(7px);
+  pointer-events: none;
+}
 .footer__col ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
 .footer__col a {
   display: inline-flex;

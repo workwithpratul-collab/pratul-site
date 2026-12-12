@@ -342,6 +342,8 @@
   --footer-link: #e4daee;
   /* a soft halo in the night colour behind the footer's small words, where the sunset picture is bright */
   --footer-halo: 0 0 2px color-mix(in srgb, var(--night) 95%, transparent), 0 0 6px color-mix(in srgb, var(--night) 85%, transparent), 0 1px 16px color-mix(in srgb, var(--night) 75%, transparent);
+  /* (desktop: a denser one for the three small labels) */
+  --footer-label-halo: 0 0 2px var(--night), 0 0 3px var(--night), 0 0 4px var(--night), 0 0 5px var(--night), 0 0 6px var(--night), 0 0 8px var(--night), 0 0 11px var(--night), 0 0 16px color-mix(in srgb, var(--night) 80%, transparent);
   --footer-small: #b7a9d6;
   --footer-glass: rgba(23, 20, 43, 0.3);
   --footer-line-strong: rgba(243, 236, 226, 0.45);

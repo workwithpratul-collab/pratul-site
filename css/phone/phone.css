@@ -121,7 +121,9 @@ html.mobile-site .hero__title {
   top: calc(var(--ph-move-base) - 0.875 * var(--ph-move) - 1.1 * var(--ph-small));
   font-size: var(--ph-small);
   line-height: 1.1;
-  text-shadow: 0 1px 14px color-mix(in srgb, var(--night) 70%, transparent), 0 0 2px color-mix(in srgb, var(--night) 35%, transparent);
+  /* a soft night glow right behind the letters: cream on the brightest sunrise stays readable (3:1 or more),
+     and it has faded out a few px from the words */
+  text-shadow: 0 0 0.12em color-mix(in srgb, var(--night) 90%, transparent), 0 0 0.22em color-mix(in srgb, var(--night) 96%, transparent), 0 0 0.42em color-mix(in srgb, var(--night) 94%, transparent);
 }
 html.mobile-site .hero__title .line { display: block; white-space: nowrap; }
 /* Line 2: "that", small, in the empty space above the lowercase letters of "move" (so it reads "that move") */
