@@ -41,10 +41,10 @@ with it. I'd rather the domain and accounts are **in your name**, so your websit
 ### Do you work with clients outside India?
 
 Yes. I'm based in India and work with businesses anywhere. We talk over video calls and messages, and I
-reply within 24 hours. **[CONFIRM: payment methods and currency for clients abroad]**
+usually reply within one working day. **[CONFIRM: payment methods and currency for clients abroad]**
 
 ### How do we start?
 
 Tell me about your business and what you'd like your website to do, using the form on the site, or book a
-20-minute call. I'll reply within 24 hours with a clear plan. No account managers and no hand-offs: the
+20-minute call. I usually reply within one working day, with a clear plan. No account managers and no hand-offs: the
 person you talk to on the first call is the same person who writes every line of code.
