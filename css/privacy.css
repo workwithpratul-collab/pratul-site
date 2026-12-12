@@ -52,3 +52,19 @@
 /* Phones: a little more room at the sides is already in --page-gutter; the text a touch larger. */
 html.mobile-site .privacy { padding-top: calc(64px + var(--s-7)); }
 html.mobile-site .privacy__body p, html.mobile-site .privacy__body li { font-size: 17px; }
+
+/* ---------- Into the footer: no line where its picture begins ---------- */
+/* Desktop: the page fades into the picture's own top colours, with the home page's own fade (css/home.css,
+   .contact::after). That fade is as wide as <main>, so here <main> spans the window and its side padding
+   keeps the column exactly where it was. The words stay above the fade. */
+[data-mode="film"] .privacy {
+  position: relative;
+  width: auto;
+  padding-inline: calc((100% - var(--col)) / 2);
+}
+[data-mode="film"] .privacy > * { position: relative; z-index: 2; }
+/* Phones already fade from this page's night colour (css/phone/phone.css). Wider touch screens (tablets)
+   start from the home page's plum sky instead, which drew a line here: start from the night colour too. */
+@media (min-width: 601px) {
+  html.mobile-site .privacy-page .footer__art::before { height: 34%; background: linear-gradient(180deg, var(--night), transparent); }
+}
