@@ -1319,11 +1319,9 @@ html:not(.climb-done) .hero__replay { visibility: hidden; }
 .faq__a li + li { margin-top: 6px; }
 /* Closed (only once the page's scripts run: data-mode is set by js/device.js before the first paint).
    A closed answer is also invisible, so it can't be read out or reached while it's shut. */
-[data-mode] .faq__panel { grid-template-rows: 0fr; transition: grid-template-rows 0.45s var(--ease-out); }
-[data-mode] .faq__inner { visibility: hidden; transition: visibility 0s 0.45s; }
+[data-mode] .faq__panel { grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.45s var(--ease-out), visibility 0s 0.45s; }
 [data-mode] .faq__a { opacity: 0; transform: translateY(-6px); transition: opacity 0.35s var(--ease-out), transform 0.45s var(--ease-out); }
-[data-mode] .faq__item.is-open .faq__panel { grid-template-rows: 1fr; }
-[data-mode] .faq__item.is-open .faq__inner { visibility: visible; transition-delay: 0s; }
+[data-mode] .faq__item.is-open .faq__panel { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
 [data-mode] .faq__item.is-open .faq__a { opacity: 1; transform: none; transition-delay: 0.08s; }
 /* Desktop: the heading on the left, the questions on the right. */
 [data-mode="film"] .faq__wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: clamp(48px, 5.6vw, 80px); align-items: start; }
@@ -1336,7 +1334,7 @@ html:not(.climb-done) .hero__replay { visibility: hidden; }
 .mobile-site .faq__q { min-height: 64px; gap: 16px; font-size: clamp(25px, 7vw, 30px); }
 .mobile-site .faq__a { padding-bottom: 22px; font-size: 17px; line-height: 1.55; }
 @media (prefers-reduced-motion: reduce) {
-  [data-mode] .faq__item :is(.faq__q, .faq__mark::before, .faq__mark::after, .faq__panel, .faq__inner, .faq__a) { transition: none; }
+  [data-mode] .faq__item :is(.faq__q, .faq__mark::before, .faq__mark::after, .faq__panel, .faq__a) { transition: none; }
 }
 
 /* ---------- Contact: back at camp (references/round2/Contact.dc.html) ---------- */
