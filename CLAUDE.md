@@ -58,7 +58,8 @@ Benchmark: my King's Garden site. This must be clearly better: sharper, smoother
     The site's address lives in site-url.txt (change it everywhere with tools/set-site-url.mjs).
   - Phones: js/mobile/mobile.js starts the phone page and loads js/phone/ (phone.js and its parts: Trails,
     step form, summit 3D, nav). The case study page loads js/phone/phone.js on phones too.
-  - privacy.html (+ css/privacy.css) is the privacy policy, linked from every footer and under the form.
+  - privacy.html and terms.html (both css/privacy.css) are the privacy policy and the terms of use, linked
+    from every footer (privacy also under the form). Questions (FAQ): index.html `.faq`, js/pages/faq.js.
   - Contact form: js/pages/form-guard.js (honeypot + minimum time; Formspree-ready).
 - **One source for content, one script for each:**
   - `content/projects.json` → `node tools/build-projects.mjs` rewrites the project parts of index.html,
@@ -77,7 +78,7 @@ Benchmark: my King's Garden site. This must be clearly better: sharper, smoother
   `content/contact.json`: contact details (see content/README.md)
 - `recordings/`: cases/ (case study), hd/ (film camps), trails/ and phone/ (phone Trails), showreel.mp4.
   The old full-size dermae/kings-garden/trinetra.mp4 are kept but never shipped.
-- `drafts/`: texts waiting for Pratul's approval (FAQ, terms). Never linked, never shipped.
+- `drafts/`: reference copies of approved texts (FAQ, terms; the live ones are in the pages). Never linked, never shipped.
 - `references/`: mood images and websites.txt
 - `assets/`: pratul-trekker.vrm and other 3D files
 

@@ -29,14 +29,14 @@ const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
 // ---------- 1. The allowlist ----------
 // The pages (where the crawl starts), including the old case-study addresses that forward to their
 // chapters, and the other files that live at the top of the site.
-const PAGES = ['index.html', 'case-studies/index.html', 'privacy.html', '404.html',
+const PAGES = ['index.html', 'case-studies/index.html', 'privacy.html', 'terms.html', '404.html',
   'case-studies/kings-garden.html', 'case-studies/olive-ember.html', 'case-studies/trinetra.html', 'case-studies/dermae.html'];
 const TOP_FILES = ['robots.txt', 'sitemap.xml', 'site.webmanifest', '_redirects'];   // (+ _headers, written below)
 // The only folders a used file may come from.
 const FOLDERS = ['css', 'js', 'assets', 'recordings', 'case-studies'];
 // Never shipped, even from those folders: notes, scripts that make files, and full-size sources.
 // (.mjs files are the project's helper scripts, except in js/vendor, where a library can be one: lenis.)
-// drafts/ holds texts waiting for approval (FAQ, terms): it must never go live, even if it is ever
+// drafts/ holds working copies of texts (FAQ, terms): it must never go live, even if it is ever
 // moved inside an allowed folder, so it is refused here by name as well as by being outside FOLDERS.
 const NEVER = [/\.(md|sh|txt)$/i, /^(?!js\/vendor\/).*\.mjs$/i, /(^|\/)README/i, /^assets\/originals\//, /(^|\/)drafts\//];
 // A few names are put together from parts that aren't written as text anywhere. Each is listed here

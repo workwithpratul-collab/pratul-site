@@ -1568,6 +1568,8 @@ html:not(.mobile-site) .footer__cols { align-items: start; }
   text-decoration: none;
   transition: color var(--t-fast) var(--ease-arrive);
 }
+/* (Privacy and Terms share one line, so the columns keep their height) */
+.footer__col a + a { margin-left: 18px; }
 .footer .footer__top-link { color: var(--cream); }
 .footer__col a:hover, .footer__col a:focus-visible, .footer .footer__top-link:hover { color: var(--amber); }
 
