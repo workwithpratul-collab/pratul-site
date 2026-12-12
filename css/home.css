@@ -1275,6 +1275,70 @@ html:not(.climb-done) .hero__replay { visibility: hidden; }
 .mobile-site .tools__head .lead { margin-left: 0; font-size: 17px; }
 .mobile-site .tools__head .heading { font-size: var(--t-heading); }
 
+/* ---------- Questions: an editorial list, just above Contact (js/pages/faq.js) ---------- */
+/* The same list as Services on phones: each question one serif line between thin hairlines, no boxes. Its
+   answer eases open below it (a grid row growing from 0), one at a time. The section stands on the plain
+   colour that Tools ends with and Contact begins with, so neither of them changes and no line shows. */
+.faq { position: relative; padding-block: clamp(64px, 11vh, 120px); background: var(--tone-tools); }
+.faq__list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--hair); }
+.faq__item { border-bottom: 1px solid var(--hair); }
+.faq__head { margin: 0; font: inherit; }
+.faq__q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  min-height: 72px;
+  padding: 18px 0;
+  border: 0;
+  background: none;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(25px, 2.1vw, 34px);
+  line-height: 1.15;
+  text-align: left;
+  text-wrap: balance;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.35s var(--ease-arrive);
+}
+.faq__item.is-open .faq__q { color: var(--amber); }
+.faq__q:focus-visible { outline: var(--focus-ring); outline-offset: 4px; border-radius: 4px; }
+/* (the open / close mark: two hairlines, a thin plus that turns into a minus, as in Services) */
+.faq__mark { position: relative; flex: none; width: 16px; height: 16px; }
+.faq__mark::before, .faq__mark::after { content: ""; position: absolute; left: 0; top: 7.5px; width: 16px; height: 1px; background: currentColor; transition: transform 0.4s var(--ease-out); }
+.faq__mark::after { transform: rotate(90deg); }
+.faq__item.is-open .faq__mark::after { transform: rotate(0deg); }
+.faq__panel { display: grid; grid-template-rows: 1fr; }
+.faq__inner { min-height: 0; overflow: hidden; }
+.faq__a { max-width: 62ch; padding: 2px 0 28px; font-size: 18px; line-height: 1.6; color: var(--lavender-light); text-wrap: pretty; }
+.faq__a ul { margin: 12px 0; padding-left: 1.2em; list-style: disc; }
+.faq__a li::marker { color: var(--amber); }   /* (as on the privacy page) */
+.faq__a li + li { margin-top: 6px; }
+/* Closed (only once the page's scripts run: data-mode is set by js/device.js before the first paint).
+   A closed answer is also invisible, so it can't be read out or reached while it's shut. */
+[data-mode] .faq__panel { grid-template-rows: 0fr; transition: grid-template-rows 0.45s var(--ease-out); }
+[data-mode] .faq__inner { visibility: hidden; transition: visibility 0s 0.45s; }
+[data-mode] .faq__a { opacity: 0; transform: translateY(-6px); transition: opacity 0.35s var(--ease-out), transform 0.45s var(--ease-out); }
+[data-mode] .faq__item.is-open .faq__panel { grid-template-rows: 1fr; }
+[data-mode] .faq__item.is-open .faq__inner { visibility: visible; transition-delay: 0s; }
+[data-mode] .faq__item.is-open .faq__a { opacity: 1; transform: none; transition-delay: 0.08s; }
+/* Desktop: the heading on the left, the questions on the right. */
+[data-mode="film"] .faq__wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: clamp(48px, 5.6vw, 80px); align-items: start; }
+[data-mode="film"] .faq__q:hover { color: var(--amber); }
+/* Phones: one column, the question's whole line is the button (a thumb's height and more). */
+/* (on phones Tools ends a touch lighter in the middle: the list's top starts from that and melts away, so
+   there's no step between them) */
+.mobile-site .faq { padding-block: 56px; background: radial-gradient(62% 90px at 50% 0, color-mix(in srgb, var(--plum) 18%, var(--tone-tools)), transparent), var(--tone-tools); }
+.mobile-site .faq__list { margin-top: var(--s-6); }
+.mobile-site .faq__q { min-height: 64px; gap: 16px; font-size: clamp(25px, 7vw, 30px); }
+.mobile-site .faq__a { padding-bottom: 22px; font-size: 17px; line-height: 1.55; }
+@media (prefers-reduced-motion: reduce) {
+  [data-mode] .faq__item :is(.faq__q, .faq__mark::before, .faq__mark::after, .faq__panel, .faq__inner, .faq__a) { transition: none; }
+}
+
 /* ---------- Contact: back at camp (references/round2/Contact.dc.html) ---------- */
 .contact { min-height: 92vh; display: grid; align-items: center; overflow: clip; }
 /* Desktop: two equal columns, the words and one action on the left, the form in a frosted panel on

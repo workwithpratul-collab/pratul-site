@@ -7,6 +7,7 @@
 
 import { initProcess } from './process.js';
 import { initTools } from './tools.js';
+import { initFaq } from './faq.js';
 import { guardForm, looksAutomated } from './form-guard.js';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -34,6 +35,7 @@ export async function initPages({ lenis, desktop = false, pause = null }) {
     initFooter,
     initTestimonial,
     initTools,
+    () => initFaq({ lenis, desktop }),
     () => initContact({ lenis }),
     () => initPlaceholders({ lenis }),
     initShowreel,
@@ -478,7 +480,7 @@ function initReveal({ core }) {
   }
   // (Desktop: the contact section's words and button don't slide up into place: they sit still where they
   // are, so nothing in that section moves while scrolling towards the footer.)
-  const items = document.querySelectorAll((core ? '.page section:not(.contact) .lead' : '.page section .lead, .contact__actions') + ', .scards__list li, .wcard, .about__short, .about__photo, .about__standfirst, .about__story, .about__values, .about__promises, .quote__fig, .footer__call, .footer__col' + (core ? '' : ', .page .heading, .ridge__controls, .work .lead'));
+  const items = document.querySelectorAll((core ? '.page section:not(.contact) .lead' : '.page section .lead, .contact__actions') + ', .scards__list li, .wcard, .about__short, .about__photo, .about__standfirst, .about__story, .about__values, .about__promises, .quote__fig, .faq__list, .footer__call, .footer__col' + (core ? '' : ', .page .heading, .ridge__controls, .work .lead'));
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) {
       if (!e.isIntersecting) continue;
