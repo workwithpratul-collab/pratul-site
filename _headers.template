@@ -30,9 +30,18 @@
 /recordings/*
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
+# The site's own CSS and JS: in dist/ every mention of them carries a version made from their content
+# (cases.css?v=1a2b3c4d5e, tools/build-dist.mjs), so a changed file has a new address. The build stops if even
+# one mention has no version: that's what makes a year safe here.
+/css/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+/js/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
 # The libraries' folders carry their version numbers, so they never change either.
 /js/vendor/*
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
-# (Everything else, the pages and the site's own CSS and JS, is checked with the server on every visit
-#  (max-age=0, must-revalidate, from the /* block above), so a change shows up straight away.)
+# (Everything else, above all the pages, is checked with the server on every visit (max-age=0,
+#  must-revalidate, from the /* block above), so a change shows up straight away.)

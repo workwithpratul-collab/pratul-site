@@ -114,3 +114,20 @@ Checked on the overview and all five project pages at 1440, 1024, 768 and 390 wi
 **After you push**
 - [ ] Send yourself one real message with the form, and check it arrives.
 - [ ] Open `pratul.dev/case-studies/kings-garden.html`. It should go to the nursery's page.
+
+## Old CSS and JS after an update (fixed for good)
+
+**What went wrong:** returning visitors got the new page with the old, saved styles, so it looked broken.
+
+**The fix:** `node tools/build-dist.mjs` now gives every CSS and JS file a version, made from what's in it, like
+`cases.css?v=5d96c7cd4a`. Change the file and its version changes, so browsers see a new address and fetch it.
+Files that didn't change stay saved, which keeps return visits fast.
+
+- It covers the pages and every script that loads another script. If a script deep down changes, everything
+  that loads it gets a new version too.
+- You don't have to do anything. Your own files and Live Server work exactly as before.
+- Browsers may now keep CSS and JS for a year. Pages are still checked on every visit.
+- If a file is ever mentioned without its version, the build stops and says where.
+
+**Tested:** I changed one line in `css/cases.css`, and only its version changed. A pretend returning visitor then
+got the new styles straight away.

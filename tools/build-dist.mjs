@@ -12,7 +12,10 @@
 //      A file inside the allowed folders that nothing uses is left out too.
 //   3. CHECKS the result: every file the pages refer to must be in dist/ (or the build stops), and it
 //      lists everything it left out.
-// It also writes the security settings (dist/_headers, from _headers.template): the fingerprints of the
+// It also gives every CSS and JS file a VERSION in dist/ ("cases.css?v=1a2b3c4d5e"), made from what's in it.
+// Browsers may then keep the files for a year, and still get a changed one at once: its address is new. The
+// source files never carry versions, so nothing changes while working with Live Server.
+// And it writes the security settings (dist/_headers, from _headers.template): the fingerprints of the
 // pages' few inline scripts are worked out here, so the Content Security Policy always matches the pages.
 // It never changes or deletes anything outside dist/. (A helper you run, like build-projects.mjs: the
 // site itself stays plain files, with no build step needed to work on it.)
@@ -169,13 +172,94 @@ while (queue.length) {
   }
 }
 
-// ---------- 3. The security settings (_headers) ----------
+// ---------- 3. Versions: every CSS and JS file gets ?v=... wherever it's used ----------
+// (js/vendor isn't included: its folders already carry the libraries' version numbers.)
+const isCode = (f) => /^(css|js)\/.+\.(css|js)$/.test(f) && !f.startsWith('js/vendor/');
+const codeFiles = new Set([...used].filter(isCode));
+
+// Which of those files does an address written in `from` point to? "./x.js" and "../x.js" start at the file
+// itself; a plain "js/x.js" can also start at the top of the site (js/device.js writes them that way).
+function codeFile(ref, from) {
+  const starts = ref.startsWith('.') ? [path.posix.dirname(from)] : [path.posix.dirname(from), '.'];
+  return starts.map((d) => path.posix.normalize(path.posix.join(d, ref))).find((p) => codeFiles.has(p));
+}
+
+// Write a file's text again with a version behind every address of a CSS or JS file. versionOf says which.
+function withVersions(text, from, versionOf) {
+  // Names put together in code: 'css/' + n + '.css' (the 404 page). Only n's value tells which file it is, so
+  // a small list of versions is written in, and n picks from it.
+  text = text.replace(/([\w./-]*\/)' \+ (\w+) \+ '\.(css|js)(?=")/g, (whole, folder, name, ext) => {
+    const list = {};
+    for (const m of text.matchAll(/'([\w-]+)'/g)) {
+      const file = codeFile(`${folder}${m[1]}.${ext}`, from);
+      if (file) list[m[1]] = versionOf(file);
+    }
+    return Object.keys(list).length ? `${folder}' + ${name} + '.${ext}?v=' + (${JSON.stringify(list)})[${name}] + '` : whole;
+  });
+  // Every address in quotes: <link href>, <script src>, import, import(), new URL(), device.js's preload list.
+  // (Not the words that .replace() looks FOR: they aren't an address, just text to find.)
+  text = text.replace(/(?<!\.replace\()(['"`])([\w@./-]+\.(?:css|js))\1/g, (whole, q, ref) => {
+    const file = codeFile(ref, from);
+    return file ? `${q}${ref}?v=${versionOf(file)}${q}` : whole;
+  });
+  // device.js works out the other files' addresses from its own: without its own version, please.
+  return text.replaceAll("document.currentScript.getAttribute('src')", "(document.currentScript.getAttribute('src') || '').split('?')[0]");
+}
+
+// A file's version: the fingerprint of its own text AND of every file it leads to, however deep. So a change
+// in one file gives a new version to it and to everything that loads it, and to nothing else. (Taking the whole
+// family at once, instead of one file after another, also works when two files load each other.)
+const plain = new Map(), leadsTo = new Map();
+for (const f of codeFiles) {
+  const found = new Set();
+  plain.set(f, withVersions(read(f), f, (file) => { found.add(file); return ''; }));
+  leadsTo.set(f, found);
+}
+const versions = new Map();
+for (const f of codeFiles) {
+  const family = new Set([f]);
+  for (const g of family) for (const next of leadsTo.get(g)) family.add(next);   // (a Set also visits what's added on the way)
+  const hash = crypto.createHash('sha256');
+  for (const g of [...family].sort()) hash.update(`${g}\0${plain.get(g)}\0`);
+  versions.set(f, hash.digest('hex').slice(0, 10));
+}
+// The final text of every page, stylesheet and script (everything else is copied as it is).
+const finalText = new Map();
+for (const f of used) if (f.endsWith('.html') || isCode(f)) finalText.set(f, withVersions(read(f), f, (file) => versions.get(file)));
+
+// The safety check: look through the final files in a simpler way for any CSS or JS address WITHOUT its version.
+// Such a file could stay out of date in a visitor's browser for a year (_headers.template), so the build stops.
+const unversioned = [];
+const codeNames = new Set([...codeFiles].map((f) => path.posix.basename(f)));
+for (const [f, text] of finalText) {
+  const code = stripComments(text, f).replace(/<script type="application\/(ld\+)?json"[\s\S]*?<\/script>/g, '')
+    .replace(/\.(css|js)\?v=' \+ \(\{("[\w-]+":"[0-9a-f]{10}",?)+\}\)\[\w+\]/g, '');   // (a name put together in code, with its list)
+  for (const m of code.matchAll(/(\.replace\(['"`])?([^\s'"`()<>=]*)\.(css|js)(?![\w.-])(\?v=([0-9a-f]{10}))?(?=['"`)>?#&\s])/g)) {
+    const [, searched, start, ext, , version] = m;
+    const name = path.posix.basename(`${start}.${ext}`);
+    // ('.css', `${n}-x.css` or './' + n + '-x.css': which file it is can't be read here)
+    const madeInCode = /(^|\/)$|\}/.test(start) || /\+\s*['"`]$/.test(code.slice(0, m.index));
+    if (searched || start.includes('@') || /^three\//.test(start)) continue;   // (text to find; a library)
+    if (version ? (madeInCode || !codeNames.has(name) || [...versions].some(([g, v]) => v === version && path.posix.basename(g) === name)) : !(madeInCode || codeNames.has(name))) continue;
+    unversioned.push(`${f} mentions ${m[0]}`);
+  }
+}
+if (unversioned.length) {
+  console.error(`Stopped: these mentions of a CSS or JS file have no version, or a wrong one, so visitors could be left with an
+old copy of it for up to a year:
+  ${[...new Set(unversioned)].join('\n  ')}
+Write the address as plain text in quotes ('./file.js'), or teach withVersions() in tools/build-dist.mjs this new way.`);
+  process.exit(1);
+}
+
+// ---------- 4. The security settings (_headers) ----------
 // _headers.template holds them, with {{SCRIPT_HASHES}} where the pages' inline scripts go: each one is
 // allowed by its fingerprint (sha256), so no other inline script can ever run. (JSON data blocks aren't
 // code, so they need none; the import map is, so it gets one.)
 const hashes = new Set();
 for (const page of [...used].filter((f) => f.endsWith('.html'))) {
-  for (const m of read(page).matchAll(/<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/g)) {
+  // (from the FINAL page: a version added inside a script changes its fingerprint)
+  for (const m of finalText.get(page).matchAll(/<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/g)) {
     if (/type="application\/(ld\+)?json"/.test(m[1])) continue;
     hashes.add(`'sha256-${crypto.createHash('sha256').update(m[2], 'utf8').digest('base64')}'`);
   }
@@ -194,7 +278,7 @@ let bytes = 0;
 for (const f of [...used].sort()) {
   const to = path.join(out, f);
   fs.mkdirSync(path.dirname(to), { recursive: true });
-  fs.copyFileSync(path.join(root, f), to);
+  if (finalText.has(f)) fs.writeFileSync(to, finalText.get(f)); else fs.copyFileSync(path.join(root, f), to);
   bytes += fs.statSync(to).size;
 }
 if (headers) { fs.writeFileSync(path.join(out, '_headers'), headers); bytes += Buffer.byteLength(headers); }
@@ -205,6 +289,7 @@ const left = [...candidates].filter((f) => !used.has(f)).concat(FOLDERS.flatMap(
 const leftBytes = left.reduce((s, f) => s + fs.statSync(path.join(root, f)).size, 0);
 const topLevel = fs.readdirSync(root).filter((n) => !['dist', '.git', '_headers.template', ...FOLDERS].includes(n) && !used.has(n));
 console.log(`dist/: ${used.size + (headers ? 1 : 0)} files, ${mb(bytes)}.` + (headers ? ` _headers written (${hashes.size} inline script fingerprints).` : ''));
+console.log(`Versions: ${versions.size} CSS and JS files, every mention of them checked.`);
 console.log(`Not shipped, from the project's top level: ${topLevel.join(', ')}`);
 console.log(`Left out of the allowed folders (nothing uses them, or listed in NOT_NEEDED): ${left.length} files, ${mb(leftBytes)}`);
 for (const f of left) console.log('  ' + f);

@@ -193,8 +193,9 @@ rebuilt from scratch each time. Nothing outside `dist/` is changed.
 **One rule that comes with it:** pictures, fonts, 3D files and videos (`assets/`, `recordings/`) are kept by
 visitors' browsers for a year (`_headers.template`), which makes return visits fast. So when you replace
 one, give the new file a **new name** (e.g. `summit-still-2.webp`) and point the page at it; a file changed
-under the same name could keep showing the old version for a year. Pages, CSS and JS are checked on every
-visit, so edits to those show up straight away.
+under the same name could keep showing the old version for a year. Pages are checked on every visit, and
+the build gives every CSS and JS file a version made from its content (`cases.css?v=1a2b3c4d5e`), so edits to
+those show up straight away without any renaming.
 
 `_headers.template` also holds the security settings, including the Content Security Policy (the list of
 what the pages may load). If you ever add something from another website (a font, a script, an embed), it
