@@ -8,7 +8,7 @@ third-party requests: see the privacy policy). Only the files the site imports a
 |---|---|---|
 | three | 0.187.0 | the 3D film and the phone's live summit (plus the GLTF/FBX loaders, BufferGeometryUtils, SkeletonUtils, RoundedBoxGeometry, and what they import) |
 | @pixiv/three-vrm | 3.5.5 | the trekker (a VRM character) |
-| gsap | 3.15.1 | animation (with ScrollTrigger, SplitText, Observer) |
+| gsap | 3.15.1 | animation (with ScrollTrigger, SplitText, Observer, and Flip with its utils/matrix.js for the case studies' filter) |
 | lenis | 1.3.27 | smooth scrolling |
 
 The import map in `index.html` points at these files, and `js/device.js` preloads them.

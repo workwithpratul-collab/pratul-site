@@ -1,0 +1,403 @@
+<!doctype html>
+<!-- made by tools/build-projects.mjs from content/projects.json: don't edit by hand -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script src="../../js/device.js" data-preload="false"></script>
+  <!-- The gentle arrivals (js/cases.js, js/cases/) start hidden only when motion is welcome; set here, before
+       the page draws, so nothing flashes. If the page's script hasn't started after 3 s, everything shows
+       anyway. And when a card has just grown into this page (the browser's own page transition), its screens
+       and name are already in place: they don't arrive a second time. -->
+  <script>
+    (function () {
+      var html = document.documentElement;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        html.classList.add('cases-fade');
+        setTimeout(function () { if (!window.__casesReady) html.classList.remove('cases-fade'); }, 3000);
+      }
+      addEventListener('pagereveal', function (e) { if (e.viewTransition) html.classList.add('from-card'); });
+    })();
+  </script>
+  <title>E-commerce plant nursery · Case study · Pratul</title>
+  <meta name="description" content="Ordering a plant online, made to feel as safe as walking through the glasshouse. An online nursery with a cinematic film and 360° plants you can turn.">
+  <meta name="theme-color" content="#17142b">
+  <link rel="canonical" href="https://pratul.dev/case-studies/plant-nursery/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Pratul">
+  <meta property="og:title" content="E-commerce plant nursery · Case study">
+  <meta property="og:description" content="Ordering a plant online, made to feel as safe as walking through the glasshouse.">
+  <meta property="og:url" content="https://pratul.dev/case-studies/plant-nursery/">
+  <meta property="og:image" content="https://pratul.dev/assets/work/frames/kings-garden-1200.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="750">
+  <meta property="og:image:alt" content="E-commerce plant nursery: a sunlit glasshouse full of plants, with the words “Before a plant reaches your home, it grows here.”">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="E-commerce plant nursery · Case study">
+  <meta name="twitter:description" content="Ordering a plant online, made to feel as safe as walking through the glasshouse.">
+  <meta name="twitter:image" content="https://pratul.dev/assets/work/frames/kings-garden-1200.webp">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "@id": "https://pratul.dev/case-studies/plant-nursery/#case-study",
+    "name": "E-commerce plant nursery",
+    "headline": "E-commerce plant nursery: case study",
+    "description": "Ordering a plant online, made to feel as safe as walking through the glasshouse.",
+    "genre": "Client project",
+    "about": "Online shop",
+    "keywords": "Scroll film, 360° plants, WhatsApp checkout",
+    "url": "https://pratul.dev/case-studies/plant-nursery/",
+    "image": "https://pratul.dev/assets/work/frames/kings-garden-1200.webp",
+    "inLanguage": "en",
+    "creator": {
+      "@type": "Person",
+      "@id": "https://pratul.dev/#pratul",
+      "name": "Pratul",
+      "url": "https://pratul.dev"
+    }
+  }
+  </script>
+  <!-- The tab icon and home-screen icons: Pratul's P logo (assets/brand/favicon-p-*). The .ico holds
+       16, 32 and 48 px for older browsers; the manifest gives Android its 192 and 512 px icons. -->
+  <link rel="icon" href="../../assets/brand/favicon-p.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="../../assets/brand/favicon-p-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../../assets/brand/favicon-p-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/brand/favicon-p-180.png">
+  <link rel="manifest" href="../../site.webmanifest">
+  <!-- Self-hosted fonts (css/tokens.css). -->
+  <link rel="preload" href="../../assets/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/manrope-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- /icons -->
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/home.css">
+  <link rel="stylesheet" href="../../css/cases.css">
+</head>
+<body class="cases-page project-page">
+  <a class="skip-to-content" href="#content">Skip to content</a>
+
+  <!-- Line icons, drawn once and reused (as on the home page). -->
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-ne" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M9 7v10l8-5z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1-5.4-3-5.4 3 1.1-6.1L3.2 9.6l6.1-.8z"/></symbol>
+  </svg>
+
+  <!-- The home page's top bar: the wordmark, the sections (on the home page) and Book a call. -->
+  <header class="nav is-shown is-solid" id="site-nav">
+    <a class="nav__name wordmark" href="../../index.html" aria-label="Pratul.dev, home"><span class="wordmark__p">P</span><span class="wordmark__ratul">RATUL</span><span class="wordmark__dev">.dev</span></a>
+    <nav class="nav__links" id="nav-links" aria-label="Sections">
+      <a href="../../index.html#services">Services</a>
+      <a href="../">Work</a>
+      <a href="../../index.html#process">Process</a>
+      <a href="../../index.html#about">About</a>
+      <a class="m-only" href="../../index.html#contact">Contact</a>
+      <a class="btn btn--primary nav__book m-only" href="../../index.html#contact">Book a call<svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>
+    </nav>
+    <a class="btn btn--primary btn--small" href="../../index.html#contact">Book a call</a>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span><span></span></button>
+  </header>
+
+  <main id="content" class="cases project">
+    <header class="project-head">
+      <p class="project-top"><a href="../"><svg class="i" aria-hidden="true"><use href="#i-left"/></svg>All case studies</a><span>Case study 1 of 5</span></p>
+      <p class="project-kind"><span><span class="num">01</span> · Online shop</span><span class="honest">Client project</span></p>
+      <h1 class="project-name" data-name style="view-transition-name: name-plant-nursery">E-commerce plant nursery</h1>
+      <p class="project-line" data-fade>Ordering a plant online, made to feel as safe as walking through the glasshouse.</p>
+    </header>
+
+    <div class="project-body">
+      <!-- The site itself: on a laptop and (where there's a recording) a phone. It stays in view while you read. -->
+      <div class="project-media">
+        <div class="stage" style="--glow: #3E6B45; view-transition-name: stage-plant-nursery">
+          <span class="stage__glow" aria-hidden="true"></span>
+          <div class="device device--laptop" data-depth="0">
+            <div class="device__in">
+              <div class="device__lid"><div class="device__screen">
+                <img src="../../recordings/trails/plant-nursery-laptop-poster.webp" srcset="../../recordings/trails/plant-nursery-laptop-poster.webp 960w, ../../recordings/cases/plant-nursery-poster.webp 1280w" sizes="(min-width: 900px) 46vw, 74vw" width="1280" height="800" fetchpriority="high" decoding="async" alt="E-commerce plant nursery on a laptop: a sunlit glasshouse full of plants, with the words “Before a plant reaches your home, it grows here.”">
+                <video class="recording__video" muted loop playsinline preload="none" width="1280" height="800" tabindex="-1" aria-label="Screen recording of the plant nursery site: the scroll film of the greenhouse and the plant being wrapped, the gold crest flying into the menu, a before and after slider in a styled café, and a monstera turned round in 360 degrees.">
+                  <source data-src="../../recordings/cases/plant-nursery.webm" data-light="../../recordings/trails/plant-nursery-laptop.webm" type="video/webm">
+                  <source data-src="../../recordings/cases/plant-nursery.mp4" data-light="../../recordings/trails/plant-nursery-laptop.mp4" type="video/mp4">
+                </video>
+              </div></div>
+              <span class="device__base" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="device device--phone" data-depth="1">
+            <div class="device__in">
+              <div class="device__screen">
+                <img src="../../recordings/phone/plant-nursery-poster.webp" width="390" height="844" fetchpriority="high" decoding="async" alt="E-commerce plant nursery on a phone">
+                <video class="recording__video" muted loop playsinline preload="none" width="390" height="844" tabindex="-1" aria-hidden="true">
+                  <source data-src="../../recordings/phone/plant-nursery.webm" type="video/webm">
+                  <source data-src="../../recordings/phone/plant-nursery.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="project-caption">The film, the crest flying into the menu, a before and after, and a plant turned in 360°.</p>
+        <div class="project-actions">
+          <a class="btn btn--primary" data-magnet="" href="../../recordings/cases/plant-nursery.mp4" data-watch data-laptop="../../recordings/cases/plant-nursery" data-phone="../../recordings/phone/plant-nursery" data-name="E-commerce plant nursery"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span><span class="f-long">Watch the recording</span><span class="m-short">Recording</span></span></a>
+        </div>
+      </div>
+
+      <section class="story" aria-label="The story in three steps">
+        <span class="story__line" aria-hidden="true"><span class="story__fill"></span></span>
+        <ol role="list">
+          <li class="story__step"><span class="story__dot" aria-hidden="true"></span><div class="story__words"><h2 class="story__label">Before</h2><p>A photo and a price, and a little faith that the plant will arrive in one piece.</p></div></li>
+          <li class="story__step"><span class="story__dot" aria-hidden="true"></span><div class="story__words"><h2 class="story__label">The problem</h2><p>Buyers picture snapped stems and yellow leaves, and wonder whether the plant will look anything like its photo.</p></div></li>
+          <li class="story__step story__step--last"><span class="story__dot" aria-hidden="true"></span><div class="story__words"><h2 class="story__label">What the site changed</h2><p>A film shows the care first, every plant turns in 360°, and a cart can go to a checkout or straight to the nursery on WhatsApp.</p></div></li>
+        </ol>
+      </section>
+
+      <div class="project-words">
+        <section class="part" aria-labelledby="t-people">
+          <h2 class="part__label" id="t-people">The people</h2>
+          <p class="part__big" data-fade>Buying a plant online takes a little faith. The buyer is picturing a box arriving with snapped stems and yellow leaves, and wondering whether the plant in the photo will look anything like the one at their door.</p>
+        </section>
+        <section class="part" aria-labelledby="t-goal">
+          <h2 class="part__label" id="t-goal">What the site had to do</h2>
+          <p class="part__big" data-fade>Show the care before the sale, so ordering a plant feels as safe as walking through the glasshouse. And then make buying easy, the way the nursery's customers already like to buy.</p>
+        </section>
+        <section class="part" aria-labelledby="t-built">
+          <h2 class="part__label" id="t-built">What I built</h2>
+          <p class="part__text" data-fade>This one shows I can build <strong>3D, interactive e-commerce</strong>, not just a pretty page:</p>
+          <ol class="built" role="list">
+            <li><span class="num built__num" aria-hidden="true">01</span><p data-fade><strong>A cinematic film</strong> of the nursery's work, played by scrolling: the greenhouse at golden hour, a monstera misted and wrapped by hand, the delivery van, and a room filling with plants.</p></li>
+            <li><span class="num built__num" aria-hidden="true">02</span><p data-fade><strong>360° plants you can turn</strong>, every plant and pot, by dragging, swiping or using the keys.</p></li>
+            <li><span class="num built__num" aria-hidden="true">03</span><p data-fade><strong>Product pages</strong> with care guides, details and "Choose a pot" with a live total.</p></li>
+            <li><span class="num built__num" aria-hidden="true">04</span><p data-fade><strong>Styling projects</strong> for homes, cafés and offices, with before and after sliders.</p></li>
+            <li><span class="num built__num" aria-hidden="true">05</span><p data-fade><strong>Ordering online or on WhatsApp</strong>: a cart that goes through a checkout, or straight to the nursery as a message.</p></li>
+          </ol>
+        </section>
+        <section class="part" aria-labelledby="t-decisions">
+          <h2 class="part__label" id="t-decisions">Key decisions</h2>
+          <ol class="decisions" role="list">
+            <li><h3>Show the care, not just the catalogue.</h3><p data-fade>The film follows a day of real work, so buyers see how their plant is looked after before it ever reaches them. The nursery's name only appears at the end, when its gold crest glides into the menu.</p></li>
+            <li><h3>Let people turn the plant round.</h3><p data-fade>A photo hides the back of a plant. In 360° you can drag it round, like standing at the bench, and see exactly what you're getting.</p></li>
+            <li><h3>Order the way people already do.</h3><p data-fade>Plenty of customers would rather send a message than fill in a form, so every cart can go to the nursery on WhatsApp as well as through a regular checkout.</p></li>
+          </ol>
+        </section>
+        <section class="part" aria-labelledby="t-note">
+          <h2 class="part__label" id="t-note">A note</h2>
+          <p class="part__text" data-fade>Built for Akash's nursery. It isn't live yet, so there's no link to share. Until it launches, the prices, photos and reviews on it are placeholders.</p>
+        </section>
+      </div>
+    </div>
+
+    <!-- The client's own words. -->
+    <figure class="case-quote">
+      <span class="quote__mark" aria-hidden="true">&ldquo;</span>
+      <blockquote class="quote__text"><p data-words>Fantastic! Absolutely fantastic… I was stunned the moment I saw my website it was pure art 🤌🏽</p></blockquote>
+      <figcaption class="quote__name">Akash, owner of the nursery</figcaption>
+    </figure>
+
+    <!-- The other projects: drag (or swipe) sideways. -->
+    <section class="next cases-close" aria-labelledby="t-next">
+      <div class="next__head">
+        <h2 class="next__title" id="t-next">Next, see <em>another project.</em></h2>
+        <a class="btn-link" href="../">All case studies</a>
+      </div>
+      <ul class="next__row" role="list" data-drag>
+        <li class="ccard ccard--mini">
+          <article class="ccard__in" style="--glow: #A8603E">
+            <span class="ccard__spot" aria-hidden="true"></span>
+            <div class="stage" style="--glow: #A8603E; view-transition-name: stage-olive-ember">
+              <span class="stage__glow" aria-hidden="true"></span>
+              <div class="device device--laptop" data-depth="0">
+                <div class="device__in">
+                  <div class="device__lid"><div class="device__screen">
+                    <img src="../../recordings/trails/olive-ember-laptop-poster.webp" width="960" height="600" loading="lazy" decoding="async" alt="Olive &amp; Ember on a laptop: a plate of grilled octopus by a wood fire, with the words “A little warmth, a lot of flavour.”">
+                    <video class="recording__video" muted loop playsinline preload="none" width="960" height="600" tabindex="-1" aria-hidden="true">
+                      <source data-src="../../recordings/trails/olive-ember-laptop.webm" type="video/webm">
+                      <source data-src="../../recordings/trails/olive-ember-laptop.mp4" type="video/mp4">
+                    </video>
+                  </div></div>
+                  <span class="device__base" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="device device--phone" data-depth="1">
+                <div class="device__in">
+                  <div class="device__screen">
+                    <img src="../../recordings/phone/olive-ember-poster.webp" width="390" height="844" loading="lazy" decoding="async" alt="Olive &amp; Ember on a phone">
+                    <video class="recording__video" muted loop playsinline preload="none" width="390" height="844" tabindex="-1" aria-hidden="true">
+                      <source data-src="../../recordings/phone/olive-ember.webm" type="video/webm">
+                      <source data-src="../../recordings/phone/olive-ember.mp4" type="video/mp4">
+                    </video>
+                  </div>
+                </div>
+              </div>
+              <span class="honest stage__badge">Concept</span>
+            </div>
+            <div class="ccard__body">
+              <p class="ccard__kind"><span class="num">02</span> · Mediterranean restaurant</p>
+              <h3 class="ccard__name" style="view-transition-name: name-olive-ember"><a class="ccard__link" href="../olive-ember/">Olive &amp; Ember</a></h3>
+            </div>
+          </article>
+        </li>
+        <li class="ccard ccard--mini">
+          <article class="ccard__in" style="--glow: #B8404A">
+            <span class="ccard__spot" aria-hidden="true"></span>
+            <div class="stage" style="--glow: #B8404A; view-transition-name: stage-bodyfid">
+              <span class="stage__glow" aria-hidden="true"></span>
+              <div class="device device--laptop" data-depth="0">
+                <div class="device__in">
+                  <div class="device__lid"><div class="device__screen">
+                    <img src="../../recordings/trails/bodyfid-laptop-poster.webp" width="960" height="600" loading="lazy" decoding="async" alt="BODYFID on a laptop: the gym floor in the dark, with the words “Train harder. Get stronger.”">
+                    <video class="recording__video" muted loop playsinline preload="none" width="960" height="600" tabindex="-1" aria-hidden="true">
+                      <source data-src="../../recordings/trails/bodyfid-laptop.webm" type="video/webm">
+                      <source data-src="../../recordings/trails/bodyfid-laptop.mp4" type="video/mp4">
+                    </video>
+                  </div></div>
+                  <span class="device__base" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="device device--phone" data-depth="1">
+                <div class="device__in">
+                  <div class="device__screen">
+                    <img src="../../recordings/phone/bodyfid-poster.webp" width="390" height="844" loading="lazy" decoding="async" alt="BODYFID on a phone">
+                    <video class="recording__video" muted loop playsinline preload="none" width="390" height="844" tabindex="-1" aria-hidden="true">
+                      <source data-src="../../recordings/phone/bodyfid.webm" type="video/webm">
+                      <source data-src="../../recordings/phone/bodyfid.mp4" type="video/mp4">
+                    </video>
+                  </div>
+                </div>
+              </div>
+              <span class="honest stage__badge">Client project</span>
+            </div>
+            <div class="ccard__body">
+              <p class="ccard__kind"><span class="num">03</span> · Gym</p>
+              <h3 class="ccard__name" style="view-transition-name: name-bodyfid"><a class="ccard__link" href="../bodyfid/">BODYFID</a></h3>
+            </div>
+          </article>
+        </li>
+        <li class="ccard ccard--mini">
+          <article class="ccard__in" style="--glow: #6B55C9">
+            <span class="ccard__spot" aria-hidden="true"></span>
+            <div class="stage" style="--glow: #6B55C9; view-transition-name: stage-agency">
+              <span class="stage__glow" aria-hidden="true"></span>
+              <div class="device device--laptop" data-depth="0">
+                <div class="device__in">
+                  <div class="device__lid"><div class="device__screen">
+                    <img src="../../recordings/trails/agency-site-laptop-poster.webp" width="960" height="600" loading="lazy" decoding="async" alt="Advertising &amp; branding agency on a laptop: a blank printing sheet unrolling, with the words “Every hoarding starts as a blank sheet.”">
+                    <video class="recording__video" muted loop playsinline preload="none" width="960" height="600" tabindex="-1" aria-hidden="true">
+                      <source data-src="../../recordings/trails/agency-site-laptop.webm" type="video/webm">
+                      <source data-src="../../recordings/trails/agency-site-laptop.mp4" type="video/mp4">
+                    </video>
+                  </div></div>
+                  <span class="device__base" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="device device--phone" data-depth="1">
+                <div class="device__in">
+                  <div class="device__screen">
+                    <img src="../../recordings/phone/agency-site-poster.webp" width="390" height="844" loading="lazy" decoding="async" alt="Advertising &amp; branding agency on a phone">
+                    <video class="recording__video" muted loop playsinline preload="none" width="390" height="844" tabindex="-1" aria-hidden="true">
+                      <source data-src="../../recordings/phone/agency-site.webm" type="video/webm">
+                      <source data-src="../../recordings/phone/agency-site.mp4" type="video/mp4">
+                    </video>
+                  </div>
+                </div>
+              </div>
+              <span class="honest stage__badge">Pitch demo</span>
+            </div>
+            <div class="ccard__body">
+              <p class="ccard__kind"><span class="num">04</span> · Two sites</p>
+              <h3 class="ccard__name" style="view-transition-name: name-agency"><a class="ccard__link" href="../agency/">Advertising &amp; branding agency</a></h3>
+            </div>
+          </article>
+        </li>
+        <li class="ccard ccard--mini">
+          <article class="ccard__in" style="--glow: #7E957C">
+            <span class="ccard__spot" aria-hidden="true"></span>
+            <div class="stage" style="--glow: #7E957C; view-transition-name: stage-dermae">
+              <span class="stage__glow" aria-hidden="true"></span>
+              <div class="device device--laptop" data-depth="0">
+                <div class="device__in">
+                  <div class="device__lid"><div class="device__screen">
+                    <img src="../../recordings/trails/dermae-laptop-poster.webp" width="960" height="600" loading="lazy" decoding="async" alt="DERMAÉ on a laptop: a drop of serum on skin, with the words “Specialist skin care, carefully considered.”">
+                    <video class="recording__video" muted loop playsinline preload="none" width="960" height="600" tabindex="-1" aria-hidden="true">
+                      <source data-src="../../recordings/trails/dermae-laptop.webm" type="video/webm">
+                      <source data-src="../../recordings/trails/dermae-laptop.mp4" type="video/mp4">
+                    </video>
+                  </div></div>
+                  <span class="device__base" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="device device--phone" data-depth="1">
+                <div class="device__in">
+                  <div class="device__screen">
+                    <img src="../../recordings/phone/dermae-poster.webp" width="390" height="844" loading="lazy" decoding="async" alt="DERMAÉ on a phone">
+                    <video class="recording__video" muted loop playsinline preload="none" width="390" height="844" tabindex="-1" aria-hidden="true">
+                      <source data-src="../../recordings/phone/dermae.webm" type="video/webm">
+                      <source data-src="../../recordings/phone/dermae.mp4" type="video/mp4">
+                    </video>
+                  </div>
+                </div>
+              </div>
+              <span class="honest stage__badge">Concept</span>
+            </div>
+            <div class="ccard__body">
+              <p class="ccard__kind"><span class="num">05</span> · Dermatology clinic</p>
+              <h3 class="ccard__name" style="view-transition-name: name-dermae"><a class="ccard__link" href="../dermae/">DERMAÉ</a></h3>
+            </div>
+          </article>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer" aria-labelledby="footer-title">
+    <picture class="footer__art">
+      <img src="../../assets/footer/footer-summit-crowd-1774.webp" srcset="../../assets/footer/footer-summit-crowd-960.webp 960w, ../../assets/footer/footer-summit-crowd-1774.webp 1774w" sizes="100vw" width="1774" height="887" loading="lazy" decoding="async" alt="The trekker standing on a snowy summit at sunset while a crowd below points up at him">
+    </picture>
+    <div class="footer__call">
+      <h2 class="footer__title" id="footer-title">Be the business they <em>look up to.</em></h2>
+      <div class="footer__ctas">
+        <a class="btn btn--primary" href="../../index.html#contact">Book a call<svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>
+        <a class="btn btn--line" href="mailto:talk@pratul.dev" data-placeholder="YOUR_EMAIL">Email me</a>
+      </div>
+    </div>
+    <div class="footer__base">
+      <div class="footer__brand">
+        <a class="wordmark footer__mark" href="../../index.html" aria-label="Pratul.dev, home"><span class="wordmark__p">P</span><span class="wordmark__ratul">RATUL</span><span class="wordmark__dev">.dev</span></a>
+        <p class="footer__small">© <span data-year>2026</span> Pratul · Based in India, working worldwide</p>
+        <!-- The year fills itself in (2026 above is what shows without JavaScript), so it never goes stale. -->
+        <script>document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });</script>
+      </div>
+      <nav class="footer__cols" aria-label="Footer">
+        <div class="footer__col">
+          <h3 class="footer__label">Explore</h3>
+          <ul role="list">
+            <li><a href="../../index.html#services">Services</a></li>
+            <li><a href="../">Work</a></li>
+            <li><a href="../../index.html#process">Process</a></li>
+            <li class="f-only"><a href="../../index.html#about">About</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h3 class="footer__label">Elsewhere</h3>
+          <ul role="list">
+            <li><a href="https://www.instagram.com/buildwith.lr_/" data-placeholder="INSTAGRAM_URL" rel="me noopener noreferrer" target="_blank">Instagram</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h3 class="footer__label">Say hello</h3>
+          <ul role="list">
+            <li><a href="../../index.html#contact">Contact</a></li>
+            <li><a href="../../privacy.html">Privacy</a><a href="../../terms.html">Terms</a></li>
+            <li><a class="footer__top-link" href="../../index.html">Back to the summit<span aria-hidden="true"> ↑</span></a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module" src="../../js/cases.js"></script>
+  <script type="module" src="../../js/cases/project.js"></script>
+</body>
+</html>

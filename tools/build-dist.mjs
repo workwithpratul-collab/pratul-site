@@ -27,10 +27,13 @@ const rel = (abs) => path.relative(root, abs).split(path.sep).join('/');
 const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
 
 // ---------- 1. The allowlist ----------
-// The pages (where the crawl starts), including the old case-study addresses that forward to their
-// chapters, and the other files that live at the top of the site.
-const PAGES = ['index.html', 'case-studies/index.html', 'privacy.html', 'terms.html', '404.html',
-  'case-studies/kings-garden.html', 'case-studies/olive-ember.html', 'case-studies/trinetra.html', 'case-studies/dermae.html'];
+// The pages (where the crawl starts), and the other files that live at the top of the site. The case studies
+// are found by looking in their folder, so a new project needs no change here: the overview, every project's
+// page (case-studies/<id>/index.html), and the old addresses that forward to them (case-studies/*.html).
+const caseStudies = fs.readdirSync(path.join(root, 'case-studies'), { withFileTypes: true })
+  .map((d) => (d.isDirectory() ? `case-studies/${d.name}/index.html` : `case-studies/${d.name}`))
+  .filter((f) => f.endsWith('.html') && fs.existsSync(path.join(root, f)));
+const PAGES = ['index.html', ...caseStudies, 'privacy.html', 'terms.html', '404.html'];
 const TOP_FILES = ['robots.txt', 'sitemap.xml', 'site.webmanifest', '_redirects'];   // (+ _headers, written below)
 // The only folders a used file may come from.
 const FOLDERS = ['css', 'js', 'assets', 'recordings', 'case-studies'];

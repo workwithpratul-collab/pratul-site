@@ -108,9 +108,6 @@ if (work) {
   io.observe(work);
 }
 
-// The case study page: a "Visit site" button near the end of each chapter.
-if (document.querySelector('.chapter')) import('./casevisit.js').then((m) => m.initCaseVisit());
-
 // The footer, the same on the home page and the case study page: the portrait picture (js/phone/footer.js).
 initPhoneFooter();
 

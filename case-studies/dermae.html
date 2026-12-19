@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- This case study now lives as a chapter of the one case-study page (case-studies/index.html).
-       This little page keeps its old address working: it forwards straight to the chapter. The script
+  <!-- This case study now has its own page (case-studies/dermae/). On the live site _redirects forwards this
+       old address before this file is ever read; this little page is the fallback, and does the same. The script
        replaces this page in the history (so Back skips it); the meta refresh does the same without
        JavaScript; and the link below is there if neither can. -->
   <title>DERMAÉ · Case study · Pratul</title>
-  <meta name="description" content="The DERMAÉ dermatology clinic case study, now a chapter of the case studies page.">
+  <meta name="description" content="The DERMAÉ dermatology clinic case study.">
   <!-- (the address is one setting: site-url.txt; tools/set-site-url.mjs changes it everywhere) -->
-  <link rel="canonical" href="https://pratul.dev/case-studies/#dermae">
+  <link rel="canonical" href="https://pratul.dev/case-studies/dermae/">
   <meta name="robots" content="noindex, follow">
-  <script>location.replace('./' + location.search + '#dermae');</script>
-  <meta http-equiv="refresh" content="0; url=./#dermae">
+  <script>location.replace('./dermae/' + location.search);</script>
+  <meta http-equiv="refresh" content="0; url=./dermae/">
   <link rel="icon" href="../assets/brand/favicon-p.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="../assets/brand/favicon-p-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="../assets/brand/favicon-p-16.png" sizes="16x16" type="image/png">
@@ -23,6 +23,6 @@
   <style>body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--night); color: var(--cream); font-family: var(--font-body); } a { color: var(--amber); }</style>
 </head>
 <body>
-  <p>This case study has moved. <a href="./#dermae">Read DERMAÉ here</a>.</p>
+  <p>This case study has moved. <a href="./dermae/">Read DERMAÉ here</a>.</p>
 </body>
 </html>

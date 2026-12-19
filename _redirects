@@ -3,3 +3,11 @@
 # Send www.pratul.dev to pratul.dev, keeping the rest of the address. Switched off for now: remove the
 # "# " at the start of the line below once both addresses point at the site (at launch).
 # https://www.pratul.dev/* https://pratul.dev/:splat 301
+
+# The case studies' first addresses: each one has its own page now.
+/case-studies/kings-garden.html /case-studies/plant-nursery/ 301
+/case-studies/kings-garden /case-studies/plant-nursery/ 301
+/case-studies/trinetra.html /case-studies/agency/ 301
+/case-studies/trinetra /case-studies/agency/ 301
+/case-studies/olive-ember.html /case-studies/olive-ember/ 301
+/case-studies/dermae.html /case-studies/dermae/ 301

@@ -5,24 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- Which version this device gets (js/device.js): phones get the phone styles of the top bar and footer. -->
   <script src="../js/device.js" data-preload="false"></script>
-  <!-- The gentle fade-ins (js/cases.js) start hidden only when motion is welcome; set here, before the
-       page draws, so nothing flashes. -->
+  <!-- Old links to a chapter of this page (case-studies/#bodyfid) go to that project's own page. -->
+  <!-- projects:old-addresses (made by tools/build-projects.mjs from content/projects.json: don't edit by hand) -->
   <script>
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.documentElement.classList.add('cases-fade');
-      // (if the page's script ever fails to load, show everything anyway after 3 s)
-      setTimeout(function () { if (!window.__casesReady) document.documentElement.classList.remove('cases-fade'); }, 3000);
-    }
+    (function () {
+      var id = location.hash.slice(1);
+      if (["plant-nursery","olive-ember","bodyfid","agency","dermae"].indexOf(id) !== -1) location.replace('./' + id + '/' + location.search);
+    })();
   </script>
-  <title>Case studies · Five websites and the people they're for · Pratul</title>
-  <meta name="description" content="The stories behind five websites by Pratul: a plant nursery, a restaurant, a gym, an advertising agency and a dermatology clinic. Who each one was for, what it had to do, and the choices behind it.">
+  <!-- /projects:old-addresses -->
+  <!-- The gentle arrivals (js/cases.js, js/cases/) start hidden only when motion is welcome; set here, before
+       the page draws, so nothing flashes. If the page's script hasn't started after 3 s, everything shows
+       anyway. And when a card has just grown into this page (the browser's own page transition), its screens
+       and name are already in place: they don't arrive a second time. -->
+  <script>
+    (function () {
+      var html = document.documentElement;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        html.classList.add('cases-fade');
+        setTimeout(function () { if (!window.__casesReady) html.classList.remove('cases-fade'); }, 3000);
+      }
+      addEventListener('pagereveal', function (e) { if (e.viewTransition) html.classList.add('from-card'); });
+    })();
+  </script>
+  <title>Case studies · Websites and the people they're for · Pratul</title>
+  <meta name="description" content="The stories behind Pratul's websites: a plant nursery, a restaurant, a gym, an advertising agency, a dermatology clinic and more. Who each one was for, what it had to do, and the choices behind it.">
   <meta name="theme-color" content="#17142b">
   <!-- (the address is one setting: site-url.txt; tools/set-site-url.mjs changes it everywhere) -->
   <link rel="canonical" href="https://pratul.dev/case-studies/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Pratul">
   <meta property="og:title" content="Case studies · Pratul">
-  <meta property="og:description" content="Five websites and the people they're for: a plant nursery, a restaurant, a gym, an advertising agency and a skin clinic. What each had to do, and how it was built.">
+  <meta property="og:description" content="Websites and the people they're for: a plant nursery, a restaurant, a gym, an advertising agency and a skin clinic. What each had to do, and how it was built.">
   <meta property="og:url" content="https://pratul.dev/case-studies/">
   <meta property="og:image" content="https://pratul.dev/assets/share-summit.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -31,7 +45,7 @@
   <meta property="og:image:alt" content="The summit at sunrise above a sea of clouds, under the words &quot;I build websites that move business forward.&quot;">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Case studies · Pratul">
-  <meta name="twitter:description" content="Five websites and the people they're for: a plant nursery, a restaurant, a gym, an advertising agency and a skin clinic.">
+  <meta name="twitter:description" content="Websites and the people they're for: a plant nursery, a restaurant, a gym, an advertising agency and a skin clinic.">
   <meta name="twitter:image" content="https://pratul.dev/assets/share-summit.jpg">
   <!-- The tab icon and home-screen icons: Pratul's P logo (assets/brand/favicon-p-*). The .ico holds
        16, 32 and 48 px for older browsers; the manifest gives Android its 192 and 512 px icons. -->
@@ -43,21 +57,24 @@
   <!-- Self-hosted fonts (css/tokens.css). -->
   <link rel="preload" href="../assets/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/manrope-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- /icons -->
   <!-- The same design settings, top bar and footer as the home page (tokens, components, home), then
-       this page's own calm reading layout (cases.css). -->
+       the case studies' own layout (cases.css). -->
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/home.css">
   <link rel="stylesheet" href="../css/cases.css">
 </head>
-<body class="cases-page">
+<body class="cases-page overview-page">
   <a class="skip-to-content" href="#content">Skip to content</a>
 
   <!-- Line icons, drawn once and reused (as on the home page). -->
   <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="i-ne" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
-    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16M6 14l6 6 6-6"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M9 7v10l8-5z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1-5.4-3-5.4 3 1.1-6.1L3.2 9.6l6.1-.8z"/></symbol>
   </svg>
 
   <!-- The home page's top bar: the wordmark, the sections (on the home page) and Book a call. -->
@@ -77,375 +94,233 @@
 
   <main id="content" class="cases">
 
-    <!-- ========== OPENING: a short human intro, and the chapters ========== -->
+    <!-- ========== OPENING: the heading, a short human intro, and the filter ========== -->
     <header class="cases-open">
-      <div class="cases-open__words">
-        <p class="cases-kicker" data-fade>Case studies</p>
-        <h1 class="cases-open__title" data-fade>The stories behind <em>the work.</em></h1>
+      <h1 class="cases-open__title" data-title>The stories behind <em>the work.</em></h1>
+      <div class="cases-open__row">
         <p class="cases-open__lead" data-fade>Every site here began with a person on the other side of the screen: someone booking a skin appointment, ordering a plant, walking into a gym for the first time, choosing an agency, or picking a place for dinner. This is what each site had to do for them, and the choices that got it there.</p>
+        <div class="fpills" role="group" aria-label="Show projects" data-filters data-fade>
+          <!-- projects:filters (made by tools/build-projects.mjs from content/projects.json: don't edit by hand) -->
+          <button class="fpill" type="button" data-filter="all" aria-pressed="true">All <span class="fpill__n">· 5</span></button>
+          <button class="fpill" type="button" data-filter="websites" aria-pressed="false">Websites <span class="fpill__n">· 5</span></button>
+          <button class="fpill" type="button" data-filter="stores" aria-pressed="false">Stores <span class="fpill__n">· 1</span></button>
+          <button class="fpill" type="button" data-filter="experiences" aria-pressed="false">Experiences <span class="fpill__n">· 3</span></button>
+          <!-- (the same words on amber: only the chosen pill's part of it shows, and that window slides across) -->
+          <span class="fpills__on" aria-hidden="true"><span class="fpill">All <span class="fpill__n">· 5</span></span><span class="fpill">Websites <span class="fpill__n">· 5</span></span><span class="fpill">Stores <span class="fpill__n">· 1</span></span><span class="fpill">Experiences <span class="fpill__n">· 3</span></span></span>
+          <!-- /projects:filters -->
+        </div>
       </div>
-      <!-- The chapters: each row jumps to its story. -->
-      <nav class="cases-index" aria-label="The five projects" data-fade>
-        <ol role="list">
-          <!-- projects:case-index (made by tools/build-projects.mjs from content/projects.json: don't edit by hand) -->
-          <li><a href="#plant-nursery"><span class="cases-index__num" aria-hidden="true">01</span><span class="cases-index__name">E-commerce plant nursery</span><span class="cases-index__kind">Online shop</span><span class="honest">One of a kind</span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></a></li>
-          <li><a href="#olive-ember"><span class="cases-index__num" aria-hidden="true">02</span><span class="cases-index__name">Olive &amp; Ember</span><span class="cases-index__kind">Mediterranean restaurant</span><span class="honest">Concept</span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></a></li>
-          <li><a href="#bodyfid"><span class="cases-index__num" aria-hidden="true">03</span><span class="cases-index__name">BODYFID</span><span class="cases-index__kind">Gym</span><span class="honest">Client project</span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></a></li>
-          <li><a href="#agency"><span class="cases-index__num" aria-hidden="true">04</span><span class="cases-index__name">Advertising &amp; branding agency</span><span class="cases-index__kind">Two sites</span><span class="honest">Pitch demo</span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></a></li>
-          <li><a href="#dermae"><span class="cases-index__num" aria-hidden="true">05</span><span class="cases-index__name">DERMAÉ</span><span class="cases-index__kind">Dermatology clinic</span><span class="honest">Concept</span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></a></li>
-          <!-- /projects:case-index -->
-        </ol>
-      </nav>
+      <p class="visually-hidden" role="status" data-filter-status></p>
     </header>
 
-    <!-- Each chapter has the same rhythm, one idea per screen: the business and its people, what the site
-         had to do, what I built (with a recording), the key decisions, and the honest label (and a live
-         link where there is one). Recordings: recordings/cases/, made with a real browser at 1440 x 900. -->
-
-    <!-- projects:chapters (made by tools/build-projects.mjs from content/projects.json: don't edit by hand) -->
-    <!-- ========== 01 PLANT NURSERY ========== -->
-    <section class="chapter" id="plant-nursery" aria-labelledby="plant-nursery-title">
-      <header class="chapter__open" data-fade>
-        <p class="chapter__kicker"><span class="chapter__num">01</span>Online shop</p>
-        <h2 class="chapter__title" id="plant-nursery-title">E-commerce plant nursery</h2>
-        <p class="chapter__tag"><span class="honest">One of a kind</span></p>
-      </header>
-
-      <div class="beat" data-fade>
-        <p class="beat__label">The people</p>
-        <p class="beat__big">Buying a plant online takes a little faith. The buyer is picturing a box arriving with snapped stems and yellow leaves, and wondering whether the plant in the photo will look anything like the one at their door.</p>
-      </div>
-
-      <div class="beat" data-fade>
-        <p class="beat__label">What the site had to do</p>
-        <p class="beat__big">Show the care before the sale, so ordering a plant feels as safe as walking through the glasshouse. And then make buying easy, the way the nursery's customers already like to buy.</p>
-      </div>
-
-      <div class="beat beat--wide">
-        <div class="beat__words" data-fade>
-          <p class="beat__label">What I built</p>
-          <p class="beat__text">This one shows I can build <strong>3D, interactive e-commerce</strong>, not just a pretty page:</p>
-          <ul class="built-list" role="list">
-            <li><strong>A cinematic film</strong> of the nursery's work, played by scrolling: the greenhouse at golden hour, a monstera misted and wrapped by hand, the delivery van, and a room filling with plants.</li>
-            <li><strong>360° plants you can turn</strong>, every plant and pot, by dragging, swiping or using the keys.</li>
-            <li><strong>Product pages</strong> with care guides, details and "Choose a pot" with a live total.</li>
-            <li><strong>Styling projects</strong> for homes, cafés and offices, with before and after sliders.</li>
-            <li><strong>Ordering online or on WhatsApp</strong>: a cart that goes through a checkout, or straight to the nursery as a message.</li>
-          </ul>
-        </div>
-        <figure class="recording" data-fade>
-          <div class="browser">
-            <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">E-commerce plant nursery · not live yet</span></div>
-            <div class="browser__screen">
-              <video class="recording__video" muted loop playsinline preload="none" width="1280" height="800" data-poster="../recordings/cases/plant-nursery-poster.webp" aria-label="Screen recording of the plant nursery site: the scroll film of the greenhouse and the plant being wrapped, the gold crest flying into the menu, a before and after slider in a styled café, and a monstera turned round in 360 degrees.">
-                <source data-src="../recordings/cases/plant-nursery.webm" type="video/webm">
-                <source data-src="../recordings/cases/plant-nursery.mp4" type="video/mp4">
-              </video>
+    <!-- ========== THE PROJECTS: one card each, opening its own page (case-studies/<id>/) ========== -->
+    <ul class="ccards" role="list">
+      <!-- projects:cards (made by tools/build-projects.mjs from content/projects.json: don't edit by hand) -->
+      <li class="ccard ccard--wide" data-tags="websites stores experiences">
+        <article class="ccard__in" style="--glow: #3E6B45">
+          <span class="ccard__spot" aria-hidden="true"></span>
+          <div class="stage" style="--glow: #3E6B45; view-transition-name: stage-plant-nursery">
+            <span class="stage__glow" aria-hidden="true"></span>
+            <div class="device device--laptop" data-depth="0">
+              <div class="device__in">
+                <div class="device__lid"><div class="device__screen">
+                  <img src="../recordings/trails/plant-nursery-laptop-poster.webp" width="960" height="600" fetchpriority="high" decoding="async" alt="E-commerce plant nursery on a laptop: a sunlit glasshouse full of plants, with the words “Before a plant reaches your home, it grows here.”">
+                  <video class="recording__video" muted loop playsinline preload="none" width="960" height="600" tabindex="-1" aria-hidden="true">
+                    <source data-src="../recordings/trails/plant-nursery-laptop.webm" type="video/webm">
+                    <source data-src="../recordings/trails/plant-nursery-laptop.mp4" type="video/mp4">
+                  </video>
+                </div></div>
+                <span class="device__base" aria-hidden="true"></span>
+              </div>
             </div>
-          </div>
-          <figcaption>The film, the crest flying into the menu, a before and after, and a plant turned in 360°.</figcaption>
-        </figure>
-      </div>
-
-      <div class="beat" data-fade>
-        <p class="beat__label">Key decisions</p>
-        <ol class="decisions" role="list">
-          <li>
-            <h3>Show the care, not just the catalogue.</h3>
-            <p>The film follows a day of real work, so buyers see how their plant is looked after before it ever reaches them. The nursery's name only appears at the end, when its gold crest glides into the menu.</p>
-          </li>
-          <li>
-            <h3>Let people turn the plant round.</h3>
-            <p>A photo hides the back of a plant. In 360° you can drag it round, like standing at the bench, and see exactly what you're getting.</p>
-          </li>
-          <li>
-            <h3>Order the way people already do.</h3>
-            <p>Plenty of customers would rather send a message than fill in a form, so every cart can go to the nursery on WhatsApp as well as through a regular checkout.</p>
-          </li>
-        </ol>
-      </div>
-
-      <!-- The client's own words (also on the home page). -->
-      <figure class="chapter-quote" data-fade>
-        <span class="quote__mark" aria-hidden="true">&ldquo;</span>
-        <blockquote class="quote__text"><p>Fantastic! Absolutely fantastic… I was stunned the moment I saw my website it was pure art 🤌🏽</p></blockquote>
-        <figcaption class="quote__name">Akash, owner of the nursery</figcaption>
-      </figure>
-
-      <footer class="chapter__end" data-fade>
-        <p class="chapter__honest"><span class="honest">One of a kind</span> Built for Akash's nursery. It isn't live yet, so there's no link to share. Until it launches, the prices, photos and reviews on it are placeholders.</p>
-      </footer>
-    </section>
-
-    <!-- ========== 02 OLIVE & EMBER ========== -->
-    <section class="chapter" id="olive-ember" aria-labelledby="olive-ember-title">
-      <header class="chapter__open" data-fade>
-        <p class="chapter__kicker"><span class="chapter__num">02</span>Mediterranean restaurant</p>
-        <h2 class="chapter__title" id="olive-ember-title">Olive &amp; Ember</h2>
-        <p class="chapter__tag"><span class="honest">Concept</span></p>
-      </header>
-
-      <div class="beat" data-fade>
-        <p class="beat__label">The people</p>
-        <p class="beat__big">Choosing where to have dinner is often a family decision made on a phone, half an hour before leaving. Will it feel special? Is there something for everyone? Can we get a table tonight?</p>
-      </div>
-
-      <div class="beat" data-fade>
-        <p class="beat__label">What the site had to do</p>
-        <p class="beat__big">Let the warmth of the room come through the screen, and turn that feeling into a booking.</p>
-      </div>
-
-      <div class="beat beat--wide">
-        <div class="beat__words" data-fade>
-          <p class="beat__label">What I built</p>
-          <p class="beat__text">A warm, editorial site in ivory, olive and terracotta: big serif headlines, the food and the room in large photographs, a menu to linger over, a gallery, and a reservation form that checks itself as you type. "Reserve a Table" is waiting in the header and on the first screen.</p>
-        </div>
-        <figure class="recording" data-fade>
-          <div class="browser">
-            <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">workwithpratul-collab.github.io/olive-and-ember</span></div>
-            <div class="browser__screen">
-              <video class="recording__video" muted loop playsinline preload="none" width="1280" height="800" data-poster="../recordings/cases/olive-ember-poster.webp" aria-label="Screen recording of the Olive and Ember site: the hero, the story of the restaurant, the menu, the reservation form and the gallery.">
-                <source data-src="../recordings/cases/olive-ember.webm" type="video/webm">
-                <source data-src="../recordings/cases/olive-ember.mp4" type="video/mp4">
-              </video>
+            <div class="device device--phone" data-depth="1">
+              <div class="device__in">
+                <div class="device__screen">
+                  <img src="../recordings/phone/plant-nursery-poster.webp" width="390" height="844" fetchpriority="high" decoding="async" alt="E-commerce plant nursery on a phone">
+                  <video class="recording__video" muted loop playsinline preload="none" width="390" height="844" tabindex="-1" aria-hidden="true">
+                    <source data-src="../recordings/phone/plant-nursery.webm" type="video/webm">
+                    <source data-src="../recordings/phone/plant-nursery.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
             </div>
+            <span class="honest stage__badge">Client project</span>
           </div>
-          <figcaption>From the first screen to the menu, the reservations and the gallery.</figcaption>
-        </figure>
-      </div>
-
-      <div class="beat" data-fade>
-        <p class="beat__label">Key decisions</p>
-        <ol class="decisions" role="list">
-          <li>
-            <h3>Let the food set the mood.</h3>
-            <p>Large, warm photographs and an editorial layout make it feel like a magazine about the place, not a list of dishes.</p>
-          </li>
-          <li>
-            <h3>Keep the table one tap away.</h3>
-            <p>"Reserve a Table" sits in the header and on the first screen, so the moment someone feels hungry, the next step is right there.</p>
-          </li>
-          <li>
-            <h3>Restraint over decoration.</h3>
-            <p>Few colours, lots of space and gentle motion. A good restaurant doesn't shout, and neither does its website.</p>
-          </li>
-        </ol>
-      </div>
-
-      <footer class="chapter__end" data-fade>
-        <p class="chapter__honest"><span class="honest">Concept</span> A restaurant I imagined, to show what a warm, booking-first site can do.</p>
-        <p class="chapter__lighthouse"><span class="chapter__lighthouse-label">Lighthouse</span><span>Performance <strong>98</strong></span><span aria-hidden="true"> · </span><span>Accessibility <strong>100</strong></span><span aria-hidden="true"> · </span><span>Best Practices <strong>100</strong></span><span aria-hidden="true"> · </span><span>SEO <strong>100</strong></span></p>
-        <a class="btn btn--line" href="https://workwithpratul-collab.github.io/olive-and-ember/" target="_blank" rel="noopener noreferrer">Visit site<span class="visually-hidden"> (Olive &amp; Ember, opens in a new tab)</span><svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>
-      </footer>
-    </section>
-
-    <!-- ========== 03 BODYFID ========== -->
-    <section class="chapter" id="bodyfid" aria-labelledby="bodyfid-title">
-      <header class="chapter__open" data-fade>
-        <p class="chapter__kicker"><span class="chapter__num">03</span>Gym</p>
-        <h2 class="chapter__title" id="bodyfid-title">BODYFID</h2>
-        <p class="chapter__tag"><span class="honest">Client project</span></p>
-      </header>
-
-      <div class="beat" data-fade>
-        <p class="beat__label">The people</p>
-        <p class="beat__big">Think of someone who has never trained in a gym. They're wondering whether they'll know what to do, whether anyone will watch them, and whether the hours will fit round work or college.</p>
-      </div>
-
-      <div class="beat" data-fade>
-        <p class="beat__label">What the site had to do</p>
-        <p class="beat__big">Make walking in for the first time feel easy, and turn a visit to the site into a free demo, a call or a WhatsApp message.</p>
-      </div>
-
-      <div class="beat beat--wide">
-        <div class="beat__words" data-fade>
-          <p class="beat__label">What I built</p>
-          <p class="beat__text">A bold, dark site for BODYFID Fitness Center, a gym in Raipur: big condensed headlines, photos and reels from the gym itself, and a strong red running through the pages. The home page walks through the floor, the cardio zone, the steam bath, the lockers and parking, four programmes, your first visit in three steps, the trainers, the yearly plan and Google reviews. Further pages cover the programmes, the trainers, membership and joining, plus an About page, and "Find your plan" asks a few quick questions, then sends the answers to the gym on WhatsApp.</p>
-        </div>
-        <figure class="recording" data-fade>
-          <div class="browser">
-            <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">workwithpratul-collab.github.io/bodyfid-site</span></div>
-            <div class="browser__screen">
-              <video class="recording__video" muted loop playsinline preload="none" width="1280" height="800" data-poster="../recordings/cases/bodyfid-poster.webp" aria-label="Screen recording of the BODYFID site: the first screen, the four programmes, the first visit in three steps, the yearly plan and the Google reviews.">
-                <source data-src="../recordings/cases/bodyfid.webm" type="video/webm">
-                <source data-src="../recordings/cases/bodyfid.mp4" type="video/mp4">
-              </video>
+          <div class="ccard__body">
+            <p class="ccard__kind" data-up><span class="num">01</span> · Online shop</p>
+            <h2 class="ccard__name" data-up style="view-transition-name: name-plant-nursery"><a class="ccard__link" href="plant-nursery/">E-commerce plant nursery</a></h2>
+            <p class="ccard__line" data-up>Ordering a plant online, made to feel as safe as walking through the glasshouse.</p>
+            <div data-up><ul class="chips" role="list" aria-label="In short"><li>Scroll film</li><li>360° plants</li><li>WhatsApp checkout</li></ul></div>
+            <div class="ccard__foot" data-up><span class="ccard__time">3 min read</span><span class="ccard__cta" aria-hidden="true">Read the case study</span></div>
+          </div>
+        </article>
+      </li>
+      <li class="ccard" data-tags="websites">
+        <article class="ccard__in" style="--glow: #A8603E">
+          <span class="ccard__spot" aria-hidden="true"></span>
+          <div class="stage" style="--glow: #A8603E; view-transition-name: stage-olive-ember">
+            <span class="stage__glow" aria-hidden="true"></span>
+            <div class="device device--laptop" data-depth="0">
+              <div class="device__in">
+                <div class="device__lid"><div class="device__screen">
+                  <img src="../recordings/trails/olive-ember-laptop-poster.webp" width="960" height="600" loading="lazy" decoding="async" alt="Olive &amp; Ember on a laptop: a plate of grilled octopus by a wood fire, with the words “A little warmth, a lot of flavour.”">
+                  <video class="recording__video" muted loop playsinline preload="none" width="960" height="600" tabindex="-1" aria-hidden="true">
+                    <source data-src="../recordings/trails/olive-ember-laptop.webm" type="video/webm">
+                    <source data-src="../recordings/trails/olive-ember-laptop.mp4" type="video/mp4">
+                  </video>
+                </div></div>
+                <span class="device__base" aria-hidden="true"></span>
+              </div>
             </div>
-          </div>
-          <figcaption>From the first screen to the programmes, the first visit, the yearly plan and the reviews.</figcaption>
-        </figure>
-      </div>
-
-      <div class="beat" data-fade>
-        <p class="beat__label">Key decisions</p>
-        <ol class="decisions" role="list">
-          <li>
-            <h3>Talk to the first-timer.</h3>
-            <p>"Never been to a gym? Good." The home page shows what the first visit looks like in three short steps, from walking in to leaving with a plan, so the first day feels planned, not daunting.</p>
-          </li>
-          <li>
-            <h3>Show the gym itself.</h3>
-            <p>The floor, the cardio zone, the steam bath and the lockers each get their own photo, and members' reels show sessions in the gym, so people know what they're walking into.</p>
-          </li>
-          <li>
-            <h3>The next step is always in reach.</h3>
-            <p>"Book a free demo" sits in the header. On phones, a bar with Join and WhatsApp stays at the foot of the screen.</p>
-          </li>
-        </ol>
-      </div>
-
-      <footer class="chapter__end" data-fade>
-        <p class="chapter__honest"><span class="honest">Client project</span> Built for BODYFID Fitness Center, a gym in Raipur.</p>
-        <a class="btn btn--line" href="https://workwithpratul-collab.github.io/bodyfid-site/" target="_blank" rel="noopener noreferrer">Visit site<span class="visually-hidden"> (BODYFID, opens in a new tab)</span><svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>
-      </footer>
-    </section>
-
-    <!-- ========== 04 ADVERTISING & BRANDING AGENCY ========== -->
-    <section class="chapter" id="agency" aria-labelledby="agency-title">
-      <header class="chapter__open" data-fade>
-        <p class="chapter__kicker"><span class="chapter__num">04</span>Two sites</p>
-        <h2 class="chapter__title" id="agency-title">Advertising &amp; branding agency</h2>
-        <p class="chapter__tag"><span class="honest">Pitch demo</span></p>
-      </header>
-
-      <div class="beat" data-fade>
-        <p class="beat__label">The people</p>
-        <p class="beat__big">When a business hires an agency, it's handing over its name. Before signing, the owner wants to see how a job really gets done: who prints it, how it's checked, and whether it will look right on a street corner.</p>
-      </div>
-
-      <div class="beat" data-fade>
-        <p class="beat__label">What the site had to do</p>
-        <p class="beat__big">Show the work itself, not just talk about it, and make the first conversation easy for clients who aren't sure how to describe what they need.</p>
-      </div>
-
-      <div class="beat beat--wide">
-        <div class="beat__words" data-fade>
-          <p class="beat__label">What I built</p>
-          <p class="beat__text">I pitched Trinetra Creations, a printing and branding agency in Raipur, two ways to tell their story. The first is one page with a film you drive with your scroll: a blank sheet is printed, carried out, installed and lit up as a giant hoarding over the city.</p>
-        </div>
-        <figure class="recording" data-fade>
-          <div class="browser">
-            <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">workwithpratul-collab.github.io/trinetra-v2</span></div>
-            <div class="browser__screen">
-              <video class="recording__video" muted loop playsinline preload="none" width="1280" height="800" data-poster="../recordings/cases/agency-film-poster.webp" aria-label="Screen recording of the agency's one-page site: scrolling drives a film of a hoarding being printed, carried out, installed and lit up over the city.">
-                <source data-src="../recordings/cases/agency-film.webm" type="video/webm">
-                <source data-src="../recordings/cases/agency-film.mp4" type="video/mp4">
-              </video>
+            <div class="device device--phone" data-depth="1">
+              <div class="device__in">
+                <div class="device__screen">
+                  <img src="../recordings/phone/olive-ember-poster.webp" width="390" height="844" loading="lazy" decoding="async" alt="Olive &amp; Ember on a phone">
+                  <video class="recording__video" muted loop playsinline preload="none" width="390" height="844" tabindex="-1" aria-hidden="true">
+                    <source data-src="../recordings/phone/olive-ember.webm" type="video/webm">
+                    <source data-src="../recordings/phone/olive-ember.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
             </div>
+            <span class="honest stage__badge">Concept</span>
           </div>
-          <figcaption>Site one: the life of a hoarding, from printer to skyline.</figcaption>
-        </figure>
-        <div class="beat__words beat__words--after" data-fade>
-          <p class="beat__text">The second is a full agency site: eight pages with case studies, services, a free consultation, a journal, and an order builder that turns "I need a banner" into a clear brief, step by step.</p>
-        </div>
-        <figure class="recording" data-fade>
-          <div class="browser">
-            <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">workwithpratul-collab.github.io/Trinetra-Demo</span></div>
-            <div class="browser__screen">
-              <video class="recording__video" muted loop playsinline preload="none" width="1280" height="800" data-poster="../recordings/cases/agency-site-poster.webp" aria-label="Screen recording of the agency's multi-page site: scrolling down the home page past its services, featured work and call to action.">
-                <source data-src="../recordings/cases/agency-site.webm" type="video/webm">
-                <source data-src="../recordings/cases/agency-site.mp4" type="video/mp4">
-              </video>
+          <div class="ccard__body">
+            <p class="ccard__kind" data-up><span class="num">02</span> · Mediterranean restaurant</p>
+            <h2 class="ccard__name" data-up style="view-transition-name: name-olive-ember"><a class="ccard__link" href="olive-ember/">Olive &amp; Ember</a></h2>
+            <p class="ccard__line" data-up>Built so a family's dinner plan becomes a booking in one tap.</p>
+            <div data-up><ul class="chips" role="list" aria-label="In short"><li>Editorial design</li><li>Live booking form</li><li>Gallery</li></ul></div>
+            <div class="ccard__foot" data-up><span class="ccard__time">2 min read</span><span class="ccard__cta" aria-hidden="true">Read the case study</span></div>
+          </div>
+        </article>
+      </li>
+      <li class="ccard" data-tags="websites">
+        <article class="ccard__in" style="--glow: #B8404A">
+          <span class="ccard__spot" aria-hidden="true"></span>
+          <div class="stage" style="--glow: #B8404A; view-transition-name: stage-bodyfid">
+            <span class="stage__glow" aria-hidden="true"></span>
+            <div class="device device--laptop" data-depth="0">
+              <div class="device__in">
+                <div class="device__lid"><div class="device__screen">
+                  <img src="../recordings/trails/bodyfid-laptop-poster.webp" width="960" height="600" loading="lazy" decoding="async" alt="BODYFID on a laptop: the gym floor in the dark, with the words “Train harder. Get stronger.”">
+                  <video class="recording__video" muted loop playsinline preload="none" width="960" height="600" tabindex="-1" aria-hidden="true">
+                    <source data-src="../recordings/trails/bodyfid-laptop.webm" type="video/webm">
+                    <source data-src="../recordings/trails/bodyfid-laptop.mp4" type="video/mp4">
+                  </video>
+                </div></div>
+                <span class="device__base" aria-hidden="true"></span>
+              </div>
             </div>
-          </div>
-          <figcaption>Site two: the full agency site, bold with a touch of luxury.</figcaption>
-        </figure>
-      </div>
-
-      <div class="beat" data-fade>
-        <p class="beat__label">Key decisions</p>
-        <ol class="decisions" role="list">
-          <li>
-            <h3>Follow one job from start to finish.</h3>
-            <p>Instead of a gallery of finished signs, the film follows a single hoarding from the printer to the street, so a client can see the care in every step.</p>
-          </li>
-          <li>
-            <h3>Make the first step small.</h3>
-            <p>Many clients don't know the words for what they need. The free consultation and the order builder ask simple questions, then put the answers together into a brief.</p>
-          </li>
-          <li>
-            <h3>Made for a phone held upright.</h3>
-            <p>The film has its own set of frames drawn for tall phone screens, so it fills the screen instead of shrinking into a letterbox.</p>
-          </li>
-        </ol>
-      </div>
-
-      <footer class="chapter__end" data-fade>
-        <p class="chapter__honest"><span class="honest">Pitch demo</span> Both sites were made to pitch the agency. The projects, clients and numbers on them are samples.</p>
-        <div class="chapter__links">
-          <a class="btn btn--line" href="https://workwithpratul-collab.github.io/trinetra-v2/" target="_blank" rel="noopener noreferrer">The hoarding film<span class="visually-hidden"> (opens in a new tab)</span><svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>
-          <a class="btn btn--line" href="https://workwithpratul-collab.github.io/Trinetra-Demo/" target="_blank" rel="noopener noreferrer">The agency site<span class="visually-hidden"> (opens in a new tab)</span><svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>
-        </div>
-      </footer>
-    </section>
-
-    <!-- ========== 05 DERMAÉ ========== -->
-    <section class="chapter" id="dermae" aria-labelledby="dermae-title">
-      <header class="chapter__open" data-fade>
-        <p class="chapter__kicker"><span class="chapter__num">05</span>Dermatology clinic</p>
-        <h2 class="chapter__title" id="dermae-title">DERMAÉ</h2>
-        <p class="chapter__tag"><span class="honest">Concept</span></p>
-      </header>
-
-      <div class="beat" data-fade>
-        <p class="beat__label">The people</p>
-        <p class="beat__big">Think of someone booking their first appointment for a skin worry they've lived with for years. They're a little nervous, and they've seen too many clinics promise miracles. Before anything else, they want to feel safe.</p>
-      </div>
-
-      <div class="beat" data-fade>
-        <p class="beat__label">What the site had to do</p>
-        <p class="beat__big">Feel like walking into a calm, careful clinic, and make asking for a consultation feel easy, not like a sales pitch.</p>
-      </div>
-
-      <div class="beat beat--wide">
-        <div class="beat__words" data-fade>
-          <p class="beat__label">What I built</p>
-          <p class="beat__text">A short film you drive with your scroll: a drop of serum on skin, then a slow drift into a quiet treatment room, past the treatments, the doctor and the care journey. When it ends, the page turns plain and practical: treatments you can filter by what's bothering you, answers to 25 common questions, and booking in three short steps.</p>
-        </div>
-        <figure class="recording" data-fade>
-          <div class="browser">
-            <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">workwithpratul-collab.github.io/Dermae</span></div>
-            <div class="browser__screen">
-              <video class="recording__video" muted loop playsinline preload="none" width="1280" height="800" data-poster="../recordings/cases/dermae-poster.webp" aria-label="Screen recording: scrolling through the DERMAÉ film, from the drop of serum into the treatment room and on to the treatments.">
-                <source data-src="../recordings/cases/dermae.webm" type="video/webm">
-                <source data-src="../recordings/cases/dermae.mp4" type="video/mp4">
-              </video>
+            <div class="device device--phone" data-depth="1">
+              <div class="device__in">
+                <div class="device__screen">
+                  <img src="../recordings/phone/bodyfid-poster.webp" width="390" height="844" loading="lazy" decoding="async" alt="BODYFID on a phone">
+                  <video class="recording__video" muted loop playsinline preload="none" width="390" height="844" tabindex="-1" aria-hidden="true">
+                    <source data-src="../recordings/phone/bodyfid.webm" type="video/webm">
+                    <source data-src="../recordings/phone/bodyfid.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
             </div>
+            <span class="honest stage__badge">Client project</span>
           </div>
-          <figcaption>The opening film, recorded in a real browser.</figcaption>
-        </figure>
-      </div>
-
-      <div class="beat" data-fade>
-        <p class="beat__label">Key decisions</p>
-        <ol class="decisions" role="list">
-          <li>
-            <h3>Honest words, by rule.</h3>
-            <p>Health websites slide easily into promises. Every treatment says what it's designed to do, never "guaranteed" or "permanent", and every sample review, figure and before-and-after is labelled as a sample.</p>
-          </li>
-          <li>
-            <h3>A film you never have to sit through.</h3>
-            <p>One button on the first screen glides past the film to the treatments, and every section ends with a clear next step. Someone who already knows what they want shouldn't have to wait.</p>
-          </li>
-          <li>
-            <h3>Start from the worry, not the medical term.</h3>
-            <p>Visitors pick what's bothering them and the matching treatments open. "Book for this concern" carries that choice straight into the booking form.</p>
-          </li>
-        </ol>
-      </div>
-
-      <footer class="chapter__end" data-fade>
-        <p class="chapter__honest"><span class="honest">Concept</span> DERMAÉ isn't a real clinic. I made it to show clinics what their website could be, so there are no patients or results to report.</p>
-        <a class="btn btn--line" href="https://workwithpratul-collab.github.io/Dermae/" target="_blank" rel="noopener noreferrer">Visit the live site<span class="visually-hidden"> (DERMAÉ, opens in a new tab)</span><svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>
-      </footer>
-    </section>
-    <!-- /projects:chapters -->
+          <div class="ccard__body">
+            <p class="ccard__kind" data-up><span class="num">03</span> · Gym</p>
+            <h2 class="ccard__name" data-up style="view-transition-name: name-bodyfid"><a class="ccard__link" href="bodyfid/">BODYFID</a></h2>
+            <p class="ccard__line" data-up>First-timers walk in with a plan instead of a worry.</p>
+            <div data-up><ul class="chips" role="list" aria-label="In short"><li>First-visit steps</li><li>Plan finder</li><li>WhatsApp bar</li></ul></div>
+            <div class="ccard__foot" data-up><span class="ccard__time">2 min read</span><span class="ccard__cta" aria-hidden="true">Read the case study</span></div>
+          </div>
+        </article>
+      </li>
+      <li class="ccard" data-tags="websites experiences">
+        <article class="ccard__in" style="--glow: #6B55C9">
+          <span class="ccard__spot" aria-hidden="true"></span>
+          <div class="stage" style="--glow: #6B55C9; view-transition-name: stage-agency">
+            <span class="stage__glow" aria-hidden="true"></span>
+            <div class="device device--laptop" data-depth="0">
+              <div class="device__in">
+                <div class="device__lid"><div class="device__screen">
+                  <img src="../recordings/trails/agency-site-laptop-poster.webp" width="960" height="600" loading="lazy" decoding="async" alt="Advertising &amp; branding agency on a laptop: a blank printing sheet unrolling, with the words “Every hoarding starts as a blank sheet.”">
+                  <video class="recording__video" muted loop playsinline preload="none" width="960" height="600" tabindex="-1" aria-hidden="true">
+                    <source data-src="../recordings/trails/agency-site-laptop.webm" type="video/webm">
+                    <source data-src="../recordings/trails/agency-site-laptop.mp4" type="video/mp4">
+                  </video>
+                </div></div>
+                <span class="device__base" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="device device--phone" data-depth="1">
+              <div class="device__in">
+                <div class="device__screen">
+                  <img src="../recordings/phone/agency-site-poster.webp" width="390" height="844" loading="lazy" decoding="async" alt="Advertising &amp; branding agency on a phone">
+                  <video class="recording__video" muted loop playsinline preload="none" width="390" height="844" tabindex="-1" aria-hidden="true">
+                    <source data-src="../recordings/phone/agency-site.webm" type="video/webm">
+                    <source data-src="../recordings/phone/agency-site.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+            </div>
+            <span class="honest stage__badge">Pitch demo</span>
+          </div>
+          <div class="ccard__body">
+            <p class="ccard__kind" data-up><span class="num">04</span> · Two sites</p>
+            <h2 class="ccard__name" data-up style="view-transition-name: name-agency"><a class="ccard__link" href="agency/">Advertising &amp; branding agency</a></h2>
+            <p class="ccard__line" data-up>One hoarding, followed from the printer to the skyline.</p>
+            <div data-up><ul class="chips" role="list" aria-label="In short"><li>Scroll film</li><li>8-page site</li><li>Order builder</li></ul></div>
+            <div class="ccard__foot" data-up><span class="ccard__time">2 min read</span><span class="ccard__cta" aria-hidden="true">Read the case study</span></div>
+          </div>
+        </article>
+      </li>
+      <li class="ccard" data-tags="websites experiences">
+        <article class="ccard__in" style="--glow: #7E957C">
+          <span class="ccard__spot" aria-hidden="true"></span>
+          <div class="stage" style="--glow: #7E957C; view-transition-name: stage-dermae">
+            <span class="stage__glow" aria-hidden="true"></span>
+            <div class="device device--laptop" data-depth="0">
+              <div class="device__in">
+                <div class="device__lid"><div class="device__screen">
+                  <img src="../recordings/trails/dermae-laptop-poster.webp" width="960" height="600" loading="lazy" decoding="async" alt="DERMAÉ on a laptop: a drop of serum on skin, with the words “Specialist skin care, carefully considered.”">
+                  <video class="recording__video" muted loop playsinline preload="none" width="960" height="600" tabindex="-1" aria-hidden="true">
+                    <source data-src="../recordings/trails/dermae-laptop.webm" type="video/webm">
+                    <source data-src="../recordings/trails/dermae-laptop.mp4" type="video/mp4">
+                  </video>
+                </div></div>
+                <span class="device__base" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="device device--phone" data-depth="1">
+              <div class="device__in">
+                <div class="device__screen">
+                  <img src="../recordings/phone/dermae-poster.webp" width="390" height="844" loading="lazy" decoding="async" alt="DERMAÉ on a phone">
+                  <video class="recording__video" muted loop playsinline preload="none" width="390" height="844" tabindex="-1" aria-hidden="true">
+                    <source data-src="../recordings/phone/dermae.webm" type="video/webm">
+                    <source data-src="../recordings/phone/dermae.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+            </div>
+            <span class="honest stage__badge">Concept</span>
+          </div>
+          <div class="ccard__body">
+            <p class="ccard__kind" data-up><span class="num">05</span> · Dermatology clinic</p>
+            <h2 class="ccard__name" data-up style="view-transition-name: name-dermae"><a class="ccard__link" href="dermae/">DERMAÉ</a></h2>
+            <p class="ccard__line" data-up>A clinic that feels calm and honest before the first appointment.</p>
+            <div data-up><ul class="chips" role="list" aria-label="In short"><li>Scroll film</li><li>Concern filter</li><li>3-step booking</li></ul></div>
+            <div class="ccard__foot" data-up><span class="ccard__time">2 min read</span><span class="ccard__cta" aria-hidden="true">Read the case study</span></div>
+          </div>
+        </article>
+      </li>
+      <!-- /projects:cards -->
+    </ul>
 
     <!-- ========== CLOSING ========== -->
-    <section class="cases-close" aria-label="What ties them together">
+    <section class="cases-close" aria-labelledby="t-ties">
       <div class="cases-close__words" data-fade>
-        <p class="beat__label">What ties them together</p>
-        <p class="beat__big">Five very different businesses, one way of working. Each started with a person on the other side of the screen and one feeling the site had to give them: safety, trust, welcome, proof, warmth. The design, the motion and the code are all there to serve that feeling.</p>
+        <h2 class="part__label" id="t-ties">What ties them together</h2>
+        <!-- projects:count-words (made by tools/build-projects.mjs from content/projects.json: don't edit by hand) -->
+        <p class="part__big">Five very different businesses, one way of working. Each started with a person on the other side of the screen and one feeling the site had to give them: safety, trust, welcome, proof, warmth. The design, the motion and the code are all there to serve that feeling.</p>
+        <!-- /projects:count-words -->
       </div>
     </section>
   </main>
@@ -497,11 +372,7 @@
     </div>
   </footer>
 
-  <!-- The projects' live links, as data for the phone "Visit site" buttons (js/phone/casevisit.js). -->
-  <!-- projects:data (made by tools/build-projects.mjs from content/projects.json: don't edit by hand) -->
-  <script type="application/json" id="projects-data">{"live":{"plant-nursery":null,"olive-ember":"https://workwithpratul-collab.github.io/olive-and-ember/","bodyfid":"https://workwithpratul-collab.github.io/bodyfid-site/","agency":"https://workwithpratul-collab.github.io/Trinetra-Demo/","dermae":"https://workwithpratul-collab.github.io/Dermae/"}}</script>
-  <!-- /projects:data -->
-
   <script type="module" src="../js/cases.js"></script>
+  <script type="module" src="../js/cases/overview.js"></script>
 </body>
 </html>

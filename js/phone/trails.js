@@ -256,7 +256,10 @@ export function initTrails({ root = '' } = {}) {
     els.laptopScreen.style.aspectRatio = String(aL);
     els.phoneScreen.style.aspectRatio = String(aP);
     const room = W - 2 * edge;
+    // (the client's words sit at the stage's foot: the devices get the room above them)
+    const quoteH = t.quote ? els.quote.offsetHeight + 20 : 0;
     if (t.phone) {
+      const free = H - quoteH;
       // Laptop at the left (its base 4% wider each side), the phone in front of its lower right corner,
       // standing a little lower: the pair is `room` wide. If the pair is taller than the stage, both
       // shrink together (k) and the pair stays centred, so both always fit whole, between the bars and
@@ -271,15 +274,14 @@ export function initTrails({ root = '' } = {}) {
         const L = laptopSize(lw), P = phoneSize(pw), drop = L.lh * 0.4;
         return { lw, pw, drop, h: Math.max(L.lh + L.base, drop + placed(pw)), real: Math.max(L.lh + L.base, drop + P.ph) };
       };
-      let k = Math.min(1, (H - 8) / fit(1).h);
-      if (fit(k).real > H) k = Math.min(k, (H - 8) / fit(1).real);
+      let k = Math.min(1, (free - 8) / fit(1).h);
+      if (fit(k).real > free) k = Math.min(k, (free - 8) / fit(1).real);
       const f = fit(k);
-      const left = (W - room * k) / 2, y0 = Math.max(0, Math.min((H - f.h) / 2, H - f.real));
+      const left = (W - room * k) / 2, y0 = Math.max(0, Math.min((free - f.h) / 2, free - f.real));
       put(els.laptopBox, left + f.lw * 0.04, y0, f.lw);
       put(els.phoneBox, left + room * k - f.pw, y0 + f.drop, f.pw);
     } else {
       // The laptop alone, centred, with "Best viewed on a laptop" under it and the quote at the foot.
-      const quoteH = t.quote ? els.quote.offsetHeight + 20 : 0;
       const noteH = 34;
       let lw = room / 1.08;
       const L = laptopSize(lw);
@@ -396,7 +398,7 @@ function readTrails(root) {
     //  look as recordings/cases/, which the desktop case study page keeps using)
     laptop: rec(t.laptop),
     phone: t.phone ? rec(t.phone) : null,
-    caseHref: `${root}case-studies/#${t.id}`,
+    caseHref: `${root}case-studies/${t.id}/`,
     // (a small square picture for the bubble and the viewer's top: assets/mobile/trail-*.webp)
     thumb: `${root}assets/mobile/trail-${t.thumb}.webp`,
   }));

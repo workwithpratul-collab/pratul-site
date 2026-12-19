@@ -17,6 +17,18 @@
       },
       "hook": "An online nursery with a cinematic film and 360° plants you can turn.",
       "pitch": "A nursery that needed buyers to trust ordering plants online: a cinematic film of how plants are grown and delivered, and 360° plants you can turn.",
+      "line": "Ordering a plant online, made to feel as safe as walking through the glasshouse.",
+      "chips": [
+        "Scroll film",
+        "360° plants",
+        "WhatsApp checkout"
+      ],
+      "accent": "#3E6B45",
+      "story": {
+        "before": "A photo and a price, and a little faith that the plant will arrive in one piece.",
+        "problem": "Buyers picture snapped stems and yellow leaves, and wonder whether the plant will look anything like its photo.",
+        "changed": "A film shows the care first, every plant turns in 360°, and a cart can go to a checkout or straight to the nursery on WhatsApp."
+      },
       "filters": "websites stores experiences",
       "featured": {
         "home": true,
@@ -28,10 +40,11 @@
       "lighthouse": null,
       "media": {
         "frame": "kings-garden",
+        "alt": "a sunlit glasshouse full of plants, with the words “Before a plant reaches your home, it grows here.”",
         "thumb": "plant-nursery",
         "camp": "recordings/hd/kings-garden.mp4",
         "trailLaptop": "trails/plant-nursery-laptop",
-        "phone": null
+        "phone": "phone/plant-nursery"
       },
       "testimonial": {
         "text": "Fantastic! Absolutely fantastic… I was stunned the moment I saw my website it was pure art 🤌🏽",
@@ -39,14 +52,19 @@
         "byTrail": "— Akash, owner of a plant nursery"
       },
       "caseStudy": {
-        "heading": "PLANT NURSERY",
         "people": "Buying a plant online takes a little faith. The buyer is picturing a box arriving with snapped stems and yellow leaves, and wondering whether the plant in the photo will look anything like the one at their door.",
         "goal": "Show the care before the sale, so ordering a plant feels as safe as walking through the glasshouse. And then make buying easy, the way the nursery's customers already like to buy.",
-        "builtHtml": "<p class=\"beat__text\">This one shows I can build <strong>3D, interactive e-commerce</strong>, not just a pretty page:</p>\n          <ul class=\"built-list\" role=\"list\">\n            <li><strong>A cinematic film</strong> of the nursery's work, played by scrolling: the greenhouse at golden hour, a monstera misted and wrapped by hand, the delivery van, and a room filling with plants.</li>\n            <li><strong>360° plants you can turn</strong>, every plant and pot, by dragging, swiping or using the keys.</li>\n            <li><strong>Product pages</strong> with care guides, details and \"Choose a pot\" with a live total.</li>\n            <li><strong>Styling projects</strong> for homes, cafés and offices, with before and after sliders.</li>\n            <li><strong>Ordering online or on WhatsApp</strong>: a cart that goes through a checkout, or straight to the nursery as a message.</li>\n          </ul>",
+        "builtIntroHtml": "This one shows I can build <strong>3D, interactive e-commerce</strong>, not just a pretty page:",
+        "builtItemsHtml": [
+          "<strong>A cinematic film</strong> of the nursery's work, played by scrolling: the greenhouse at golden hour, a monstera misted and wrapped by hand, the delivery van, and a room filling with plants.",
+          "<strong>360° plants you can turn</strong>, every plant and pot, by dragging, swiping or using the keys.",
+          "<strong>Product pages</strong> with care guides, details and \"Choose a pot\" with a live total.",
+          "<strong>Styling projects</strong> for homes, cafés and offices, with before and after sliders.",
+          "<strong>Ordering online or on WhatsApp</strong>: a cart that goes through a checkout, or straight to the nursery as a message."
+        ],
         "recordings": [
           {
             "file": "recordings/cases/plant-nursery",
-            "bar": "E-commerce plant nursery · not live yet",
             "label": "Screen recording of the plant nursery site: the scroll film of the greenhouse and the plant being wrapped, the gold crest flying into the menu, a before and after slider in a styled café, and a monstera turned round in 360 degrees.",
             "caption": "The film, the crest flying into the menu, a before and after, and a plant turned in 360°."
           }
@@ -85,6 +103,18 @@
       },
       "hook": "A warm, editorial restaurant site with a menu to linger over and a table request form.",
       "pitch": "A restaurant that needed visitors to feel the warmth of the room and ask for a table: editorial type, warm food photography, and \"Reserve a Table\" waiting in the header and the first screen.",
+      "line": "Built so a family's dinner plan becomes a booking in one tap.",
+      "chips": [
+        "Editorial design",
+        "Live booking form",
+        "Gallery"
+      ],
+      "accent": "#A8603E",
+      "story": {
+        "before": "Dinner is often decided on a phone, half an hour before leaving the house.",
+        "problem": "Will it feel special? Is there something for everyone? Can we get a table tonight?",
+        "changed": "The warmth of the room comes first, and \"Reserve a Table\" is one tap away, in the header and on the first screen."
+      },
       "filters": "websites",
       "featured": {
         "home": true,
@@ -102,6 +132,7 @@
       },
       "media": {
         "frame": "olive-ember",
+        "alt": "a plate of grilled octopus by a wood fire, with the words “A little warmth, a lot of flavour.”",
         "thumb": "olive-ember",
         "camp": "recordings/hd/olive-ember.mp4",
         "trailLaptop": "trails/olive-ember-laptop",
@@ -109,14 +140,18 @@
       },
       "testimonial": null,
       "caseStudy": {
-        "heading": "OLIVE & EMBER",
         "people": "Choosing where to have dinner is often a family decision made on a phone, half an hour before leaving. Will it feel special? Is there something for everyone? Can we get a table tonight?",
         "goal": "Let the warmth of the room come through the screen, and turn that feeling into a booking.",
-        "builtHtml": "<p class=\"beat__text\">A warm, editorial site in ivory, olive and terracotta: big serif headlines, the food and the room in large photographs, a menu to linger over, a gallery, and a reservation form that checks itself as you type. \"Reserve a Table\" is waiting in the header and on the first screen.</p>",
+        "builtIntroHtml": "A warm, editorial site in ivory, olive and terracotta:",
+        "builtItemsHtml": [
+          "<strong>Big serif headlines</strong>, with the food and the room in large photographs.",
+          "<strong>A menu to linger over</strong>, and a gallery.",
+          "<strong>A reservation form</strong> that checks itself as you type.",
+          "<strong>\"Reserve a Table\"</strong> waiting in the header and on the first screen."
+        ],
         "recordings": [
           {
             "file": "recordings/cases/olive-ember",
-            "bar": "workwithpratul-collab.github.io/olive-and-ember",
             "label": "Screen recording of the Olive and Ember site: the hero, the story of the restaurant, the menu, the reservation form and the gallery.",
             "caption": "From the first screen to the menu, the reservations and the gallery."
           }
@@ -161,6 +196,18 @@
       },
       "hook": "A bold gym site for first-timers and regulars, with a free demo one tap away.",
       "pitch": "A gym in Raipur that needed first-timers to feel welcome walking in: bold type, the gym's own photos and reels, and \"Book a free demo\" waiting in the header.",
+      "line": "First-timers walk in with a plan instead of a worry.",
+      "chips": [
+        "First-visit steps",
+        "Plan finder",
+        "WhatsApp bar"
+      ],
+      "accent": "#B8404A",
+      "story": {
+        "before": "Only known by word of mouth, with no place to see the floor or the plans.",
+        "problem": "First-timers worry they won't know what to do, or that everyone will watch.",
+        "changed": "A visit now ends in a free demo, a call or a WhatsApp message, with the first day planned in three steps."
+      },
       "filters": "websites",
       "featured": {
         "home": true,
@@ -168,25 +215,34 @@
         "filmCamp": "sign"
       },
       "campA11y": "a client project for a gym",
-      "live": "https://workwithpratul-collab.github.io/bodyfid-site/",
+      "live": "https://bodyfid.com",
       "lighthouse": null,
       "media": {
         "frame": "bodyfid",
+        "alt": "the gym floor in the dark, with the words “Train harder. Get stronger.”",
         "thumb": "bodyfid",
         "camp": "recordings/hd/bodyfid.mp4",
         "trailLaptop": "trails/bodyfid-laptop",
         "phone": "phone/bodyfid"
       },
-      "testimonial": null,
+      "testimonial": {
+        "text": "Excellent work! The website looks amazing, very professional and user-friendly. Really impressed with the quality, design, and overall experience. Highly recommended!",
+        "rating": 5,
+        "byCase": "Shakti P., Owner, BODYFID Fitness Center",
+        "byTrail": "— Shakti P., owner of BODYFID"
+      },
       "caseStudy": {
-        "heading": "BODYFID",
         "people": "Think of someone who has never trained in a gym. They're wondering whether they'll know what to do, whether anyone will watch them, and whether the hours will fit round work or college.",
         "goal": "Make walking in for the first time feel easy, and turn a visit to the site into a free demo, a call or a WhatsApp message.",
-        "builtHtml": "<p class=\"beat__text\">A bold, dark site for BODYFID Fitness Center, a gym in Raipur: big condensed headlines, photos and reels from the gym itself, and a strong red running through the pages. The home page walks through the floor, the cardio zone, the steam bath, the lockers and parking, four programmes, your first visit in three steps, the trainers, the yearly plan and Google reviews. Further pages cover the programmes, the trainers, membership and joining, plus an About page, and \"Find your plan\" asks a few quick questions, then sends the answers to the gym on WhatsApp.</p>",
+        "builtIntroHtml": "A bold, dark site for BODYFID Fitness Center, a gym in Raipur: big condensed headlines, photos and reels from the gym itself, and a strong red running through the pages.",
+        "builtItemsHtml": [
+          "<strong>The home page</strong> walks through the floor, the cardio zone, the steam bath, the lockers and parking, four programmes, your first visit in three steps, the trainers, the yearly plan and Google reviews.",
+          "<strong>Further pages</strong> cover the programmes, the trainers, membership and joining, plus an About page.",
+          "<strong>\"Find your plan\"</strong> asks a few quick questions, then sends the answers to the gym on WhatsApp."
+        ],
         "recordings": [
           {
             "file": "recordings/cases/bodyfid",
-            "bar": "workwithpratul-collab.github.io/bodyfid-site",
             "label": "Screen recording of the BODYFID site: the first screen, the four programmes, the first visit in three steps, the yearly plan and the Google reviews.",
             "caption": "From the first screen to the programmes, the first visit, the yearly plan and the reviews."
           }
@@ -208,7 +264,7 @@
         "honest": "Built for BODYFID Fitness Center, a gym in Raipur.",
         "links": [
           {
-            "href": "https://workwithpratul-collab.github.io/bodyfid-site/",
+            "href": "https://bodyfid.com",
             "label": "Visit site",
             "srText": " (BODYFID, opens in a new tab)"
           }
@@ -232,6 +288,18 @@
       "hook": "A scroll film that walks through a real job, from idea to finished hoarding.",
       "trailHook": "The full agency site, bold with a touch of luxury.",
       "pitch": "An agency that needed to show how a job goes from idea to finished hoarding: a scroll film that walks through a real client project, step by step.",
+      "line": "One hoarding, followed from the printer to the skyline.",
+      "chips": [
+        "Scroll film",
+        "8-page site",
+        "Order builder"
+      ],
+      "accent": "#6B55C9",
+      "story": {
+        "before": "A gallery of finished signs doesn't show how a job really gets done.",
+        "problem": "Before signing, an owner wants to see who prints it, how it's checked, and whether it will look right on a street corner.",
+        "changed": "One film follows a hoarding from the printer to the skyline, and an order builder turns \"I need a banner\" into a clear brief."
+      },
       "filters": "websites experiences",
       "featured": {
         "home": true,
@@ -243,6 +311,7 @@
       "lighthouse": null,
       "media": {
         "frame": "trinetra",
+        "alt": "a blank printing sheet unrolling, with the words “Every hoarding starts as a blank sheet.”",
         "thumb": "agency-site",
         "camp": "recordings/hd/trinetra.mp4",
         "trailLaptop": "trails/agency-site-laptop",
@@ -250,23 +319,24 @@
       },
       "testimonial": null,
       "caseStudy": {
-        "heading": "ADVERTISING & BRANDING AGENCY",
         "people": "When a business hires an agency, it's handing over its name. Before signing, the owner wants to see how a job really gets done: who prints it, how it's checked, and whether it will look right on a street corner.",
         "goal": "Show the work itself, not just talk about it, and make the first conversation easy for clients who aren't sure how to describe what they need.",
-        "builtHtml": "<p class=\"beat__text\">I pitched Trinetra Creations, a printing and branding agency in Raipur, two ways to tell their story. The first is one page with a film you drive with your scroll: a blank sheet is printed, carried out, installed and lit up as a giant hoarding over the city.</p>",
+        "builtIntroHtml": "I pitched Trinetra Creations, a printing and branding agency in Raipur, two ways to tell their story.",
+        "builtItemsHtml": [
+          "<strong>The first is one page</strong> with a film you drive with your scroll: a blank sheet is printed, carried out, installed and lit up as a giant hoarding over the city.",
+          "<strong>The second is a full agency site</strong>: eight pages with case studies, services, a free consultation, a journal, and an order builder that turns \"I need a banner\" into a clear brief, step by step."
+        ],
         "recordings": [
           {
             "file": "recordings/cases/agency-film",
-            "bar": "workwithpratul-collab.github.io/trinetra-v2",
             "label": "Screen recording of the agency's one-page site: scrolling drives a film of a hoarding being printed, carried out, installed and lit up over the city.",
             "caption": "Site one: the life of a hoarding, from printer to skyline."
           },
           {
-            "beforeHtml": "<p class=\"beat__text\">The second is a full agency site: eight pages with case studies, services, a free consultation, a journal, and an order builder that turns \"I need a banner\" into a clear brief, step by step.</p>",
             "file": "recordings/cases/agency-site",
-            "bar": "workwithpratul-collab.github.io/Trinetra-Demo",
             "label": "Screen recording of the agency's multi-page site: scrolling down the home page past its services, featured work and call to action.",
-            "caption": "Site two: the full agency site, bold with a touch of luxury."
+            "caption": "Site two: the full agency site, bold with a touch of luxury.",
+            "main": true
           }
         ],
         "decisions": [
@@ -314,6 +384,18 @@
       },
       "hook": "A premium clinic that feels luxurious and trustworthy, so people feel safe booking.",
       "pitch": "A premium clinic that needed to feel luxurious and trustworthy, so people feel safe booking: a soft palette and a scroll film that moves like a luxury advert.",
+      "line": "A clinic that feels calm and honest before the first appointment.",
+      "chips": [
+        "Scroll film",
+        "Concern filter",
+        "3-step booking"
+      ],
+      "accent": "#7E957C",
+      "story": {
+        "before": "Someone has lived with a skin worry for years, and has seen too many clinics promise miracles.",
+        "problem": "They're a little nervous. Before anything else, they want to feel safe.",
+        "changed": "A calm film, honest words, and treatments you find by what's bothering you, with booking in three short steps."
+      },
       "filters": "websites experiences",
       "featured": {
         "home": true,
@@ -325,6 +407,7 @@
       "lighthouse": null,
       "media": {
         "frame": "dermae",
+        "alt": "a drop of serum on skin, with the words “Specialist skin care, carefully considered.”",
         "thumb": "dermae",
         "camp": "recordings/hd/dermae.mp4",
         "trailLaptop": "trails/dermae-laptop",
@@ -332,14 +415,18 @@
       },
       "testimonial": null,
       "caseStudy": {
-        "heading": "DERMAÉ",
         "people": "Think of someone booking their first appointment for a skin worry they've lived with for years. They're a little nervous, and they've seen too many clinics promise miracles. Before anything else, they want to feel safe.",
         "goal": "Feel like walking into a calm, careful clinic, and make asking for a consultation feel easy, not like a sales pitch.",
-        "builtHtml": "<p class=\"beat__text\">A short film you drive with your scroll: a drop of serum on skin, then a slow drift into a quiet treatment room, past the treatments, the doctor and the care journey. When it ends, the page turns plain and practical: treatments you can filter by what's bothering you, answers to 25 common questions, and booking in three short steps.</p>",
+        "builtIntroHtml": "A short film, and then a page that turns plain and practical:",
+        "builtItemsHtml": [
+          "<strong>A short film you drive with your scroll</strong>: a drop of serum on skin, then a slow drift into a quiet treatment room, past the treatments, the doctor and the care journey.",
+          "When it ends, <strong>treatments you can filter</strong> by what's bothering you.",
+          "<strong>Answers to 25 common questions.</strong>",
+          "<strong>Booking in three short steps.</strong>"
+        ],
         "recordings": [
           {
             "file": "recordings/cases/dermae",
-            "bar": "workwithpratul-collab.github.io/Dermae",
             "label": "Screen recording: scrolling through the DERMAÉ film, from the drop of serum into the treatment room and on to the treatments.",
             "caption": "The opening film, recorded in a real browser."
           }
@@ -384,6 +471,14 @@
       },
       "hook": "",
       "pitch": "",
+      "line": "",
+      "chips": [],
+      "accent": "",
+      "story": {
+        "before": "",
+        "problem": "",
+        "changed": ""
+      },
       "filters": "websites stores",
       "featured": {
         "home": true,
@@ -395,6 +490,7 @@
       "lighthouse": null,
       "media": {
         "frame": "",
+        "alt": "",
         "thumb": "",
         "camp": "",
         "trailLaptop": "",
@@ -402,10 +498,10 @@
       },
       "testimonial": null,
       "caseStudy": {
-        "heading": "SHOPIFY STORE",
         "people": "",
         "goal": "",
-        "builtHtml": "",
+        "builtIntroHtml": "",
+        "builtItemsHtml": [],
         "recordings": [],
         "decisions": [],
         "honest": "",

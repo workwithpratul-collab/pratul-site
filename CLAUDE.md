@@ -53,8 +53,10 @@ Benchmark: my King's Garden site. This must be clearly better: sharper, smoother
     assets/tools/, the showreel in recordings/showreel.mp4. css/pages.css and css/mobile.css now only
     serve the 404. Add ?mode=film|mobile|calm to the address to force a version.
   - Round 5: the summit hero's "move" is drawn in the 3D scene by js/world/heroword.js (its HTML twin in
-    the <h1> sets its place). All four case studies are one page, case-studies/index.html (css/cases.css,
-    js/cases.js, recordings in recordings/cases/); the old case-study addresses forward to its chapters.
+    the <h1> sets its place). The case studies: an overview (case-studies/index.html) and one page per
+    project (case-studies/<id>/index.html, made by tools/build-projects.mjs: never edit those by hand; their
+    template is tools/lib/case-pages.mjs). Styles css/cases.css, scripts js/cases.js (shared with privacy and
+    terms) and js/cases/ (overview, project, motion, recordings, player). Old addresses forward (_redirects).
     The site's address lives in site-url.txt (change it everywhere with tools/set-site-url.mjs).
   - Phones: js/mobile/mobile.js starts the phone page and loads js/phone/ (phone.js and its parts: Trails,
     step form, summit 3D, nav). The case study page loads js/phone/phone.js on phones too.
@@ -62,8 +64,9 @@ Benchmark: my King's Garden site. This must be clearly better: sharper, smoother
     from every footer (privacy also under the form). Questions (FAQ): index.html `.faq`, js/pages/faq.js.
   - Contact form: js/pages/form-guard.js (honeypot + minimum time; Formspree-ready).
 - **One source for content, one script for each:**
-  - `content/projects.json` → `node tools/build-projects.mjs` rewrites the project parts of index.html,
-    case-studies/index.html and js/world/journey.js (only between `projects:` marker comments).
+  - `content/projects.json` → `node tools/build-projects.mjs` checks the list (tools/check-projects.mjs), then
+    writes the project parts of index.html, case-studies/index.html and js/world/journey.js (only between
+    `projects:` marker comments), every case-studies/<id>/ page and sitemap.xml. How to: content/README.md.
   - `content/contact.json` → `node tools/set-contact.mjs` writes the form endpoint, email, WhatsApp,
     booking and social links everywhere they're used.
   - `site-url.txt` → `node tools/set-site-url.mjs https://pratul.dev/` changes the address in every page.
