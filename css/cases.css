@@ -9,8 +9,9 @@
    3. The cards                                           6. Phones, and the arrivals' starting states  */
 
 /* ---------- From a card to its page: the browser's own page transition ----------
-   Each project's stage and name carry the same view-transition-name on both pages, so the card's screens
-   grow into the page's. Browsers without it simply open the page. Never under "reduce motion". */
+   The project being opened gets the same view-transition-names on both pages (the script in each page's
+   <head>), so its card's screens grow into the page's. Browsers without it simply open the page. Never under
+   "reduce motion". */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
   ::view-transition-group(*) { animation-duration: 0.7s; animation-timing-function: var(--ease-arrive); }
@@ -99,15 +100,18 @@ button.fpill:focus-visible { outline: 2px solid var(--amber); outline-offset: 2p
 /* =====================================================================
    3. THE CARDS
    ===================================================================== */
-.ccards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 2.2vw, 32px); width: var(--col); margin: 0 auto; padding: 0; list-style: none; }
+.ccards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 2.2vw, 32px); align-content: start; width: var(--col); margin: 0 auto; padding: 0; list-style: none; }
 .ccard { min-width: 0; }
 .ccard.is-out { display: none; }
-.ccard__in { position: relative; overflow: hidden; height: 100%; display: flex; flex-direction: column; border-radius: 26px; padding: 12px; background: color-mix(in srgb, var(--dusk) 82%, var(--night)); box-shadow: inset 0 0 0 1px var(--hair); }
+.ccard__in { position: relative; isolation: isolate; overflow: hidden; height: 100%; display: flex; flex-direction: column; border-radius: 26px; padding: 12px; background: color-mix(in srgb, var(--dusk) 82%, var(--night)); box-shadow: inset 0 0 0 1px var(--hair); }
 .ccard__body { display: grid; justify-items: start; align-content: start; flex: 1; gap: 12px; padding: 24px 16px 14px; }
 .ccard__kind { font-size: 15px; color: var(--lavender); }
 .ccard__name { font-family: var(--font-display); font-weight: 400; font-size: clamp(32px, 2.9vw, 44px); line-height: 1.06; text-wrap: balance; }
-/* the name is the link, stretched over the whole card */
+/* The name is the card's one link, and its ::after is stretched over the whole card, on top of everything in
+   it. For that, nothing between the link and .ccard__in may be positioned (no position: relative on
+   .ccard__body): the cover would stop at that box, and the pictures or the button words wouldn't be clickable. */
 .ccard__link { color: var(--cream); text-decoration: none; }
+.ccard__link span { display: inline-block; }   /* (it rises into place on its own, so the cover is always whole) */
 .ccard__link::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: 26px; }
 .ccard__link:focus-visible { outline: none; }
 .ccard__link:focus-visible::after { outline: 2px solid var(--amber); outline-offset: -4px; }
@@ -128,8 +132,7 @@ button.fpill:focus-visible { outline: 2px solid var(--amber); outline-offset: 2p
 
 /* Under the mouse (js/cases/motion.js): the card tilts a few degrees, a pool of the project's light follows
    the cursor, and the phone lifts. The light is one round shape that only ever moves and fades. */
-.ccard__spot { position: absolute; left: -260px; top: -260px; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--glow) 62%, transparent), transparent); opacity: 0; pointer-events: none; transition: opacity 0.6s var(--ease-flow); }
-.ccard__in > .ccard__body, .ccard__in > .stage { position: relative; }
+.ccard__spot { position: absolute; left: -260px; top: -260px; width: 520px; height: 520px; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--glow) 62%, transparent), transparent); opacity: 0; pointer-events: none; transition: opacity 0.6s var(--ease-flow); }
 .device--phone .device__in { transition: translate 0.8s var(--ease-arrive), rotate 0.8s var(--ease-arrive); }
 @media (hover: hover) and (pointer: fine) {
   .ccard__in:hover .ccard__spot { opacity: 1; }
@@ -207,20 +210,28 @@ button.fpill:focus-visible { outline: 2px solid var(--amber); outline-offset: 2p
 .star .star__fill { display: none; }
 .star.is-on .star__fill { display: block; fill: var(--amber); stroke: var(--amber); }
 
-/* ---------- Next, see another project: a row to drag sideways ---------- */
+/* ---------- Next, see another project ----------
+   Wide screens: every project side by side, in as many equal columns as there are projects (--cols, at most
+   4; more go to a second row). Below 1024px: one row to swipe, with the next card peeking in at the right. */
 .next { margin-top: clamp(64px, 11vh, 120px); padding-top: 0; }
 [data-mode="film"] .next.cases-close { padding-bottom: 270px; }   /* (the cards end above the fade into the footer) */
 .next__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px 30px; width: var(--col); margin-inline: auto; }
 .next__title { font-family: var(--font-display); font-weight: 400; font-size: clamp(36px, 4vw, 60px); line-height: var(--lh-heading); }
 .next__title em { font-style: italic; color: var(--amber); }
-.next .next__row { --edge: max(var(--page-gutter), (100% - var(--content)) / 2); display: flex; gap: 20px; margin: 30px 0 0; padding: 6px var(--edge) 20px; overflow-x: auto; scroll-padding-inline: var(--edge); scrollbar-width: none; list-style: none; }
-.next__row::-webkit-scrollbar { display: none; }
-.ccard--mini { flex: none; width: clamp(300px, 29vw, 420px); }
+.next .next__row { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 20px; width: var(--col); margin: 30px auto 0; padding: 6px 0 20px; list-style: none; }
+@media (max-width: 1023px) {
+  .next .next__row { display: flex; gap: 14px; width: auto; padding-inline: var(--page-gutter); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--page-gutter); scrollbar-width: none; }
+  .next__row::-webkit-scrollbar { display: none; }
+  .next__row > .ccard--mini { flex: none; width: 40vw; scroll-snap-align: start; }
+}
+@media (max-width: 600px) { .next__row > .ccard--mini { width: 78vw; } }
+/* (a narrow window on a computer has no finger to swipe with: it gets a thin scrollbar) */
+@media (max-width: 1023px) and (hover: hover) and (pointer: fine) {
+  .next .next__row { scrollbar-width: thin; scrollbar-color: var(--lavender-quiet) transparent; }
+  .next__row::-webkit-scrollbar { display: block; }
+}
 .ccard--mini .ccard__body { gap: 6px; padding: 16px 10px 10px; }
 .ccard--mini .ccard__name { font-size: clamp(25px, 2vw, 31px); }
-.next__row.can-drag { cursor: grab; }
-.next__row.is-dragging, .next__row.is-dragging .ccard__link { cursor: grabbing; user-select: none; }
-.next__row a { -webkit-user-drag: none; }
 
 /* =====================================================================
    5. THE FULL-SCREEN PLAYER (js/cases/player.js)
@@ -269,9 +280,6 @@ button.fpill:focus-visible { outline: 2px solid var(--amber); outline-offset: 2p
   .project-actions .btn { padding-inline: 12px; }
   .f-long { display: none; }
   .m-short { display: inline; }
-  .next__row { scroll-snap-type: x mandatory; gap: 14px; }
-  .next__row > li { scroll-snap-align: start; }
-  .ccard--mini { width: min(78vw, 340px); }
 
   /* the story: a timeline down the left */
   .story { margin-block: 52px 60px; }
@@ -285,6 +293,28 @@ button.fpill:focus-visible { outline: 2px solid var(--amber); outline-offset: 2p
   .scores { grid-template-columns: repeat(2, 1fr); }
 }
 
+/* The footer under the case studies, on phones and in narrow windows: "Be the business they look up to." and
+   its buttons first, then the picture, then the links. The picture shows the trekker AND the crowd pointing up
+   at him, and both its edges melt into the page's own colour, so there's no line around it.
+   (html .cases-page: to win over the shared footer in home.css and css/phone/phone.css, which the home page,
+   privacy and terms keep as they are.) */
+@media (max-width: 900px) {
+  html .cases-page .cases .cases-close { min-height: 0; padding-bottom: 0; background: none; }
+  html .cases-page .cases-close::after { content: none; }   /* (the computer's fade into the wide picture) */
+  html .cases-page .footer { display: flex; flex-direction: column; height: auto; }
+  html .cases-page .footer .footer__call { order: -1; margin-top: 0; padding-top: 64px; }
+  html .cases-page .footer .footer__art { aspect-ratio: 2 / 1; margin-top: 24px; overflow: clip; }   /* (the wide picture, whole) */
+  html .cases-page .footer .footer__art img { object-position: 50% 50%; transform: none; }
+  html .cases-page .footer .footer__art::before, html .cases-page .footer .footer__art::after { content: ""; position: absolute; inset: 0 0 auto; z-index: 1; height: 16%; background: linear-gradient(180deg, var(--night), color-mix(in srgb, var(--night) 55%, transparent) 40%, transparent); }
+  html .cases-page .footer .footer__art::after { inset: auto 0 0; height: 26%; transform: scaleY(-1); }
+  html .cases-page .footer .footer__base { inset: auto; margin-top: 0; border-top: 0; }
+}
+@media (max-width: 600px) {
+  /* (the tall picture, without the empty sky at its top) */
+  html .cases-page .footer .footer__art { aspect-ratio: 941 / 1330; margin-top: 8px; }
+  html .cases-page .footer .footer__art img { object-position: 50% 60%; }
+}
+
 /* Phones (js/device.js adds .mobile-site): the slim bar, and the amber pill on each card */
 html.mobile-site .cases { padding-top: var(--ph-bar); }
 .mobile-site .cases-open { padding: 36px 0 28px; }
@@ -294,7 +324,7 @@ html.mobile-site .cases { padding-top: var(--ph-bar); }
 .mobile-site .ccard__spot { display: none; }
 .mobile-site .project-head { padding-top: 6px; }
 .mobile-site .project-kind { margin-top: 22px; }
-.mobile-site .next.cases-close { padding: 0 0 72px; }
+.mobile-site .next.cases-close { padding-top: 0; }
 
 /* ---------- The arrivals' starting states ----------
    Only while <html> has .cases-fade: motion is welcome, and the scripts are expected to run (the page's

@@ -5,7 +5,7 @@
 //   4. small labels, decisions and numbers arriving
 //   5. the client's words: the stars fill one by one, then the quote fades in word by word
 //   6. "Watch the recording": the full-screen player (js/cases/player.js)
-//   7. the other projects: a row to drag
+//   7. the other projects: the same hover and recordings as on the overview (css/cases.css lays them out)
 //   8. the main buttons lean towards the mouse
 
 import { gsap, ScrollTrigger, SplitText, reduceMotion, finePointer, arrivals, EASE, start, whenSeen, rise, fromCard, fontsReady, depth, cardHover, magnet } from './motion.js';
@@ -28,7 +28,7 @@ start(() => {
   wireRecordings($('.project-media .stage'));
   $$('.recording').forEach((figure) => wireRecordings(figure));
   initPlayer($('[data-watch]'));
-  nextRow($('[data-drag]'));
+  nextRow($('.next__row'));
   $$('[data-magnet]').forEach(magnet);
 });
 
@@ -132,44 +132,10 @@ function nextRow(row) {
     cardHover(card);
     wireRecordings(stage, finePointer ? { on: 'hover', hoverArea: card } : { share: 0.7 });
   }
-  if (!finePointer) return;   // (touch screens already swipe it, with the browser's own momentum and snapping)
-
-  // Drag it with the mouse; let go while it's moving and it glides on.
-  row.classList.add('can-drag');
-  let from = null, moved = 0, speed = 0, last = null, glide = null;
-  row.addEventListener('pointerdown', (e) => {
-    if (e.button !== 0 || e.pointerType === 'touch') return;
-    glide?.kill();
-    from = { x: e.clientX, scroll: row.scrollLeft };
-    last = { x: e.clientX, t: performance.now() };
-    moved = speed = 0;
+  // With the keyboard: where the row swipes, the card that gets the focus slides fully into view. (The
+  // browser only makes sure its name shows, which left half the card beyond the edge.)
+  row.addEventListener('focusin', (e) => {
+    if (!e.target.matches(':focus-visible')) return;
+    e.target.closest('li').scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
   });
-  window.addEventListener('pointermove', (e) => {
-    if (!from) return;
-    moved = Math.max(moved, Math.abs(e.clientX - from.x));
-    if (moved < 5) return;   // (a click with a shaky hand isn't a drag)
-    row.classList.add('is-dragging');
-    row.scrollLeft = from.scroll - (e.clientX - from.x);
-    const now = performance.now();
-    if (now > last.t) speed = speed * 0.6 + ((last.x - e.clientX) / (now - last.t)) * 0.4;   // (px per ms, smoothed)
-    last = { x: e.clientX, t: now };
-  });
-  const letGo = () => {
-    if (!from) return;
-    from = null;
-    row.classList.remove('is-dragging');
-    if (moved < 5 || reduceMotion || performance.now() - last.t > 80) return;   // (held still before letting go: no glide)
-    glide = gsap.to(row, { scrollLeft: row.scrollLeft + speed * 420, duration: 1.2, ease: 'power3.out' });
-  };
-  window.addEventListener('pointerup', letGo);
-  window.addEventListener('pointercancel', letGo);
-  row.addEventListener('wheel', () => glide?.kill(), { passive: true });
-  row.addEventListener('dragstart', (e) => e.preventDefault());
-  // A drag that ends on a card must not open it.
-  row.addEventListener('click', (e) => {
-    if (moved < 5) return;
-    moved = 0;
-    e.preventDefault();
-    e.stopPropagation();
-  }, true);
 }

@@ -25,7 +25,46 @@
         html.classList.add('cases-fade');
         setTimeout(function () { if (!window.__casesReady) html.classList.remove('cases-fade'); }, 3000);
       }
-      addEventListener('pagereveal', function (e) { if (e.viewTransition) html.classList.add('from-card'); });
+      // The browser's own page transition (css/cases.css): only the ONE project being opened (or left) gets the
+      // names that let its screens and title grow from page to page, and only for that moment. So a name is
+      // never on the page twice, and the other cards simply fade.
+      var ID = /\/case-studies\/([^\/]+)\/(?:index\.html)?$/;
+      function idOf(url) { var m = url && ID.exec(new URL(url, location.href).pathname); return m && m[1]; }
+      function name(id) {
+        document.querySelectorAll('[data-vt-on]').forEach(function (el) { el.style.viewTransitionName = ''; el.removeAttribute('data-vt-on'); });
+        var box = id && document.querySelector('[data-case="' + id + '"]');   // (its card, or its own page)
+        if (box) ['stage', 'name'].forEach(function (part) {
+          var el = box.querySelector('[data-vt="' + part + '"]');
+          if (el) { el.style.viewTransitionName = 'case-' + part; el.setAttribute('data-vt-on', ''); }
+        });
+      }
+      // If the visitor clicks on before a transition ends, the browser drops it. That's fine, the page just
+      // opens: so it isn't reported as an error.
+      addEventListener('unhandledrejection', function (e) {
+        if (e.reason instanceof DOMException && /^(?:View)?Transition was /.test(e.reason.message)) e.preventDefault();
+      });
+      function run(vt) {
+        function hush() {}
+        vt.ready.catch(hush);
+        if (vt.updateCallbackDone) vt.updateCallbackDone.catch(hush);
+        vt.finished.catch(hush).then(function () { name(null); });
+      }
+      addEventListener('pageswap', function (e) {   // (leaving)
+        if (!e.viewTransition) return;
+        var next = e.activation && e.activation.entry && e.activation.entry.url;
+        run(e.viewTransition);
+        // (Only the case studies have transitions. Leaving for any other page, it's called off here: otherwise
+        // the browser carries it over, finds the other page doesn't want it, and reports an error there.)
+        if (!next || !(idOf(next) || /\/case-studies\/(?:index\.html)?$/.test(new URL(next).pathname))) { e.viewTransition.skipTransition(); return; }
+        name(idOf(next) || idOf(location.href));
+      });
+      addEventListener('pagereveal', function (e) {   // (arriving)
+        if (!e.viewTransition) { name(null); return; }
+        var last = window.navigation && navigation.activation && navigation.activation.from;
+        name(idOf(location.href) || idOf(last && last.url));
+        html.classList.add('from-card');
+        run(e.viewTransition);
+      });
     })();
   </script>
   <title>Case studies · Websites and the people they're for · Pratul</title>
@@ -116,10 +155,10 @@
     <!-- ========== THE PROJECTS: one card each, opening its own page (case-studies/<id>/) ========== -->
     <ul class="ccards" role="list">
       <!-- projects:cards (made by tools/build-projects.mjs from content/projects.json: don't edit by hand) -->
-      <li class="ccard ccard--wide" data-tags="websites stores experiences">
+      <li class="ccard ccard--wide" data-case="plant-nursery" data-tags="websites stores experiences">
         <article class="ccard__in" style="--glow: #3E6B45">
           <span class="ccard__spot" aria-hidden="true"></span>
-          <div class="stage" style="--glow: #3E6B45; view-transition-name: stage-plant-nursery">
+          <div class="stage" data-vt="stage" style="--glow: #3E6B45">
             <span class="stage__glow" aria-hidden="true"></span>
             <div class="device device--laptop" data-depth="0">
               <div class="device__in">
@@ -148,17 +187,17 @@
           </div>
           <div class="ccard__body">
             <p class="ccard__kind" data-up><span class="num">01</span> · Online shop</p>
-            <h2 class="ccard__name" data-up style="view-transition-name: name-plant-nursery"><a class="ccard__link" href="plant-nursery/">E-commerce plant nursery</a></h2>
+            <h2 class="ccard__name" data-vt="name"><a class="ccard__link" href="plant-nursery/"><span data-up>E-commerce plant nursery</span></a></h2>
             <p class="ccard__line" data-up>Ordering a plant online, made to feel as safe as walking through the glasshouse.</p>
             <div data-up><ul class="chips" role="list" aria-label="In short"><li>Scroll film</li><li>360° plants</li><li>WhatsApp checkout</li></ul></div>
             <div class="ccard__foot" data-up><span class="ccard__time">3 min read</span><span class="ccard__cta" aria-hidden="true">Read the case study</span></div>
           </div>
         </article>
       </li>
-      <li class="ccard" data-tags="websites">
+      <li class="ccard" data-case="olive-ember" data-tags="websites">
         <article class="ccard__in" style="--glow: #A8603E">
           <span class="ccard__spot" aria-hidden="true"></span>
-          <div class="stage" style="--glow: #A8603E; view-transition-name: stage-olive-ember">
+          <div class="stage" data-vt="stage" style="--glow: #A8603E">
             <span class="stage__glow" aria-hidden="true"></span>
             <div class="device device--laptop" data-depth="0">
               <div class="device__in">
@@ -187,17 +226,17 @@
           </div>
           <div class="ccard__body">
             <p class="ccard__kind" data-up><span class="num">02</span> · Mediterranean restaurant</p>
-            <h2 class="ccard__name" data-up style="view-transition-name: name-olive-ember"><a class="ccard__link" href="olive-ember/">Olive &amp; Ember</a></h2>
+            <h2 class="ccard__name" data-vt="name"><a class="ccard__link" href="olive-ember/"><span data-up>Olive &amp; Ember</span></a></h2>
             <p class="ccard__line" data-up>Built so a family's dinner plan becomes a booking in one tap.</p>
             <div data-up><ul class="chips" role="list" aria-label="In short"><li>Editorial design</li><li>Live booking form</li><li>Gallery</li></ul></div>
             <div class="ccard__foot" data-up><span class="ccard__time">2 min read</span><span class="ccard__cta" aria-hidden="true">Read the case study</span></div>
           </div>
         </article>
       </li>
-      <li class="ccard" data-tags="websites">
+      <li class="ccard" data-case="bodyfid" data-tags="websites">
         <article class="ccard__in" style="--glow: #B8404A">
           <span class="ccard__spot" aria-hidden="true"></span>
-          <div class="stage" style="--glow: #B8404A; view-transition-name: stage-bodyfid">
+          <div class="stage" data-vt="stage" style="--glow: #B8404A">
             <span class="stage__glow" aria-hidden="true"></span>
             <div class="device device--laptop" data-depth="0">
               <div class="device__in">
@@ -226,17 +265,17 @@
           </div>
           <div class="ccard__body">
             <p class="ccard__kind" data-up><span class="num">03</span> · Gym</p>
-            <h2 class="ccard__name" data-up style="view-transition-name: name-bodyfid"><a class="ccard__link" href="bodyfid/">BODYFID</a></h2>
+            <h2 class="ccard__name" data-vt="name"><a class="ccard__link" href="bodyfid/"><span data-up>BODYFID</span></a></h2>
             <p class="ccard__line" data-up>First-timers walk in with a plan instead of a worry.</p>
             <div data-up><ul class="chips" role="list" aria-label="In short"><li>First-visit steps</li><li>Plan finder</li><li>WhatsApp bar</li></ul></div>
             <div class="ccard__foot" data-up><span class="ccard__time">2 min read</span><span class="ccard__cta" aria-hidden="true">Read the case study</span></div>
           </div>
         </article>
       </li>
-      <li class="ccard" data-tags="websites experiences">
+      <li class="ccard" data-case="agency" data-tags="websites experiences">
         <article class="ccard__in" style="--glow: #6B55C9">
           <span class="ccard__spot" aria-hidden="true"></span>
-          <div class="stage" style="--glow: #6B55C9; view-transition-name: stage-agency">
+          <div class="stage" data-vt="stage" style="--glow: #6B55C9">
             <span class="stage__glow" aria-hidden="true"></span>
             <div class="device device--laptop" data-depth="0">
               <div class="device__in">
@@ -265,17 +304,17 @@
           </div>
           <div class="ccard__body">
             <p class="ccard__kind" data-up><span class="num">04</span> · Two sites</p>
-            <h2 class="ccard__name" data-up style="view-transition-name: name-agency"><a class="ccard__link" href="agency/">Advertising &amp; branding agency</a></h2>
+            <h2 class="ccard__name" data-vt="name"><a class="ccard__link" href="agency/"><span data-up>Advertising &amp; branding agency</span></a></h2>
             <p class="ccard__line" data-up>One hoarding, followed from the printer to the skyline.</p>
             <div data-up><ul class="chips" role="list" aria-label="In short"><li>Scroll film</li><li>8-page site</li><li>Order builder</li></ul></div>
             <div class="ccard__foot" data-up><span class="ccard__time">2 min read</span><span class="ccard__cta" aria-hidden="true">Read the case study</span></div>
           </div>
         </article>
       </li>
-      <li class="ccard" data-tags="websites experiences">
+      <li class="ccard" data-case="dermae" data-tags="websites experiences">
         <article class="ccard__in" style="--glow: #7E957C">
           <span class="ccard__spot" aria-hidden="true"></span>
-          <div class="stage" style="--glow: #7E957C; view-transition-name: stage-dermae">
+          <div class="stage" data-vt="stage" style="--glow: #7E957C">
             <span class="stage__glow" aria-hidden="true"></span>
             <div class="device device--laptop" data-depth="0">
               <div class="device__in">
@@ -304,7 +343,7 @@
           </div>
           <div class="ccard__body">
             <p class="ccard__kind" data-up><span class="num">05</span> · Dermatology clinic</p>
-            <h2 class="ccard__name" data-up style="view-transition-name: name-dermae"><a class="ccard__link" href="dermae/">DERMAÉ</a></h2>
+            <h2 class="ccard__name" data-vt="name"><a class="ccard__link" href="dermae/"><span data-up>DERMAÉ</span></a></h2>
             <p class="ccard__line" data-up>A clinic that feels calm and honest before the first appointment.</p>
             <div data-up><ul class="chips" role="list" aria-label="In short"><li>Scroll film</li><li>Concern filter</li><li>3-step booking</li></ul></div>
             <div class="ccard__foot" data-up><span class="ccard__time">2 min read</span><span class="ccard__cta" aria-hidden="true">Read the case study</span></div>
@@ -328,6 +367,8 @@
   <!-- The home page's footer. -->
   <footer class="footer" aria-labelledby="footer-title">
     <picture class="footer__art">
+      <!-- Phones: the tall picture, with the trekker and the whole crowd (css/cases.css, part 6). -->
+      <source media="(max-width: 600px)" type="image/webp" srcset="../assets/footer/footer-summit-crowd-phone-640.webp 640w, ../assets/footer/footer-summit-crowd-phone-941.webp 941w" sizes="100vw" width="941" height="1672">
       <img src="../assets/footer/footer-summit-crowd-1774.webp" srcset="../assets/footer/footer-summit-crowd-960.webp 960w, ../assets/footer/footer-summit-crowd-1774.webp 1774w" sizes="100vw" width="1774" height="887" loading="lazy" decoding="async" alt="The trekker standing on a snowy summit at sunset while a crowd below points up at him">
     </picture>
     <div class="footer__call">

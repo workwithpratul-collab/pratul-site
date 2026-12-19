@@ -33,7 +33,7 @@ ${['webm', 'mp4'].map((t) => `          <source data-src="${base}.${t}"${small ?
       </div>
     </div>
   </div>` : '';
-  return `<div class="stage${p.media.phone ? '' : ' stage--laptop'}" style="--glow: ${p.accent}; view-transition-name: stage-${p.id}">
+  return `<div class="stage${p.media.phone ? '' : ' stage--laptop'}" data-vt="stage" style="--glow: ${p.accent}">
   <span class="stage__glow" aria-hidden="true"></span>
   <div class="device device--laptop" data-depth="0">
     <div class="device__in">
@@ -53,13 +53,13 @@ const chips = (p) => `<ul class="chips" role="list" aria-label="In short">${p.ch
 // ---------- The overview: one card ----------
 // The project's name is the link, and it's stretched over the whole card (css/cases.css).
 export function overviewCard(p, i) {
-  return `<li class="ccard${i === 0 ? ' ccard--wide' : ''}" data-tags="${attr(p.filters)}">
+  return `<li class="ccard${i === 0 ? ' ccard--wide' : ''}" data-case="${p.id}" data-tags="${attr(p.filters)}">
   <article class="ccard__in" style="--glow: ${p.accent}">
     <span class="ccard__spot" aria-hidden="true"></span>
 ${indent(stage(p, { up: '../', eager: i === 0 }), 4)}
     <div class="ccard__body">
       <p class="ccard__kind" data-up><span class="num">${two(i + 1)}</span> · ${esc(p.kind.case)}</p>
-      <h2 class="ccard__name" data-up style="view-transition-name: name-${p.id}"><a class="ccard__link" href="${p.id}/">${esc(p.name)}</a></h2>
+      <h2 class="ccard__name" data-vt="name"><a class="ccard__link" href="${p.id}/"><span data-up>${esc(p.name)}</span></a></h2>
       <p class="ccard__line" data-up>${esc(p.line)}</p>
       <div data-up>${chips(p)}</div>
       <div class="ccard__foot" data-up><span class="ccard__time">${esc(readTime(p))}</span><span class="ccard__cta" aria-hidden="true">Read the case study</span></div>
@@ -174,11 +174,11 @@ ${shell.icons}
 <body class="cases-page project-page">
 ${shell.top}
 
-  <main id="content" class="cases project">
+  <main id="content" class="cases project" data-case="${p.id}">
     <header class="project-head">
       <p class="project-top"><a href="../">${I('left')}All case studies</a><span>Case study ${i + 1} of ${projects.length}</span></p>
       <p class="project-kind"><span><span class="num">${two(i + 1)}</span> · ${esc(p.kind.case)}</span><span class="honest">${esc(p.tag.trail)}</span></p>
-      <h1 class="project-name" data-name style="view-transition-name: name-${p.id}">${esc(p.name)}</h1>
+      <h1 class="project-name" data-name data-vt="name">${esc(p.name)}</h1>
       <p class="project-line" data-fade>${esc(p.line)}</p>
     </header>
 
@@ -239,20 +239,20 @@ ${c.decisions.map((d) => `            <li><h3>${esc(d.title)}</h3><p data-fade>$
       </div>
     </div>
 ${testimonial(p)}
-    <!-- The other projects: drag (or swipe) sideways. -->
+    <!-- The other projects: side by side on a wide screen, a row to swipe on tablets and phones. -->
     <section class="next cases-close" aria-labelledby="t-next">
       <div class="next__head">
         <h2 class="next__title" id="t-next">Next, see <em>another project.</em></h2>
         <a class="btn-link" href="../">All case studies</a>
       </div>
-      <ul class="next__row" role="list" data-drag>
-${others.map((o) => `        <li class="ccard ccard--mini">
+      <ul class="next__row" role="list" style="--cols: ${Math.min(4, others.length)}">
+${others.map((o) => `        <li class="ccard ccard--mini" data-case="${o.id}">
           <article class="ccard__in" style="--glow: ${o.accent}">
             <span class="ccard__spot" aria-hidden="true"></span>
 ${indent(stage(o, { up }), 12)}
             <div class="ccard__body">
               <p class="ccard__kind"><span class="num">${two(projects.indexOf(o) + 1)}</span> · ${esc(o.kind.case)}</p>
-              <h3 class="ccard__name" style="view-transition-name: name-${o.id}"><a class="ccard__link" href="../${o.id}/">${esc(o.name)}</a></h3>
+              <h3 class="ccard__name" data-vt="name"><a class="ccard__link" href="../${o.id}/">${esc(o.name)}</a></h3>
             </div>
           </article>
         </li>`).join('\n')}

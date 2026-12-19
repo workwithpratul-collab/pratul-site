@@ -54,7 +54,7 @@ Old addresses still work. The four old addresses (like `/case-studies/kings-gard
 
 - No console errors on the home page, overview, all five project pages, privacy or terms, at computer and
   phone size, using the live security settings.
-- Filters, full-screen player (Esc, close, Back button), dragging, old links, and the Trails on two phone sizes.
+- Filters, full-screen player (Esc, close, Back button), old links, and the Trails on two phone sizes.
 - The form's success and error messages, with a **pretend** Formspree. No real message was sent.
 - All this was in Chrome on this PC. I have **not** tested on a real phone, or in Safari or Firefox.
 
@@ -76,6 +76,23 @@ Old addresses still work. The four old addresses (like `/case-studies/kings-gard
 - The terms no longer name GitHub.
 - The picture shown when a project's link is shared is now a 1200 x 630 JPG.
 
+## Fix round
+
+1. **Filters.** The closing text no longer jumps over the cards. The grid keeps its height while the cards
+   move, then eases to its new height.
+2. **Console error.** It came from leaving a case-study page for one without the card animation, like the home
+   page. The animation is now called off before leaving. Only the one card you open takes part in it now, so
+   nothing is named twice.
+3. **Bottom of the case-study pages.** The gap and the orange strip showed when a computer window was made
+   narrow; real phones had a milder version. Both now show the heading, the buttons, then the picture with the
+   whole crowd, then the links. The home page's phone footer didn't have this problem, so I left it alone.
+4. **"Read the case study"** now opens the project. The link only covered part of the card. The pictures
+   weren't clickable either, and now they are. Each card is still one link.
+5. **"Next, see another project."** On a computer all the cards fit side by side. On tablets and phones it's a
+   row to swipe, with the next card peeking in. The dragging code is gone.
+
+Checked on the overview and all five project pages at 1440, 1024, 768 and 390 wide, in Chrome: no console errors.
+
 ## Suggestions (not changed)
 
 - `LAUNCH-GUIDE.md` still explains the LinkedIn setting, which isn't used any more.
@@ -84,7 +101,7 @@ Old addresses still work. The four old addresses (like `/case-studies/kings-gard
 
 **On your laptop**
 - [ ] Open `case-studies/`. Move the mouse over the cards and try each filter.
-- [ ] Open BODYFID. Scroll slowly to the end, then drag the "Next" row.
+- [ ] Open BODYFID. Scroll slowly to the end: all four other projects should fit in the "Next" row.
 - [ ] Press "Watch the recording", switch Laptop and Phone, press Esc.
 - [ ] Read the story lines on all five pages. I wrote them from your existing text (BODYFID's came from you).
 - [ ] On the home page, click a project in Work: it should open that project's page.

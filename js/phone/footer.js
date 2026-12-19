@@ -29,7 +29,7 @@ export function initPhoneFooter() {
 function usePortraitPicture(footer) {
   const art = footer.querySelector('.footer__art');
   const img = art?.querySelector('img');
-  if (!art || !img || art.querySelector('source')) return;
+  if (!art || !img || art.querySelector('source')) return;   // (the case studies list it in the page itself)
   const source = document.createElement('source');
   source.media = PORTRAIT_MEDIA;
   source.type = 'image/webp';

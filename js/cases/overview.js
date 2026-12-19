@@ -9,7 +9,8 @@ import { wireRecordings } from './recordings.js';
 import { Flip } from '../vendor/gsap@3.15.1/Flip.js';
 
 gsap.registerPlugin(Flip);
-const cards = [...document.querySelectorAll('.ccards .ccard')];
+const list = document.querySelector('.ccards');
+const cards = [...list.querySelectorAll('.ccard')];
 
 start(() => {
   if (arrivals()) {
@@ -88,9 +89,15 @@ function filter(group) {
     document.querySelectorAll('.ccards .stage, .ccards [data-up]').forEach((el) => el.classList.add('is-in'));
     if (reduceMotion) { change(); return; }
     // Flip: note where every card is, change the list, then let each glide from its old place to its new one.
+    // While they glide they're lifted out of the page's flow, so the grid would shrink to nothing and the
+    // words below it would jump up over the cards. So the grid's height is held: at the old or the new
+    // height, whichever is taller, and only once every card has landed does it ease to the new one.
     Flip.killFlipsOf(cards, true);
-    const before = Flip.getState(cards);
+    gsap.killTweensOf(list);
+    const before = Flip.getState(cards), oldHeight = list.offsetHeight;
+    list.style.height = '';
     change();
+    const newHeight = list.offsetHeight;
     Flip.from(before, {
       targets: cards,
       duration: 0.8,
@@ -98,7 +105,11 @@ function filter(group) {
       absolute: true,
       onEnter: (els) => gsap.fromTo(els, { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.7, delay: 0.15, ease: 'power2.out' }),
       onLeave: (els) => gsap.to(els, { opacity: 0, scale: 0.94, duration: 0.4, ease: 'power2.out' }),
-      onComplete: () => { gsap.set(cards, { clearProps: 'all' }); ScrollTrigger.refresh(); },
+      onComplete: () => {
+        gsap.set(cards, { clearProps: 'all' });
+        gsap.to(list, { height: newHeight, duration: oldHeight > newHeight ? 0.5 : 0, ease: 'power2.inOut', clearProps: 'height', onComplete: () => ScrollTrigger.refresh() });
+      },
     });
+    list.style.height = `${Math.max(oldHeight, newHeight)}px`;
   });
 }
