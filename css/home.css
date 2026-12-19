@@ -1465,6 +1465,7 @@ html:not(.climb-done) .hero__replay { visibility: hidden; }
 .form__status { font-size: 15px; color: var(--lavender); }
 .form__status:empty { display: none; }
 .form__status.is-error { color: var(--danger); }
+.form__status a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 /* One small line under "Send": what the details are for, and the privacy policy. */
 .form__privacy { margin: 0; font-size: 13px; line-height: 1.5; color: var(--lavender); }
 .form__privacy a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
@@ -1472,6 +1473,20 @@ html:not(.climb-done) .hero__replay { visibility: hidden; }
 .form-done { margin-top: var(--s-7); max-width: 40ch; outline: none; }
 .form-done h3 { font-family: var(--font-display); font-weight: 400; font-size: var(--t-line); line-height: 1.1; }
 .form-done p { margin-top: var(--s-3); color: var(--lavender); }
+/* (the amber tick draws itself once; then the same frosted panel as the form it replaces, on desktop) */
+.form-done__tick { display: block; width: 48px; height: 48px; margin-bottom: var(--s-4); fill: none; stroke: var(--amber); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.form-done__tick path { stroke-dasharray: 30; animation: form-tick 0.9s var(--ease-arrive) 0.2s both; }
+@keyframes form-tick { from { stroke-dashoffset: 30; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .form-done__tick path { animation: none; } }
+[data-mode="film"] .contact .form-done {
+  grid-column: 2;
+  max-width: none;
+  margin-top: 0;
+  padding: clamp(28px, 3vw, 44px);
+  border: 1px solid var(--form-panel-line);
+  border-radius: 24px;
+  background: var(--form-panel);
+}
 
 /* ---------- Footer: "Be the business they look up to." (references/round4/FooterV2.dc.html) ---------- */
 /* Full width, about 560 px tall at 1440 wide (it grows a little with the window, so the picture never

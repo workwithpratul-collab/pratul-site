@@ -9,6 +9,7 @@ import { initProcess } from './process.js';
 import { initTools } from './tools.js';
 import { initFaq } from './faq.js';
 import { guardForm, looksAutomated } from './form-guard.js';
+import { THANKS, sendFailed } from './form-messages.js';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isFilm = !document.documentElement.classList.contains('mobile-site');
@@ -390,12 +391,12 @@ function initContact({ lenis }) {
       done.className = 'form-done';
       done.setAttribute('role', 'status');
       done.tabIndex = -1;
-      done.innerHTML = '<h3>Thank you. Your message is on its way.</h3><p>I\'ll read it properly and reply to the email you gave.</p>';
+      done.innerHTML = THANKS;
       form.replaceWith(done);
       done.focus();
     } catch {
       button.disabled = false;
-      say('Sorry, the message couldn\'t be sent just now. Please try again in a moment.', true);
+      sendFailed(status);
     }
   });
 }

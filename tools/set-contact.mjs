@@ -13,7 +13,8 @@
 //   email              e.g. talk@pratul.dev
 //   whatsappNumber     digits only, with the country code, e.g. 919876543210
 //   bookingLink        your booking page, e.g. https://cal.com/...
-//   linkedinUrl, instagramUrl   your profiles' full addresses
+//   instagramUrl       your profile's full address (also listed in index.html's data for Google)
+//   linkedinUrl        not used: the site has no LinkedIn link (kept empty in the file)
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -32,7 +33,6 @@ const links = {
   YOUR_EMAIL: email ? `mailto:${email}` : null,
   WHATSAPP_NUMBER: wa ? `https://wa.me/${wa}` : null,
   BOOKING_LINK: clean(c.bookingLink) || null,
-  LINKEDIN_URL: clean(c.linkedinUrl) || null,
   INSTAGRAM_URL: clean(c.instagramUrl) || null,
 };
 for (const [key, href] of Object.entries(links)) {
@@ -42,7 +42,10 @@ for (const [key, href] of Object.entries(links)) {
 // Every page: each link marked data-placeholder="KEY" gets its address (the mark stays, so this can run
 // again; once a link has a real address, the page treats it as a normal link). A link whose words ARE an
 // email address (in the privacy policy, for example) gets the new address as its words too.
-const PAGES = ['index.html', 'case-studies/index.html', 'privacy.html', 'terms.html'];
+// (Every project's own page is found by itself: case-studies/<id>/index.html.)
+const projectPages = fs.readdirSync(path.join(root, 'case-studies'), { withFileTypes: true })
+  .filter((d) => d.isDirectory()).map((d) => `case-studies/${d.name}/index.html`);
+const PAGES = ['index.html', 'case-studies/index.html', ...projectPages, 'privacy.html', 'terms.html'];
 let count = 0;
 const fillLinks = (page) => page.replace(/(<a\b[^>]*\bdata-placeholder="([A-Z_]+)"[^>]*>)([^<]*)/g, (all, tag, key, words) => {
   const href = links[key];
@@ -55,6 +58,8 @@ for (const f of PAGES.slice(1)) if (fs.existsSync(path.join(root, f))) write(f, 
 let html = fillLinks(read('index.html'));
 // The email in index.html's structured data (what Google reads about the business).
 if (email) html = html.replace(/("email": ")[^"]*(")/, (all, a, b) => { count++; return a + email + b; });
+// The profiles that are the same person ("sameAs", in the same data).
+if (links.INSTAGRAM_URL) html = html.replace(/("sameAs": \[)[^\]]*(\])/, (all, a, b) => { count++; return a + JSON.stringify(links.INSTAGRAM_URL) + b; });
 // The contact form's address (Formspree).
 const fs_ = clean(c.formspreeEndpoint);
 if (fs_) {

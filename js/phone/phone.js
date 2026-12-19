@@ -41,7 +41,7 @@ function canRun3D() {
 // phone/phone.css), so it never waits for this script; here it is only tidied away once it's done.
 const SUMMIT_AFTER = 2600;  // ms: the live summit is built no earlier than this (the words have settled)
 const LOADER_DONE = 1500;   // ms: the snow (0.8 s), then the fade (0.5 s from 0.9 s)
-const ARRIVAL = 950;        // ms: when the words start to settle in (the CSS --ph-wait)
+const ARRIVAL = 950;        // ms: when the loading screen lifts off the words
 function runLoader() {
   const loader = document.getElementById('loader');
   if (loader && html.dataset.mode === 'mobile' && !reduceMotion) {

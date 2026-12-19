@@ -1,6 +1,6 @@
 // set-site-url.mjs: change the site's web address everywhere, in one go.
 //
-// Link previews (WhatsApp, LinkedIn, X...) and Google read the full address written inside each page
+// Link previews (WhatsApp, X...) and Google read the full address written inside each page
 // (the canonical link, og:url, og:image...). They don't run JavaScript, so it has to be typed out in the
 // HTML itself. To keep that to ONE setting, the address lives in site-url.txt, and this little script
 // swaps it in every page for you. (It's a helper you run by hand, not a build step: the site itself
@@ -24,7 +24,8 @@ if (!/^https:\/\/[^ ]+$/.test(newUrl)) {
 if (!newUrl.endsWith('/')) newUrl += '/';   // (always ends with "/", so "assets/..." can follow it)
 
 // Every page of the site (not the style guides, which aren't shared).
-const pages = ['index.html', '404.html', 'privacy.html', 'terms.html', ...fs.readdirSync(path.join(root, 'case-studies')).filter((f) => f.endsWith('.html')).map((f) => `case-studies/${f}`)];
+const pages = ['index.html', '404.html', 'privacy.html', 'terms.html', 
+  ...fs.readdirSync(path.join(root, 'case-studies'), { recursive: true }).map((f) => f.replaceAll('\\', '/')).filter((f) => f.endsWith('.html')).map((f) => `case-studies/${f}`)];
 let changed = 0;
 for (const page of pages) {
   const file = path.join(root, page);

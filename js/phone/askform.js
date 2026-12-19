@@ -15,6 +15,7 @@
 import { reduceMotion, loadLaterCss } from './env.js';
 import { WHATSAPP_HREF, onWhatsAppTap } from './nav.js';
 import { looksAutomated } from '../pages/form-guard.js';
+import { THANKS, sendFailed } from '../pages/form-messages.js';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;   // (the same check as pages.js)
 const NEEDS = ['New website', 'Redesign', 'Online shop', 'Not sure yet'];
@@ -284,12 +285,12 @@ export function initAskForm() {
       done.className = 'form-done';
       done.setAttribute('role', 'status');
       done.tabIndex = -1;
-      done.innerHTML = '<h3>Thank you. Your message is on its way.</h3><p>I\'ll read it properly and reply to the email you gave.</p>';
+      done.innerHTML = THANKS;
       form.replaceWith(done);
       done.focus();
     } catch {
       send.disabled = false;
-      say('Sorry, the message couldn\'t be sent just now. Please try again in a moment.', true);
+      sendFailed(status);
     }
   }, true);
 

@@ -220,9 +220,11 @@ html.mobile-site .hero__down, html.mobile-site .hero__place { display: none; }
 
 /* ---------- The arrival: as the loading screen lifts, the words and buttons settle in, one after another ----------
    (timed in CSS from the first paint, like the loading screen, so nothing waits for a script; --ph-wait is
-   the loading screen's second, and none on "calm", which has no loading screen) */
+   how long they wait under the loading screen, and none on "calm", which has no loading screen) */
 html.mobile-site { --ph-wait: 0s; }
-html.mobile-site[data-mode="mobile"] { --ph-wait: 0.95s; }
+/* (0.5 s, not after it: the headline is already in place underneath when the loading picture starts to lift at
+   0.9 s, so even a slow phone never shows the bare summit with no words) */
+html.mobile-site[data-mode="mobile"] { --ph-wait: 0.5s; }
 html.mobile-site .hero__title .line { animation: rise-in 1s var(--ease-arrive) var(--ph-wait) both; }
 html.mobile-site .hero__title .line:nth-child(2) { animation-delay: calc(var(--ph-wait) + 0.18s); }
 html.mobile-site .hero__title .line:nth-child(3) { animation-delay: calc(var(--ph-wait) + 0.36s); }

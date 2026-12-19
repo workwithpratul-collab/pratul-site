@@ -34,7 +34,7 @@
   <meta name="description" content="I'm Pratul, a web designer and developer. I build websites that move business forward: cinematic scroll films, interactive 3D, and design that guides visitors to book or buy.">
   <meta name="theme-color" content="#1c1a33">
 
-  <!-- Sharing previews (WhatsApp, LinkedIn, X...). The address is one setting: site-url.txt, and
+  <!-- Sharing previews (WhatsApp, X...). The address is one setting: site-url.txt, and
        tools/set-site-url.mjs changes it in every page (e.g. when the site moves to pratul.dev). -->
   <link rel="canonical" href="https://pratul.dev/">
   <meta property="og:type" content="website">
@@ -54,8 +54,8 @@
   <meta name="twitter:image:alt" content="The summit at sunrise, under the words &quot;I build websites that move business forward.&quot;">
 
   <!-- Who this site is about, for Google (schema.org). Written for the launch address, https://pratul.dev
-       (it is not part of set-site-url.mjs). sameAs lists profiles that are the same person: empty until the
-       real links are in (content/contact.json). -->
+       (it is not part of set-site-url.mjs). sameAs lists profiles that are the same person
+       (tools/set-contact.mjs writes it from content/contact.json). -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -67,8 +67,8 @@
         "jobTitle": "Web designer and developer",
         "description": "Builds websites that move business forward.",
         "url": "https://pratul.dev",
-        "image": "https://pratul.dev/assets/about/trekker.jpg",
-        "sameAs": [],
+        "image": "https://pratul.dev/assets/redesign/about-photo-760.webp",
+        "sameAs": ["https://www.instagram.com/buildwith.lr_/"],
         "knowsAbout": [
           "Web design",
           "Web development",
@@ -83,7 +83,7 @@
         "name": "Pratul",
         "description": "Web design and development: cinematic scroll films, interactive experiences, online stores, redesigns and SEO, for businesses in India and worldwide.",
         "url": "https://pratul.dev",
-        "image": "https://pratul.dev/assets/about/trekker.jpg",
+        "image": "https://pratul.dev/assets/redesign/about-photo-760.webp",
         "email": "talk@pratul.dev",
         "founder": {
           "@id": "https://pratul.dev/#pratul"
@@ -474,13 +474,11 @@
       <a href="#process">Process</a>
       <a href="#about">About</a>
       <a class="m-only" href="#contact">Contact</a>
-      <!-- Phones (references/round2/PhoneMenu.dc.html): the main action, the social links, and a
+      <!-- Phones (references/round2/PhoneMenu.dc.html): the main action, the Instagram link, and a
            quiet ridge at the foot of the menu. -->
       <a class="btn btn--primary nav__book m-only" href="#contact">Book a call<svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>
       <span class="nav__social m-only">
-        <a href="#contact" data-placeholder="LINKEDIN_URL" rel="me noopener noreferrer" target="_blank">LinkedIn</a>
-        <a href="https://github.com/workwithpratul-collab" rel="me noopener noreferrer" target="_blank">GitHub</a>
-        <a href="#contact" data-placeholder="INSTAGRAM_URL" rel="me noopener noreferrer" target="_blank">Instagram</a>
+        <a href="https://www.instagram.com/buildwith.lr_/" data-placeholder="INSTAGRAM_URL" rel="me noopener noreferrer" target="_blank">Instagram</a>
       </span>
       <svg class="nav__range m-only" aria-hidden="true" viewBox="0 0 390 120" preserveAspectRatio="none"><polygon points="0,70 60,40 120,62 190,20 260,58 330,34 390,50 390,120 0,120"/></svg>
     </nav>
@@ -993,7 +991,7 @@
     <!-- ========== TESTIMONIAL ========== -->
     <!-- A real client's words, exactly as he wrote them (his lowercase "i" and his emoji too). Small and
          calm: one quote, no carousel. The same quote is in the Plant
-         nursery chapter of case-studies/index.html. (js/pages/pages.js still hides this section if the
+         nursery case study (case-studies/plant-nursery/). (js/pages/pages.js still hides this section if the
          quote is ever emptied: never put an invented quote here.) -->
     <section class="quote" id="testimonial" aria-label="What a client said">
       <figure class="quote__fig wrap">
@@ -1162,7 +1160,7 @@
         </div>
         <!-- TODO(Pratul): the form's address (Formspree) and every contact link are filled in from ONE file,
              content/contact.json: fill it in, then run  node tools/set-contact.mjs  -->
-        <form class="form" id="contact-form" action="https://formspree.io/f/FORMSPREE_ENDPOINT" method="POST" novalidate>
+        <form class="form" id="contact-form" action="https://formspree.io/f/myejdola" method="POST" novalidate>
           <div class="form__row">
             <div class="field">
               <label for="f-name">Your name</label>
@@ -1228,7 +1226,7 @@
        line and the two ways to get in touch sit over the sky (top left); the wordmark and the links over a
        soft dark fade at the bottom. Phones: the picture on top, everything else stacked below it.
        TODO(Pratul): each link marked data-placeholder still needs its real address: BOOKING_LINK (your booking
-       page), YOUR_EMAIL, LINKEDIN_URL, INSTAGRAM_URL and WHATSAPP_NUMBER. Fill them in content/contact.json and
+       page), YOUR_EMAIL, INSTAGRAM_URL and WHATSAPP_NUMBER. Fill them in content/contact.json and
        run  node tools/set-contact.mjs  (it writes them here, in the form, and in js/phone/nav.js). Until then
        each one points at #contact, and the page opens the contact form with a short note, so no link is ever
        dead (even before the scripts load). -->
@@ -1264,15 +1262,13 @@
         <div class="footer__col">
           <h3 class="footer__label">Elsewhere</h3>
           <ul role="list">
-            <li><a href="#contact" data-placeholder="LINKEDIN_URL" rel="me noopener noreferrer" target="_blank">LinkedIn</a></li>
-            <li><a href="https://github.com/workwithpratul-collab" rel="me noopener noreferrer" target="_blank">GitHub</a></li>
-            <li><a href="#contact" data-placeholder="INSTAGRAM_URL" rel="me noopener noreferrer" target="_blank">Instagram</a></li>
+            <li><a href="https://www.instagram.com/buildwith.lr_/" data-placeholder="INSTAGRAM_URL" rel="me noopener noreferrer" target="_blank">Instagram</a></li>
           </ul>
         </div>
         <div class="footer__col">
           <h3 class="footer__label">Say hello</h3>
           <ul role="list">
-            <li><a href="#contact" data-placeholder="WHATSAPP_NUMBER" rel="noopener noreferrer" target="_blank">WhatsApp</a></li>
+            <li><a href="https://wa.me/917470423931" data-placeholder="WHATSAPP_NUMBER" rel="noopener noreferrer" target="_blank">WhatsApp</a></li>
             <li><a href="mailto:talk@pratul.dev" data-placeholder="YOUR_EMAIL">Email</a></li>
             <li><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></li>
             <li><a class="footer__top-link" href="#hero" data-to-top>Back to the summit<span aria-hidden="true"> ↑</span></a></li>
