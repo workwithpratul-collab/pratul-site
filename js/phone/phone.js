@@ -6,13 +6,15 @@
 //   2. the top bar, the menu, the altitude meter and the thumb bar (js/phone/nav.js)
 //   3. Work as "Trails" (js/phone/trails.js, loaded when Work comes near)
 //   4. the other sections, phone versions (js/phone/sections.js)
-//   6. small comforts: share, copy, data saver, a gentle buzz (js/phone/extras.js)
+//   5. the ways to reach me: "Send a message", WhatsApp, my email address (js/phone/contact.js)
+//   6. small comforts: share, data saver, a gentle buzz (js/phone/extras.js)
 
 import { initPhoneNav } from './nav.js';
 import { initExtras } from './extras.js';
 import { slowData, afterFirstView, loadLaterCss } from './env.js';
 import { paintStillWord } from './moveword.js';
 import { initPhoneFooter } from './footer.js';
+import { initContactWays } from './contact.js';
 
 const html = document.documentElement;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -90,7 +92,8 @@ if (home) {
   if (document.readyState === 'complete') later(); else window.addEventListener('load', later, { once: true });
 }
 // 2. The top bar, the altitude meter and the thumb bar. ("Book a call" goes where the menu's does.)
-initPhoneNav({ home, contactHref: document.querySelector('.nav__book')?.getAttribute('href') || '#contact' });
+const contactHref = document.querySelector('.nav__book')?.getAttribute('href') || '#contact';
+initPhoneNav({ home, contactHref });
 
 // 4. The other sections, phone versions (home page).
 if (home) import('./sections.js').then((m) => m.initPhoneSections());
@@ -114,5 +117,8 @@ initPhoneFooter();
 // The styles nothing needs for the first view: after it (css/phone/phone-later.css).
 afterFirstView(loadLaterCss);
 
-// 6. Small comforts: Share, tap the email to copy it, a soft buzz when the summit arrival finishes.
+// 6. Small comforts: Share, a soft buzz when the summit arrival finishes.
 initExtras();
+
+// 5. The ways to reach me. (After Share, so the email line lands between the buttons and Share.)
+initContactWays({ home, contactHref });

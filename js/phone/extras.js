@@ -2,7 +2,6 @@
 //
 //   - "Share", in the menu and the footer: the phone's own share menu, or (where there isn't one)
 //     the link is copied, with a small "Link copied ✓" note
-//   - tapping my email address copies it, with a small "Copied ✓" note
 //   - a soft buzz when the summit arrival finishes (Android only, once)
 
 import { buzz } from './env.js';
@@ -11,7 +10,6 @@ const SHARE_ICON = '<svg class="ph-share__icon" viewBox="0 0 24 24" aria-hidden=
 
 export function initExtras() {
   initShare();
-  initEmailCopy();
   window.addEventListener('phone:summit-arrived', () => buzz(12), { once: true });
 }
 
@@ -31,7 +29,8 @@ export function showNote(text) {
   noteTimer = setTimeout(() => note.classList.remove('is-shown'), 2200);
 }
 
-async function copy(text) {
+// (also used by the copy button next to my email address: js/phone/contact.js)
+export async function copy(text) {
   try { await navigator.clipboard.writeText(text); return true; } catch { /* older browsers: below */ }
   try {
     const area = document.createElement('textarea');
@@ -71,19 +70,4 @@ function initShare() {
   // In the footer, under its two buttons.
   const ctas = document.querySelector('.footer__ctas');
   if (ctas) ctas.after(make('ph-share--footer'));
-}
-
-// ---------- Tap my email to copy it ----------
-// (Captured before the page's own handlers. While the email is still a placeholder, its links point at
-// #contact and the page opens the contact form instead: nothing is copied.)
-function initEmailCopy() {
-  document.addEventListener('click', async (e) => {
-    const a = e.target.closest('a[href^="mailto:"]');
-    if (!a) return;
-    if (a.getAttribute('href').includes('YOUR_EMAIL')) return;   // (still a placeholder: the page sends the tap to the contact form)
-    e.preventDefault();
-    e.stopPropagation();
-    const address = decodeURIComponent(a.getAttribute('href').slice(7).split('?')[0]);
-    if (await copy(address)) showNote('Copied ✓');
-  }, true);
 }

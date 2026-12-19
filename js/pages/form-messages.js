@@ -17,7 +17,7 @@ export function sendFailed(status) {
   if (mail) {
     const a = document.createElement('a');
     a.href = mail.href;
-    a.textContent = mail.getAttribute('href').slice(7);
+    a.textContent = mail.getAttribute('href').slice(7).split('?')[0];   // (the address only, without a ready-made subject)
     status.append(', or write to ', a);
   }
   status.append('.');

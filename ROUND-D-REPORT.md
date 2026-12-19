@@ -131,3 +131,20 @@ Files that didn't change stay saved, which keeps return visits fast.
 
 **Tested:** I changed one line in `css/cases.css`, and only its version changed. A pretend returning visitor then
 got the new styles straight away.
+
+## Contacting me on phones
+
+**What was wrong:** tapping "Email me" on a phone only copied the address, so the button seemed to do nothing.
+
+**Now, on phones only** (`js/phone/contact.js`):
+- "Email me" in the footer is now **"Send a message"**. On the home page it opens the contact form, ready for the
+  visitor's name. On every other page it goes to the home page's contact section.
+- **WhatsApp** has its own button beside it.
+- **talk@pratul.dev** is written out in the footer and the contact section. Tapping it opens the phone's email app
+  with the subject "Website enquiry from pratul.dev".
+- The small icon next to the address copies it. Nothing else copies it any more.
+
+Desktop keeps "Email me" exactly as before. The address still comes from `content/contact.json`.
+
+**Tested** in Chrome at 390px (and 320px): the form, email link, copy button and WhatsApp, with no console errors.
+Not tested on a real phone.

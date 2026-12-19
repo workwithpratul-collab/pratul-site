@@ -683,6 +683,18 @@ html.mobile-site .form.is-ask.is-closed { display: none; }
 
 /* (the step-by-step form's styles: css/phone/phone-later.css) */
 html.mobile-site .footer__ctas .btn { min-height: 52px; }
+/* The ways to reach me (js/phone/contact.js): "Book a call" on its own row, then "Send a message" and
+   WhatsApp side by side. On a very narrow screen they go under each other instead of squeezing their words. */
+html.mobile-site .ph-ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 10px; }
+html.mobile-site .ph-ways .btn--primary { grid-column: 1 / -1; }
+html.mobile-site .ph-ways .btn { padding-inline: 12px; gap: 8px; justify-content: center; white-space: nowrap; }
+/* My address, written out, and its copy button: each at least a thumb's size (44px) */
+html.mobile-site .ph-email { display: flex; align-items: center; gap: 4px; margin: 14px 0 0; }
+html.mobile-site .ph-email a { display: inline-flex; align-items: center; min-height: 48px; color: var(--cream); font-size: 17px; text-decoration: underline; text-decoration-color: var(--hair-strong); text-underline-offset: 4px; }
+html.mobile-site .ph-email button { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--cream); }
+html.mobile-site .ph-email button:active { background: var(--ph-press); }
+html.mobile-site .ph-email svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+html.mobile-site .ph-email :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 /* the footer's picture: cropped so the trekker on the summit always stays in view */
 html.mobile-site .footer__art { aspect-ratio: 4 / 3.6; }
 html.mobile-site .footer__art img { object-position: 52% 18%; }
