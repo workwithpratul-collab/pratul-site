@@ -16,8 +16,9 @@ must match exactly, capitals included (your PC doesn't mind `My-Cafe.webp`, the 
 
 | File | What it is | Size |
 |---|---|---|
-| `assets/work/frames/my-cafe-1200.webp` | a picture of the site's first screen (also the picture shown when the page is shared) | 1200 x 750 |
+| `assets/work/frames/my-cafe-1200.webp` | a picture of the site's first screen | 1200 x 750 |
 | `assets/work/frames/my-cafe-720.webp` | the same picture, smaller | 720 x 450 |
+| `assets/work/frames/my-cafe-share.jpg` | the same picture with its top or bottom edge cut off, as a JPG: shown when the page's link is shared | 1200 x 630 |
 | `assets/mobile/trail-my-cafe.webp` | the square for its bubble in the phone Trails | 160 x 160 |
 | `recordings/cases/my-cafe.mp4` and `.webm` | the laptop recording (about 14 seconds, no sound) | 1280 x 800 |
 | `recordings/cases/my-cafe-poster.webp` | that recording's first frame | 1280 x 800 |

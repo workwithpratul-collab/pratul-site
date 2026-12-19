@@ -29,11 +29,20 @@ const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
 // ---------- 1. The allowlist ----------
 // The pages (where the crawl starts), and the other files that live at the top of the site. The case studies
 // are found by looking in their folder, so a new project needs no change here: the overview, every project's
-// page (case-studies/<id>/index.html), and the old addresses that forward to them (case-studies/*.html).
+// page (case-studies/<id>/index.html), and the two old addresses that forward to one (case-studies/*.html).
 const caseStudies = fs.readdirSync(path.join(root, 'case-studies'), { withFileTypes: true })
   .map((d) => (d.isDirectory() ? `case-studies/${d.name}/index.html` : `case-studies/${d.name}`))
   .filter((f) => f.endsWith('.html') && fs.existsSync(path.join(root, f)));
 const PAGES = ['index.html', ...caseStudies, 'privacy.html', 'terms.html', '404.html'];
+// A page must never share its name with a folder beside it (foo.html next to foo/). Cloudflare Pages serves
+// both at the address /foo, so it could show the wrong one, or send the visitor round in circles.
+const clashes = PAGES.filter((f) => fs.existsSync(path.join(root, f.replace(/\.html$/, ''))));
+if (clashes.length) {
+  console.error(`Stopped: a page and a folder share the same name, which can break their address on the live site:
+${clashes.map((f) => `  ${f} is next to the folder ${f.replace(/\.html$/, '')}/`).join('\n')}
+Delete the .html file, and send its old address to the folder with a line in _redirects.`);
+  process.exit(1);
+}
 const TOP_FILES = ['robots.txt', 'sitemap.xml', 'site.webmanifest', '_redirects'];   // (+ _headers, written below)
 // The only folders a used file may come from.
 const FOLDERS = ['css', 'js', 'assets', 'recordings', 'case-studies'];

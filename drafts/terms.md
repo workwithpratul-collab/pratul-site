@@ -31,7 +31,7 @@ To the extent the law allows, I'm not responsible for any loss that comes from u
 
 ## 5. Links to other sites
 
-The site links to other websites (for example my clients' live sites and GitHub). I don't control them and I'm not responsible for their content, their availability or how they handle your data. Opening them is up to you.
+The site links to other websites (for example my clients' live sites and social media pages). I don't control them and I'm not responsible for their content, their availability or how they handle your data. Opening them is up to you.
 
 ## 6. Your privacy
 

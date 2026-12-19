@@ -14,7 +14,7 @@ Everything is committed on your computer. **Nothing is pushed.**
 | Advertising & branding agency | `/case-studies/agency/` |
 | DERMAÉ | `/case-studies/dermae/` |
 
-Old addresses still work. The four old pages (like `/case-studies/kings-garden.html`) and the old `#` links
+Old addresses still work. The four old addresses (like `/case-studies/kings-garden.html`) and the old `#` links
 (like `/case-studies/#bodyfid`) go to the new pages.
 
 ## What changed
@@ -69,11 +69,16 @@ Old addresses still work. The four old pages (like `/case-studies/kings-garden.h
 - The booking link is still empty, so "Book a call" opens the contact form.
 - If someone scrolls very fast, a few lines may wait to appear until they scroll back to them.
 
+## Small fixes before pushing
+
+- Removed `olive-ember.html` and `dermae.html`: each shared its name with a new folder, which can confuse
+  Cloudflare. `_redirects` sends those old addresses on. The build now stops if this ever happens again.
+- The terms no longer name GitHub.
+- The picture shown when a project's link is shared is now a 1200 x 630 JPG.
+
 ## Suggestions (not changed)
 
-- `terms.html` still names GitHub as an example of a linked site.
 - `LAUNCH-GUIDE.md` still explains the LinkedIn setting, which isn't used any more.
-- Share pictures are WebP. Most apps show them, but JPG is the safest choice for link previews.
 
 ## Before you push
 

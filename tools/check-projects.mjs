@@ -81,7 +81,7 @@ export function checkProjects() {
     }
 
     const m = p.media || {};
-    files(m.frame, 'media.frame', [`assets/work/frames/${m.frame}-720.webp`, `assets/work/frames/${m.frame}-1200.webp`]);
+    files(m.frame, 'media.frame', [`assets/work/frames/${m.frame}-720.webp`, `assets/work/frames/${m.frame}-1200.webp`, `assets/work/frames/${m.frame}-share.jpg`]);
     files(m.trailLaptop, 'media.trailLaptop', recording(`recordings/${m.trailLaptop}`));
     if (m.phone) files(m.phone, 'media.phone', recording(`recordings/${m.phone}`));
     if (p.featured?.trails) files(m.thumb, 'media.thumb', [`assets/mobile/trail-${m.thumb}.webp`]);

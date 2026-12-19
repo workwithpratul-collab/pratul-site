@@ -111,7 +111,8 @@ export function projectPage(p, i, projects, shell) {
   const c = p.caseStudy, up = '../../';
   const site = siteUrl(), url = `${site}case-studies/${p.id}/`;
   const main = mainRecording(p);
-  const picture = `${site}assets/work/frames/${p.media.frame}-1200.webp`;
+  // (a JPG: some apps can't show a WebP when a link is shared)
+  const picture = `${site}assets/work/frames/${p.media.frame}-share.jpg`;
   const title = `${p.name} · Case study · Pratul`;
   const description = `${p.line} ${p.hook}`;
   const others = projects.slice(i + 1).concat(projects.slice(0, i));   // (the next one first)
@@ -137,9 +138,9 @@ ${shell.motionScript}
   <meta property="og:description" content="${attr(p.line)}">
   <meta property="og:url" content="${url}">
   <meta property="og:image" content="${picture}">
-  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="750">
+  <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="${attr(`${p.name}: ${p.media.alt || 'the first screen of the website'}`)}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${attr(`${p.name} · Case study`)}">
