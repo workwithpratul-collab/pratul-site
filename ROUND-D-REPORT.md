@@ -1,0 +1,94 @@
+# Round D report
+
+All six parts are done, except one small item I skipped on purpose (the 3D character, below).
+Everything is committed on your computer. **Nothing is pushed.**
+
+## Your pages now
+
+| Page | Address |
+|---|---|
+| Overview | `/case-studies/` |
+| E-commerce plant nursery | `/case-studies/plant-nursery/` |
+| Olive & Ember | `/case-studies/olive-ember/` |
+| BODYFID | `/case-studies/bodyfid/` |
+| Advertising & branding agency | `/case-studies/agency/` |
+| DERMAÉ | `/case-studies/dermae/` |
+
+Old addresses still work. The four old pages (like `/case-studies/kings-garden.html`) and the old `#` links
+(like `/case-studies/#bodyfid`) go to the new pages.
+
+## What changed
+
+**1. Contact**
+- The form now sends to your Formspree form. It shows a clear thank-you, or a clear error that keeps the
+  message and offers your email. The page doesn't reload.
+- WhatsApp and Instagram work everywhere. LinkedIn and GitHub links are gone.
+
+**2. Audit fixes**
+- Google's information about you now uses Instagram and your current photo.
+- Work and case-study pictures have short, real descriptions for people who can't see them.
+- The phone headline now arrives about half a second earlier. On a slow 4G phone it's in place before the
+  loading picture lifts.
+  "Scroll to begin" only exists in the computer version, so the audit tool was most likely testing a narrow
+  computer window, not a phone.
+
+**3 and 4. Case studies, on computer and phone**
+- A new overview with filters, and a full page for each project. All your old writing is there.
+- Phones get their own layout, with the story as a timeline.
+- Phone Trails: the nursery now plays laptop and phone, and BODYFID shows Shakti's words. To fit the words,
+  the devices are a bit smaller in those two Trails.
+
+**5. Movement**
+- Words rise, cards tilt, the filter slides, the story line draws itself, stars fill in, recordings open full
+  screen, and a card grows into its page. That last one needs a recent browser; others just open the page.
+- With "reduce motion" on, everything is simply there. It's also all readable without JavaScript.
+
+**6. Adding projects**
+- One entry, the files, one command: `node tools/build-projects.mjs`. The guide, with a template to copy, is in
+  `content/README.md`.
+- It checks everything first. If something is missing, it says what and changes nothing.
+- I tested this with the guide's own template: hidden, with files missing, complete, then removed. The site
+  came back exactly as it was.
+
+## What I tested
+
+- No console errors on the home page, overview, all five project pages, privacy or terms, at computer and
+  phone size, using the live security settings.
+- Filters, full-screen player (Esc, close, Back button), dragging, old links, and the Trails on two phone sizes.
+- The form's success and error messages, with a **pretend** Formspree. No real message was sent.
+- All this was in Chrome on this PC. I have **not** tested on a real phone, or in Safari or Firefox.
+
+## Skipped, and why
+
+- **Making the 3D character file smaller.** Its pictures are already small. Nearly all its weight is the body
+  shape itself, and squeezing that could break the face or the walk. The safe saving was only about 40 KB.
+
+## Good to know
+
+- Olive & Ember, the agency and DERMAÉ live on github.io addresses, so their button says "Visit the live site".
+- The booking link is still empty, so "Book a call" opens the contact form.
+- If someone scrolls very fast, a few lines may wait to appear until they scroll back to them.
+
+## Suggestions (not changed)
+
+- `terms.html` still names GitHub as an example of a linked site.
+- `LAUNCH-GUIDE.md` still explains the LinkedIn setting, which isn't used any more.
+- Share pictures are WebP. Most apps show them, but JPG is the safest choice for link previews.
+
+## Before you push
+
+**On your laptop**
+- [ ] Open `case-studies/`. Move the mouse over the cards and try each filter.
+- [ ] Open BODYFID. Scroll slowly to the end, then drag the "Next" row.
+- [ ] Press "Watch the recording", switch Laptop and Phone, press Esc.
+- [ ] Read the story lines on all five pages. I wrote them from your existing text (BODYFID's came from you).
+- [ ] On the home page, click a project in Work: it should open that project's page.
+
+**On your phone**
+- [ ] Open the overview and swipe the filters.
+- [ ] Open a project. Play "Recording" and close it with the Back button.
+- [ ] Open the Trails for the nursery and BODYFID. Are the words easy to read?
+
+**After you push**
+- [ ] Send yourself one real message with the form, and check it arrives.
+- [ ] Open `pratul.dev/case-studies/kings-garden.html`. It should go to the nursery's page.
